@@ -1,0 +1,1059 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Reading Test - What makes a musical expert? (Questions 27-40)</title>
+<style>
+:root{
+  --bg:#ffffff; --panel:#ffffff; --text:#111111; --muted:#666666; --border:#e0e0e0;
+  --accent:#4a90e2; --accent-2:#3581d8; --correct:#28a745; --incorrect:#dc3545;
+  --soft:#f7f8fa; --soft2:#f1f2ec; --timer:#f0f0f0; --shadow:0 8px 24px rgba(0,0,0,.08);
+  --yellow:#FEF08A; --green:#BBF7D0; --pink:#FBCFE8; --blue:#BFDBFE;
+}
+[data-theme="dark"]{
+  --bg:#1a1a1a; --panel:#2d2d2d; --text:#e0e0e0; --muted:#bdbdbd; --border:#444444;
+  --accent:#6aa8ef; --accent-2:#7db3f5; --correct:#45c465; --incorrect:#ff6b6b;
+  --soft:#242424; --soft2:#3a3a3a; --timer:#444444; --shadow:none;
+  --yellow:#854D0E; --green:#166534; --pink:#9D174D; --blue:#1E3A5F;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.4;
+  transition:background-color .3s,color .3s;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.app-header{
+  position:fixed;top:0;left:0;right:0;height:60px;background:var(--panel);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:50;
+}
+.header-title{font-size:16px;font-weight:700}
+.header-center,.header-right{display:flex;align-items:center;gap:10px}
+.timer{
+  display:inline-flex;align-items:center;justify-content:center;min-width:92px;height:34px;padding:0 12px;
+  background:var(--timer);border:1px solid var(--border);border-radius:18px;font-size:16px;font-weight:600;color:var(--text)
+}
+.timer.low{color:var(--incorrect);animation:timerBlink 1s steps(1) infinite}
+@keyframes timerBlink{0%,100%{opacity:1}50%{opacity:.35}}
+.circle-btn{
+  width:32px;height:32px;border-radius:50%;border:1px solid #ccc;background:var(--timer);color:var(--text);
+}
+.notes-btn{
+  background:#f0f0f0;border:1px solid #ccc;border-radius:4px;padding:6px 12px;font-size:14px;font-weight:600;color:var(--text)
+}
+.tg-pill-btn{
+  display:inline-flex;align-items:center;gap:8px;color:#3e3e3e;background:#fff;border:2px solid #3e3e3e;border-radius:9999px;
+  padding:6px 14px;font-size:14px;font-weight:700;text-decoration:none;line-height:1;transition:background-color .2s;
+}
+.tg-pill-btn:hover{background:#f5f5f5;text-decoration:underline}
+[data-theme="dark"] .tg-pill-btn{color:#e0e0e0;border-color:#e0e0e0;background:transparent}
+.tg-icon{
+  width:18px;height:18px;background-color:currentColor;display:inline-block;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M9.993 15.474 9.58 21.29c.591 0 .847-.254 1.154-.56l2.769-2.646 5.738 4.201c1.052.586 1.794.278 2.078-.967l3.764-17.635.001-.001c.334-1.558-.563-2.168-1.588-1.787L1.397 10.34c-1.509.586-1.486 1.428-.257 1.804l5.651 1.761L19.92 5.69c.618-.409 1.18-.183.718.226z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M9.993 15.474 9.58 21.29c.591 0 .847-.254 1.154-.56l2.769-2.646 5.738 4.201c1.052.586 1.794.278 2.078-.967l3.764-17.635.001-.001c.334-1.558-.563-2.168-1.588-1.787L1.397 10.34c-1.509.586-1.486 1.428-.257 1.804l5.651 1.761L19.92 5.69c.618-.409 1.18-.183.718.226z'/%3E%3C/svg%3E");
+  -webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+}
+.main{
+  position:fixed;top:60px;bottom:80px;left:0;right:0;display:flex;background:var(--bg);
+}
+.panel{
+  background:var(--panel);height:100%;overflow:auto;transition:background-color .3s,color .3s;
+}
+.passage-panel{width:50%;border-right:1px solid var(--border);padding:18px 20px 28px;position:relative}
+.questions-panel{flex:1;padding:18px 20px 28px}
+.divider{width:8px;background:var(--soft);cursor:col-resize;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.part-rubric{
+  background:var(--soft2);border:1px solid var(--border);padding:14px 16px;border-radius:8px;margin-bottom:16px;
+}
+.part-rubric h2{margin:0 0 8px;font-size:18px}
+.pass-tabs{display:flex;gap:8px;margin-bottom:14px}
+.pass-tab{
+  border:none;background:none;padding:10px 12px;font-weight:700;border-bottom:2px solid var(--accent);color:var(--text)
+}
+.pass-title{font-size:24px;font-weight:700;text-align:center;margin:8px 0 6px}
+.pass-subtitle{font-style:italic;color:var(--muted);text-align:center;margin-bottom:16px}
+.passage-text p{margin:0 0 1.1em;font-size:16px}
+.q-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px;
+}
+.q-card h3{margin:0 0 10px;font-size:18px}
+.instructions{color:var(--muted);margin:0 0 12px}
+.question-item{padding:14px 0;border-top:1px solid var(--border)}
+.question-item:first-child{border-top:none;padding-top:6px}
+.question-text{margin:0 0 12px}
+.q-num{
+  display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:26px;padding:0 8px;
+  border:1px solid #d0d7e2;border-radius:6px;background:#fff;color:#111;font-weight:700;margin-right:6px
+}
+[data-theme="dark"] .q-num{background:var(--soft);color:var(--text);border-color:var(--border)}
+.option-list{display:flex;flex-direction:column;gap:10px}
+.option, .yn-option{
+  display:flex;align-items:flex-start;gap:10px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--panel);
+}
+.option:hover,.yn-option:hover{background:rgba(74,144,226,.08)}
+.option.correct,.yn-option.correct,.answer-input.correct{background:rgba(40,167,69,.14)!important;border-color:var(--correct)!important}
+.option.incorrect,.yn-option.incorrect,.answer-input.incorrect{background:rgba(220,53,69,.14)!important;border-color:var(--incorrect)!important}
+.answer-input{
+  border:1px solid #bfbfbf;border-radius:4px;background:#fff;padding:6px 8px;font-size:16px;font-weight:700;min-width:150px;color:#111;
+}
+.answer-input:focus{border-color:var(--accent-2);outline:none}
+[data-theme="dark"] .answer-input{background:var(--soft);color:var(--text);border-color:#555}
+.summary-box{
+  background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:16px;line-height:2.4
+}
+.word-bank{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:12px;margin:10px 0 14px}
+.word-bank-grid{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:8px}
+.correct-answer-display{color:var(--correct);font-weight:700;font-size:14px}
+.explain-toggle{
+  display:none;margin-top:8px;background:none;border:none;color:var(--accent);font-weight:700;padding:0;cursor:pointer
+}
+body.review-mode .explain-toggle{display:inline-block}
+.explanation{
+  display:none;margin-top:10px;padding:12px;border-left:4px solid var(--accent);background:var(--soft);border-radius:6px
+}
+.explanation.show{display:block}
+.explanations-panel{
+  margin-top:20px;border:1px solid var(--border);border-radius:12px;background:var(--soft);padding:16px;display:none
+}
+.explanations-panel.show{display:block}
+.explanations-panel h3{margin:0 0 12px}
+.explanations-list{display:flex;flex-direction:column;gap:10px}
+.explanation-mini{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px}
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;height:80px;background:var(--panel);border-top:1px solid var(--border);z-index:50;
+  display:flex;align-items:center;gap:14px;padding:12px 16px
+}
+.nav-arrows{display:flex;gap:8px}
+.nav-arrow{
+  width:48px;height:48px;border-radius:50%;border:none;color:#fff;font-size:18px
+}
+.nav-arrow.prev{background:#4b5563}
+.nav-arrow.next{background:#000}
+.part-tabs{display:flex;gap:6px}
+.part-tab{
+  background:none;color:var(--text);border:none;padding:10px 15px;border-radius:6px
+}
+.part-tab.active{font-weight:700;background:var(--soft)}
+.qnav-wrap{flex:1;overflow:auto}
+.qnav{display:flex;gap:8px;min-width:max-content}
+.subQuestion{
+  width:32px;height:32px;border-radius:2px;border:1px solid #ccc;background:#fff;color:#333;font-size:14px;font-weight:500
+}
+.subQuestion.answered{background:cornflowerblue;border-color:cornflowerblue;color:#fff}
+.subQuestion.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.subQuestion.correct{background:var(--correct);color:#fff;border-color:var(--correct)}
+.subQuestion.incorrect{background:var(--incorrect);color:#fff;border-color:var(--incorrect)}
+.bottom-right{display:flex;align-items:center;gap:12px}
+.answered-counter{white-space:nowrap;font-weight:700}
+.check-btn{
+  background:#f3f4f6;color:#111827;border:1px solid #d1d5db;border-radius:4px;font-size:15px;font-weight:700;padding:10px 16px;min-width:160px
+}
+.check-btn.result-btn{background:#4CAF50;color:#fff;border-color:#4CAF50}
+.modal-overlay,.note-modal-overlay,.notes-panel-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:100
+}
+.modal-overlay.show,.note-modal-overlay.show,.notes-panel-overlay.show{display:flex}
+.modal,.note-modal,.notes-panel{
+  background:var(--panel);color:var(--text);border-radius:14px;padding:22px;width:90%;max-width:960px;max-height:84vh;overflow:auto;box-shadow:var(--shadow)
+}
+.note-modal{max-width:440px}
+.notes-panel{max-width:520px;display:flex;flex-direction:column}
+.modal h2,.notes-panel h3,.note-modal h3{margin-top:0}
+.results-summary{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px
+}
+.stat{
+  background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center
+}
+.stat .num{font-size:28px;font-weight:700}
+.results-table{width:100%;border-collapse:collapse}
+.results-table th,.results-table td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+.results-table tr.correct-row{background:rgba(40,167,69,.06)}
+.results-table tr.incorrect-row{background:rgba(220,53,69,.06)}
+.close-row{display:flex;gap:10px;margin-top:16px}
+.close-row button{
+  flex:1;background:#f3f4f6;color:#111827;border:1px solid #d1d5db;border-radius:4px;padding:10px 16px;font-weight:700
+}
+.hl-floating-toolbar{
+  position:fixed;z-index:9999;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 12px;
+  display:none;flex-direction:column;gap:8px;min-width:150px;box-shadow:0 8px 32px rgba(0,0,0,.18)
+}
+.hl-floating-toolbar.show{display:flex;animation:toolbarPop .15s cubic-bezier(.34,1.56,.64,1)}
+@keyframes toolbarPop{from{opacity:0;transform:translateY(8px) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hl-section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#999;opacity:.8;padding:0 2px}
+.hl-colors-row{display:flex;gap:7px;align-items:center}
+.hl-dot{
+  width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.hl-dot:hover{transform:scale(1.2);border-color:#e0e0e0}
+.hl-dot.cy{background:#FEF08A}.hl-dot.cg{background:#BBF7D0}.hl-dot.cp{background:#FBCFE8}.hl-dot.cb{background:#BFDBFE}
+.hl-divider{height:1px;background:var(--border);margin:0 -2px}
+.hl-text-btn{
+  display:flex;align-items:center;gap:7px;padding:6px 10px;border:none;border-radius:4px;background:none;color:var(--text);font-size:13px;font-weight:500;text-align:left;width:100%
+}
+.hl-text-btn.note-btn:hover{color:var(--accent);background:rgba(74,144,226,.08)}
+.hl-text-btn.remove-btn:hover{color:#F59E0B;background:#fffbeb}
+.hl-text-btn.clear-btn:hover{color:var(--incorrect);background:#fff5f5}
+mark.hl-y{background:var(--yellow);color:inherit;border-radius:3px;padding:1px 0;cursor:pointer}
+mark.hl-g{background:var(--green);color:inherit;border-radius:3px;padding:1px 0;cursor:pointer}
+mark.hl-p{background:var(--pink);color:inherit;border-radius:3px;padding:1px 0;cursor:pointer}
+mark.hl-b{background:var(--blue);color:inherit;border-radius:3px;padding:1px 0;cursor:pointer}
+.excerpt-preview{background:#FEF08A;border-radius:6px;padding:8px 12px;font-size:13px;font-style:italic;color:#333;margin-bottom:14px;max-height:60px;overflow:hidden}
+.note-textarea{width:100%;min-height:100px;resize:vertical;padding:10px;border:1.5px solid #bfbfbf;border-radius:8px}
+.note-textarea:focus{border-color:var(--accent-2);outline:none}
+.note-actions{display:flex;gap:10px;margin-top:12px}
+.note-actions button{flex:1;padding:8px 18px;border-radius:4px;font-size:14px;font-weight:700}
+.save-btn{background:var(--accent);color:#fff;border:none}
+.cancel-btn{background:#f3f4f6;color:#111827;border:1px solid #d1d5db}
+.note-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px}
+.note-excerpt{display:block;background:#FEF08A;border-radius:4px;padding:3px 8px;font-size:12px;font-style:italic;color:#333;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note-delete{border:1px solid #ddd;border-radius:4px;background:none;color:var(--incorrect);cursor:pointer;font-size:13px;font-weight:600;padding:4px 10px}
+.answer-highlight{
+  background-color:#ffeb3b;font-weight:bold;border-radius:3px;padding:2px 4px;position:relative;color:#000 !important
+}
+.answer-highlight .badge{
+  position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:#1a73e8;color:#fff;
+  font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:10;box-shadow:0 1px 3px rgba(0,0,0,.3)
+}
+.watermark{
+  position:fixed;right:16px;bottom:94px;font-size:13px;font-weight:700;opacity:.18;pointer-events:none;z-index:10
+}
+[data-theme="dark"] .watermark{opacity:.25}
+@media (max-width: 900px){
+  .header-right .tg-pill-btn span:last-child{display:none}
+  .results-summary{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="app-header">
+  <div class="header-title">IELTS Reading Test</div>
+  <div class="header-center">
+    <button class="circle-btn" id="timerToggle" title="Start/Pause">▶</button>
+    <button class="circle-btn" id="timerReset" title="Reset">↺</button>
+    <div class="timer" id="timer">20:00</div>
+  </div>
+  <div class="header-right">
+    <button class="notes-btn" id="openNotes">📝 Notes</button>
+    <button class="circle-btn" id="themeToggle" title="Night mode">🌙</button>
+    <a class="tg-pill-btn" href="https://t.me/IELTS_MOCKZONE" target="_blank" rel="noopener">
+      <span class="tg-icon"></span><span>@IELTS_MOCKZONE</span>
+    </a>
+  </div>
+</div>
+
+<div class="main">
+  <div class="panel passage-panel" id="passagePanel">
+    <div class="part-rubric">
+      <h2>Part 3</h2>
+      <p>You should spend about 20 minutes on Questions 27-40, which are based on Reading Passage 3 below.</p>
+    </div>
+    <div class="pass-tabs">
+      <button class="pass-tab" type="button">Passage 3</button>
+    </div>
+    <div class="pass-title">What makes a musical expert?</div>
+    <div class="pass-subtitle">Reading Passage 3</div>
+    <div class="passage-text" id="passageContent">
+      <p id="p1">How does someone become expert in music? And is it really possible to have a “talent” for music?</p>
+      <p id="p2">Does that class of people acknowledged to be musical experts just have more of the same basic skills we are all endowed with, or do they have a set of abilities — or neural structures — that are totally different from those of the rest of us? Are high levels of musical achievement simply the result of training and practice, or are they based on innate brain structure — what we refer to as “talent”? Talent can be defined as something that originates in genetic structures and that is identifiable by trained people who can recognize its existence before a person has achieved exceptional levels of performance. The emphasis on early identification means that to investigate it, we study the development of skills in children.</p>
+      <p id="p3">It is evident that some children acquire skills more rapidly than others: the age of onset for walking and talking varies widely, even between children in the same household. There may be genetic factors at work, but these are closely linked with other factors — with a presumably environmental component — such as motivation and family dynamics. Similar factors can influence musical development and can mask the contribution of genetics to musical ability.</p>
+      <p id="p4">Brain studies, so far, haven’t been of much use in sorting out the issues. Gottfried Schlaug at Harvard collected brain scans of individuals with absolute pitch (AP) and showed that a region in the brain called the planum temporale is larger in these people than in others. This suggests that the planum is involved in AP, but it’s not clear if it starts out larger in people who eventually acquire AP, or if the acquisition of AP makes the planum increase in size.</p>
+      <p id="p5">Results of research into the areas of the brain involved in skilled motor movement are more conclusive. Studies of violin players have shown that the region of the brain responsible for controlling the movement of the left hand (the hand that requires greater precision in violin playing) increases in size as a result of practice. We do not know yet if the propensity for increase pre-exists in some people and not others.</p>
+      <p id="p6">The evidence against talent comes from research on how much training the experts do. Like experts in mathematics, chess, or sports, experts in music require lengthy periods of instruction and practice. In several studies, the very best music students were found to have practiced more than twice as much as the others. In another study, students were secretly divided into two groups based on teachers’ perceptions of their talent. Several years later, it was found that the students who achieved the highest performance ratings had practiced the most, irrespective of which “talent” group they had been assigned to, suggesting that practice does not merely correlate with achievement, but causes it.</p>
+      <p id="p7">Anders Ericsson, at Florida State University, approaches the topic of musical expertise as a general problem in cognitive psychology. He takes as a starting point the assumption that there are certain issues involved in becoming an expert at anything; that we can learn about musical expertise by studying expert chess players, athletes, artists, mathematicians, as well as the musicians themselves. The emerging picture from such studies is that ten thousand hours of practice is required to achieve the level of mastery associated with being a world-class expert — in anything. In study after study, of composers, ice skaters, concert pianists, chess players and master criminals, this number comes up again and again. Someone would do this amount of practice if they practiced, for example, roughly 20 hours a week for ten years. Of course, this does not address why some people do not seem to get anywhere when they practice, and why some people get more out of their practice sessions than others. But no-one has yet found a case in which true world-class expertise was accomplished in less time. It seems that it takes the brain this long to assimilate all that it needs to know to achieve true mastery.</p>
+      <p id="p8">The ten-thousand-hour theory is consistent with what we know about how the brain learns. Learning requires the assimilation and consolidation of information in neural tissue. The more experiences we have with something, the stronger the memory or learning trace for that experience becomes. Although people differ in how long it takes them to consolidate information neurally, it remains true that increased practice leads to a greater number of neural traces, which create stronger memory representation.</p>
+      <p id="p9">The classic rebuttal to this theory goes something like this: “What about Mozart? I hear that he composed his first symphony at the age of four!” First, there is a factual error here: Mozart did not write it until he was eight, still, this is unusual, to say the least. However, this early work received little acclaim and was not performed very often. In fact, the only reason we know about it is because the child who wrote it grew up to become Mozart. And Mozart had an expert teacher in his father, who was renowned as a teacher of musicians all over Europe. We do not know how much Mozart practiced, but if he started at age two and worked thirty-two hours a week (quite possible, given that his father was a stern taskmaster) he would have made his ten thousand hours by the time he composed his first symphony. This does not mean that there are no genetic factors involved in Mozart’s greatness, but that inborn traits may not be the only cause.</p>
+    </div>
+  </div>
+
+  <div class="divider" id="divider" title="Resize panels"></div>
+
+  <div class="panel questions-panel" id="questionsPanel">
+    <div class="q-card">
+      <h3>Questions 27-30</h3>
+      <p class="instructions">Choose the correct letter, <strong>A, B, C or D</strong>.</p>
+
+      <div class="question-item" id="question-27" data-q="27">
+        <p class="question-text"><span class="q-num">27</span> In the first paragraph, the writer suggests that a musician who is talented is someone</p>
+        <div class="option-list">
+          <label class="option"><input type="radio" name="q27" value="A"> <span>A who is aware of being set apart from other people.</span></label>
+          <label class="option"><input type="radio" name="q27" value="B"> <span>B whose brain structure is unlike that of other people.</span></label>
+          <label class="option"><input type="radio" name="q27" value="C"> <span>C who can perform extremely well in early childhood.</span></label>
+          <label class="option"><input type="radio" name="q27" value="D"> <span>D whose essential skills are more varied than those of ordinary people.</span></label>
+        </div>
+        <div class="correct-answer-display" id="cad-27"></div>
+        <button class="explain-toggle" type="button" data-target="exp-27">Show explanation</button>
+        <div class="explanation" id="exp-27"></div>
+      </div>
+
+      <div class="question-item" id="question-28" data-q="28">
+        <p class="question-text"><span class="q-num">28</span> According to the writer, what is unclear about the findings of Gottfried Schlaug?</p>
+        <div class="option-list">
+          <label class="option"><input type="radio" name="q28" value="A"> <span>A which part of the brain is linked to a particular musical skill.</span></label>
+          <label class="option"><input type="radio" name="q28" value="B"> <span>B which type of musical skill leads to the greatest change in the brain.</span></label>
+          <label class="option"><input type="radio" name="q28" value="C"> <span>C whether a feature of the brain is a cause or an effect of a musical skill.</span></label>
+          <label class="option"><input type="radio" name="q28" value="D"> <span>D whether the acquisition of a musical skill is easier for some people than others.</span></label>
+        </div>
+        <div class="correct-answer-display" id="cad-28"></div>
+        <button class="explain-toggle" type="button" data-target="exp-28">Show explanation</button>
+        <div class="explanation" id="exp-28"></div>
+      </div>
+
+      <div class="question-item" id="question-29" data-q="29">
+        <p class="question-text"><span class="q-num">29</span> According to the writer, what has been established by studies of violin players?</p>
+        <div class="option-list">
+          <label class="option"><input type="radio" name="q29" value="A"> <span>A Changes may occur in the brain following violin practice.</span></label>
+          <label class="option"><input type="radio" name="q29" value="B"> <span>B Left-handed violinists have a different brain structure from other people.</span></label>
+          <label class="option"><input type="radio" name="q29" value="C"> <span>C A violinist’s hand size is not due to practice but to genetic factors.</span></label>
+          <label class="option"><input type="radio" name="q29" value="D"> <span>D Violinists are born with brains that have a particular structure.</span></label>
+        </div>
+        <div class="correct-answer-display" id="cad-29"></div>
+        <button class="explain-toggle" type="button" data-target="exp-29">Show explanation</button>
+        <div class="explanation" id="exp-29"></div>
+      </div>
+
+      <div class="question-item" id="question-30" data-q="30">
+        <p class="question-text"><span class="q-num">30</span> According to the writer, findings on the amount of practice done by expert musicians suggest that</p>
+        <div class="option-list">
+          <label class="option"><input type="radio" name="q30" value="A"> <span>A talent may have little to do with expertise.</span></label>
+          <label class="option"><input type="radio" name="q30" value="B"> <span>B practice may actually prevent the development of talent.</span></label>
+          <label class="option"><input type="radio" name="q30" value="C"> <span>C talent may not be recognised by teachers.</span></label>
+          <label class="option"><input type="radio" name="q30" value="D"> <span>D expertise may be related to quality of instruction.</span></label>
+        </div>
+        <div class="correct-answer-display" id="cad-30"></div>
+        <button class="explain-toggle" type="button" data-target="exp-30">Show explanation</button>
+        <div class="explanation" id="exp-30"></div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <h3>Questions 31-36</h3>
+      <p class="instructions">Do the following statements agree with the claims of the writer in Reading Passage?</p>
+      <p class="instructions">Write <strong>YES</strong> if the statement agrees with the claims of the writer, <strong>NO</strong> if the statement contradicts the claims of the writer, and <strong>NOT GIVEN</strong> if it is impossible to say what the writer thinks about this.</p>
+
+      <div class="question-item" id="question-31" data-q="31">
+        <p class="question-text"><span class="q-num">31</span> Anders Ericsson’s work with cognitive psychology has influenced other researchers.</p>
+        <div class="option-list">
+          <label class="yn-option"><input type="radio" name="q31" value="YES"> <span>YES</span></label>
+          <label class="yn-option"><input type="radio" name="q31" value="NO"> <span>NO</span></label>
+          <label class="yn-option"><input type="radio" name="q31" value="NOT GIVEN"> <span>NOT GIVEN</span></label>
+        </div>
+        <div class="correct-answer-display" id="cad-31"></div>
+        <button class="explain-toggle" type="button" data-target="exp-31">Show explanation</button>
+        <div class="explanation" id="exp-31"></div>
+      </div>
+
+      <div class="question-item" id="question-32" data-q="32">
+        <p class="question-text"><span class="q-num">32</span> Different areas of expertise seem to have one specific thing in common.</p>
+        <div class="option-list">
+          <label class="yn-option"><input type="radio" name="q32" value="YES"> <span>YES</span></label>
+          <label class="yn-option"><input type="radio" name="q32" value="NO"> <span>NO</span></label>
+          <label class="yn-option"><input type="radio" name="q32" value="NOT GIVEN"> <span>NOT GIVEN</span></label>
+        </div>
+        <div class="correct-answer-display" id="cad-32"></div>
+        <button class="explain-toggle" type="button" data-target="exp-32">Show explanation</button>
+        <div class="explanation" id="exp-32"></div>
+      </div>
+
+      <div class="question-item" id="question-33" data-q="33">
+        <p class="question-text"><span class="q-num">33</span> In order to be useful, practice must be carried out regularly every day.</p>
+        <div class="option-list">
+          <label class="yn-option"><input type="radio" name="q33" value="YES"> <span>YES</span></label>
+          <label class="yn-option"><input type="radio" name="q33" value="NO"> <span>NO</span></label>
+          <label class="yn-option"><input type="radio" name="q33" value="NOT GIVEN"> <span>NOT GIVEN</span></label>
+        </div>
+        <div class="correct-answer-display" id="cad-33"></div>
+        <button class="explain-toggle" type="button" data-target="exp-33">Show explanation</button>
+        <div class="explanation" id="exp-33"></div>
+      </div>
+
+      <div class="question-item" id="question-34" data-q="34">
+        <p class="question-text"><span class="q-num">34</span> Anyone who practices for long enough can reach the level of a world-class expert.</p>
+        <div class="option-list">
+          <label class="yn-option"><input type="radio" name="q34" value="YES"> <span>YES</span></label>
+          <label class="yn-option"><input type="radio" name="q34" value="NO"> <span>NO</span></label>
+          <label class="yn-option"><input type="radio" name="q34" value="NOT GIVEN"> <span>NOT GIVEN</span></label>
+        </div>
+        <div class="correct-answer-display" id="cad-34"></div>
+        <button class="explain-toggle" type="button" data-target="exp-34">Show explanation</button>
+        <div class="explanation" id="exp-34"></div>
+      </div>
+
+      <div class="question-item" id="question-35" data-q="35">
+        <p class="question-text"><span class="q-num">35</span> Occasionally, someone can become an expert at global level with fewer than 10,000 hours’ practice.</p>
+        <div class="option-list">
+          <label class="yn-option"><input type="radio" name="q35" value="YES"> <span>YES</span></label>
+          <label class="yn-option"><input type="radio" name="q35" value="NO"> <span>NO</span></label>
+          <label class="yn-option"><input type="radio" name="q35" value="NOT GIVEN"> <span>NOT GIVEN</span></label>
+        </div>
+        <div class="correct-answer-display" id="cad-35"></div>
+        <button class="explain-toggle" type="button" data-target="exp-35">Show explanation</button>
+        <div class="explanation" id="exp-35"></div>
+      </div>
+
+      <div class="question-item" id="question-36" data-q="36">
+        <p class="question-text"><span class="q-num">36</span> Existing knowledge of learning and cognitive skills supports the importance of practice.</p>
+        <div class="option-list">
+          <label class="yn-option"><input type="radio" name="q36" value="YES"> <span>YES</span></label>
+          <label class="yn-option"><input type="radio" name="q36" value="NO"> <span>NO</span></label>
+          <label class="yn-option"><input type="radio" name="q36" value="NOT GIVEN"> <span>NOT GIVEN</span></label>
+        </div>
+        <div class="correct-answer-display" id="cad-36"></div>
+        <button class="explain-toggle" type="button" data-target="exp-36">Show explanation</button>
+        <div class="explanation" id="exp-36"></div>
+      </div>
+    </div>
+
+    <div class="q-card">
+      <h3>Questions 37-40</h3>
+      <p class="instructions">Complete the summary using the list of words, <strong>A-J</strong>, below.</p>
+      <div class="word-bank">
+        <strong>Mozart</strong>
+        <p>The case of Mozart could be quoted as evidence against the 10,000-hour-practice theory. However, the writer points out that the young Mozart received a lot of <strong>37</strong> from his father, and that the symphony he wrote at the age of <strong>38</strong> was not <strong>39</strong> and may be of only academic interest. The case therefore supports the view that expertise is not solely the result of <strong>40</strong> characteristics.</p>
+        <div class="word-bank-grid">
+          <div><strong>A</strong> popular</div>
+          <div><strong>B</strong> artistic</div>
+          <div><strong>C</strong> completed</div>
+          <div><strong>D</strong> eight</div>
+          <div><strong>E</strong> tuition</div>
+          <div><strong>F</strong> encouragement</div>
+          <div><strong>G</strong> inherited</div>
+          <div><strong>H</strong> four</div>
+          <div><strong>I</strong> practice</div>
+          <div><strong>J</strong> two</div>
+        </div>
+      </div>
+      <div class="summary-box">
+        Mozart received a lot of
+        <select class="answer-input" id="q37" name="q37">
+          <option value="">Select</option>
+          <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option>
+          <option>F</option><option>G</option><option>H</option><option>I</option><option>J</option>
+        </select>
+        from his father, and the symphony he wrote at the age of
+        <select class="answer-input" id="q38" name="q38">
+          <option value="">Select</option>
+          <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option>
+          <option>F</option><option>G</option><option>H</option><option>I</option><option>J</option>
+        </select>
+        was not
+        <select class="answer-input" id="q39" name="q39">
+          <option value="">Select</option>
+          <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option>
+          <option>F</option><option>G</option><option>H</option><option>I</option><option>J</option>
+        </select>
+        and may be of only academic interest. So expertise is not solely the result of
+        <select class="answer-input" id="q40" name="q40">
+          <option value="">Select</option>
+          <option>A</option><option>B</option><option>C</option><option>D</option><option>E</option>
+          <option>F</option><option>G</option><option>H</option><option>I</option><option>J</option>
+        </select>
+        characteristics.
+      </div>
+
+      <div class="question-item" id="question-37" data-q="37">
+        <div class="correct-answer-display" id="cad-37"></div>
+        <button class="explain-toggle" type="button" data-target="exp-37">Show explanation for 37</button>
+        <div class="explanation" id="exp-37"></div>
+      </div>
+      <div class="question-item" id="question-38" data-q="38">
+        <div class="correct-answer-display" id="cad-38"></div>
+        <button class="explain-toggle" type="button" data-target="exp-38">Show explanation for 38</button>
+        <div class="explanation" id="exp-38"></div>
+      </div>
+      <div class="question-item" id="question-39" data-q="39">
+        <div class="correct-answer-display" id="cad-39"></div>
+        <button class="explain-toggle" type="button" data-target="exp-39">Show explanation for 39</button>
+        <div class="explanation" id="exp-39"></div>
+      </div>
+      <div class="question-item" id="question-40" data-q="40">
+        <div class="correct-answer-display" id="cad-40"></div>
+        <button class="explain-toggle" type="button" data-target="exp-40">Show explanation for 40</button>
+        <div class="explanation" id="exp-40"></div>
+      </div>
+    </div>
+
+    <div class="explanations-panel" id="allExplanationsPanel">
+      <h3>Answer explanations</h3>
+      <div class="explanations-list" id="allExplanationsList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-arrows">
+    <button class="nav-arrow prev" id="prevBtn">◄</button>
+    <button class="nav-arrow next" id="nextBtn">►</button>
+  </div>
+  <div class="part-tabs">
+    <button class="part-tab active" type="button">Part 3</button>
+  </div>
+  <div class="qnav-wrap">
+    <div class="qnav" id="qnav"></div>
+  </div>
+  <div class="bottom-right">
+    <div class="answered-counter" id="answeredCounter">0 of 14 answered</div>
+    <button class="check-btn" id="checkBtn">✓ Check Answers</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="resultsModal">
+  <div class="modal">
+    <h2>My Result</h2>
+    <div class="results-summary">
+      <div class="stat"><div>Score</div><div class="num" id="scoreNum">0/14</div></div>
+      <div class="stat"><div>Correct</div><div class="num" id="correctNum">0</div></div>
+      <div class="stat"><div>Incorrect / blank</div><div class="num" id="incorrectNum">14</div></div>
+    </div>
+    <table class="results-table">
+      <thead>
+        <tr><th>Q</th><th>Your answer</th><th>Correct answer</th><th>Explanation</th></tr>
+      </thead>
+      <tbody id="resultsTbody"></tbody>
+    </table>
+    <div class="close-row">
+      <button type="button" id="retakeBtn">🔄 Retake Test</button>
+      <button type="button" id="closeResultsBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="hl-floating-toolbar" id="hlToolbar">
+  <div class="hl-section-label">Highlight</div>
+  <div class="hl-colors-row">
+    <button class="hl-dot cy" type="button" data-color="y"></button>
+    <button class="hl-dot cg" type="button" data-color="g"></button>
+    <button class="hl-dot cp" type="button" data-color="p"></button>
+    <button class="hl-dot cb" type="button" data-color="b"></button>
+  </div>
+  <div class="hl-divider"></div>
+  <button class="hl-text-btn note-btn" type="button" id="noteBtn">✏ Note</button>
+  <button class="hl-text-btn remove-btn" type="button" id="removeHlBtn">🗑 Remove</button>
+  <button class="hl-text-btn clear-btn" type="button" id="clearAllHlBtn">✕ Clear all</button>
+</div>
+
+<div class="note-modal-overlay" id="noteModalOverlay">
+  <div class="note-modal">
+    <h3>✏️ Add Note</h3>
+    <div class="excerpt-preview" id="noteExcerptPreview"></div>
+    <textarea class="note-textarea" id="noteTextarea" placeholder="Write your note..."></textarea>
+    <div class="note-actions">
+      <button class="save-btn" type="button" id="saveNoteBtn">Save</button>
+      <button class="cancel-btn" type="button" id="cancelNoteBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="notes-panel-overlay" id="notesPanelOverlay">
+  <div class="notes-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h3>📝 My Notes</h3>
+      <button class="circle-btn" type="button" id="closeNotesBtn">×</button>
+    </div>
+    <div id="notesList"></div>
+  </div>
+</div>
+
+<div class="watermark">@IELTS_MOCKZONE</div>
+
+<script>
+const questionNumbers = Array.from({length:14}, (_,i)=>i+27);
+const correctAnswers = {
+  27:'C', 28:'C', 29:'A', 30:'A',
+  31:'NOT GIVEN', 32:'YES', 33:'NOT GIVEN', 34:'NO', 35:'NO', 36:'YES',
+  37:'E', 38:'D', 39:'A', 40:'G'
+};
+const optionText = {
+  27:{A:'A',B:'B',C:'C',D:'D'}, 28:{A:'A',B:'B',C:'C',D:'D'}, 29:{A:'A',B:'B',C:'C',D:'D'}, 30:{A:'A',B:'B',C:'C',D:'D'},
+  31:{'YES':'YES','NO':'NO','NOT GIVEN':'NOT GIVEN'}, 32:{'YES':'YES','NO':'NO','NOT GIVEN':'NOT GIVEN'},
+  33:{'YES':'YES','NO':'NO','NOT GIVEN':'NOT GIVEN'}, 34:{'YES':'YES','NO':'NO','NOT GIVEN':'NOT GIVEN'},
+  35:{'YES':'YES','NO':'NO','NOT GIVEN':'NOT GIVEN'}, 36:{'YES':'YES','NO':'NO','NOT GIVEN':'NOT GIVEN'},
+  37:{A:'A',B:'B',C:'C',D:'D',E:'E',F:'F',G:'G',H:'H',I:'I',J:'J'},
+  38:{A:'A',B:'B',C:'C',D:'D',E:'E',F:'F',G:'G',H:'H',I:'I',J:'J'},
+  39:{A:'A',B:'B',C:'C',D:'D',E:'E',F:'F',G:'G',H:'H',I:'I',J:'J'},
+  40:{A:'A',B:'B',C:'C',D:'D',E:'E',F:'F',G:'G',H:'H',I:'I',J:'J'}
+};
+const explanations = {
+  27: {
+    text: "The passage defines talent as something that can be identified very early, before exceptional achievement is fully developed. Option C is the closest match; the other options are not stated.",
+    evidence: "identifiable by trained people who can recognize its existence before a person has achieved exceptional levels of performance"
+  },
+  28: {
+    text: "Schlaug’s scans show a larger planum temporale in people with absolute pitch, but the writer says it is unclear whether that brain feature came first or resulted from acquiring the skill.",
+    evidence: "it’s not clear if it starts out larger in people who eventually acquire AP, or if the acquisition of AP makes the planum increase in size"
+  },
+  29: {
+    text: "The violin studies show brain change after practice. The passage says the area controlling the left hand increases in size as a result of practice.",
+    evidence: "increases in size as a result of practice"
+  },
+  30: {
+    text: "The strongest students practiced the most, regardless of teachers’ earlier views of their talent. This supports the idea that expertise may depend more on practice than on innate talent.",
+    evidence: "the students who achieved the highest performance ratings had practiced the most"
+  },
+  31: {
+    text: "The passage introduces Anders Ericsson and his approach, but it does not say that his work influenced other researchers. That point is not stated.",
+    evidence: ""
+  },
+  32: {
+    text: "The writer says we can study musical expertise by comparing it with expertise in chess, sport, mathematics, and other fields. The shared factor is the long practice needed for mastery.",
+    evidence: "ten thousand hours of practice is required to achieve the level of mastery associated with being a world-class expert — in anything"
+  },
+  33: {
+    text: "The writer gives an example of 20 hours a week for ten years, but never says practice must happen every day. So the statement cannot be confirmed.",
+    evidence: ""
+  },
+  34: {
+    text: "The passage explicitly says some people do not seem to get anywhere when they practice. So it is wrong to say anyone can definitely become world-class just by practicing long enough.",
+    evidence: "some people do not seem to get anywhere when they practice"
+  },
+  35: {
+    text: "The writer says no one has yet found a genuine case of world-class expertise achieved in less time. That directly contradicts the statement.",
+    evidence: "no-one has yet found a case in which true world-class expertise was accomplished in less time"
+  },
+  36: {
+    text: "The next paragraph says the ten-thousand-hour theory fits what we know about how the brain learns. That supports the importance of practice.",
+    evidence: "The ten-thousand-hour theory is consistent with what we know about how the brain learns"
+  },
+  37: {
+    text: "Mozart’s father was described as an expert teacher. That matches tuition, not encouragement or practice.",
+    evidence: "Mozart had an expert teacher in his father"
+  },
+  38: {
+    text: "The passage corrects the common claim and states clearly that Mozart wrote it at eight, not four.",
+    evidence: "Mozart did not write it until he was eight"
+  },
+  39: {
+    text: "The work received little acclaim and was not often performed, so it was not popular. Therefore A is correct.",
+    evidence: "this early work received little acclaim and was not performed very often"
+  },
+  40: {
+    text: "The final sentence says inborn traits are not the only cause. That means expertise is not solely the result of inherited characteristics.",
+    evidence: "inborn traits may not be the only cause"
+  }
+};
+
+let currentQuestion = 27;
+let checked = false;
+let timerRunning = false;
+let timeInSeconds = 20 * 60;
+let timerInterval = null;
+let savedRange = null;
+let activeHLMark = null;
+let notesData = [];
+let noteIdCounter = 0;
+const originalPassageHTML = document.getElementById('passageContent').innerHTML;
+
+function initialize(){
+  buildQNav();
+  updateAnsweredCounter();
+  updateTimerDisplay();
+  bindEvents();
+  populateExplanations();
+  goToQuestion(27);
+}
+function buildQNav(){
+  const qnav = document.getElementById('qnav');
+  qnav.innerHTML = '';
+  questionNumbers.forEach(q => {
+    const btn = document.createElement('button');
+    btn.className = 'subQuestion';
+    btn.type = 'button';
+    btn.dataset.q = q;
+    btn.textContent = q;
+    btn.addEventListener('click', () => goToQuestion(q));
+    qnav.appendChild(btn);
+  });
+}
+function bindEvents(){
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const root = document.documentElement;
+    const dark = root.getAttribute('data-theme') === 'dark';
+    if(dark){ root.removeAttribute('data-theme'); document.getElementById('themeToggle').textContent = '🌙'; }
+    else { root.setAttribute('data-theme', 'dark'); document.getElementById('themeToggle').textContent = '☀️'; }
+  });
+  document.getElementById('timerToggle').addEventListener('click', toggleTimer);
+  document.getElementById('timerReset').addEventListener('click', resetTimer);
+  document.getElementById('prevBtn').addEventListener('click', previousQuestion);
+  document.getElementById('nextBtn').addEventListener('click', nextQuestion);
+  document.getElementById('checkBtn').addEventListener('click', () => checked ? showResultsModal() : checkAnswers());
+  document.getElementById('closeResultsBtn').addEventListener('click', () => document.getElementById('resultsModal').classList.remove('show'));
+  document.getElementById('retakeBtn').addEventListener('click', () => location.reload());
+
+  document.querySelectorAll('input[type="radio"], select').forEach(el => {
+    el.addEventListener('change', () => {
+      updateAnsweredCounter();
+      updateNavStates();
+    });
+  });
+
+  document.querySelectorAll('.explain-toggle').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const target = document.getElementById(btn.dataset.target);
+      target.classList.toggle('show');
+      btn.textContent = target.classList.contains('show') ? 'Hide explanation' : (btn.textContent.includes('for') ? btn.textContent : 'Show explanation');
+      if(!btn.textContent.includes('for') && !target.classList.contains('show')) btn.textContent = 'Show explanation';
+    });
+  });
+
+  // results/backdrop modals
+  ['resultsModal','noteModalOverlay','notesPanelOverlay'].forEach(id => {
+    document.getElementById(id).addEventListener('click', (e) => {
+      if(e.target.id === id) e.currentTarget.classList.remove('show');
+    });
+  });
+
+  // notes
+  document.getElementById('openNotes').addEventListener('click', () => {
+    renderNotesList();
+    document.getElementById('notesPanelOverlay').classList.add('show');
+  });
+  document.getElementById('closeNotesBtn').addEventListener('click', () => document.getElementById('notesPanelOverlay').classList.remove('show'));
+  document.getElementById('noteBtn').addEventListener('click', () => {
+    const excerpt = activeHLMark ? activeHLMark.textContent : (savedRange ? savedRange.toString() : '');
+    openNoteInput(excerpt);
+  });
+  document.getElementById('cancelNoteBtn').addEventListener('click', closeNoteInput);
+  document.getElementById('saveNoteBtn').addEventListener('click', saveNote);
+
+  // highlights
+  document.addEventListener('mouseup', () => setTimeout(handleSelection, 10));
+  document.addEventListener('mousedown', (e) => {
+    const toolbar = document.getElementById('hlToolbar');
+    if(!toolbar.contains(e.target) && !e.target.closest('mark')) toolbar.classList.remove('show');
+  });
+  document.querySelectorAll('.hl-dot').forEach(btn => btn.addEventListener('click', () => applyHL(btn.dataset.color)));
+  document.getElementById('removeHlBtn').addEventListener('click', removeCurrentHL);
+  document.getElementById('clearAllHlBtn').addEventListener('click', clearAllHL);
+  document.addEventListener('click', e => {
+    const mark = e.target.closest('mark.hl-y, mark.hl-g, mark.hl-p, mark.hl-b');
+    if(mark){
+      activeHLMark = mark;
+      savedRange = null;
+      positionToolbar(e.clientX, e.clientY);
+    }
+  });
+
+  // divider
+  initDivider();
+}
+function populateExplanations(){
+  questionNumbers.forEach(q => {
+    const exp = document.getElementById(`exp-${q}`);
+    if(exp){
+      const ans = correctAnswers[q];
+      const ev = explanations[q].evidence ? `<div style="margin-top:8px"><strong>Evidence:</strong> ${escapeHTML(explanations[q].evidence)}</div>` : `<div style="margin-top:8px"><strong>Evidence:</strong> Not given in the passage.</div>`;
+      exp.innerHTML = `<strong>Correct answer:</strong> ${ans}<br>${escapeHTML(explanations[q].text)}${ev}`;
+    }
+  });
+  const list = document.getElementById('allExplanationsList');
+  list.innerHTML = '';
+  questionNumbers.forEach(q => {
+    const item = document.createElement('div');
+    item.className = 'explanation-mini';
+    item.innerHTML = `<strong>${q}. ${correctAnswers[q]}</strong><br>${escapeHTML(explanations[q].text)}`;
+    list.appendChild(item);
+  });
+}
+function escapeHTML(str){
+  return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+function getUserAnswer(q){
+  if(q <= 36){
+    const checkedRadio = document.querySelector(`input[name="q${q}"]:checked`);
+    return checkedRadio ? checkedRadio.value : '';
+  }
+  const sel = document.getElementById(`q${q}`);
+  return sel ? sel.value : '';
+}
+function updateAnsweredCounter(){
+  const answered = questionNumbers.filter(q => !!getUserAnswer(q)).length;
+  document.getElementById('answeredCounter').textContent = `${answered} of 14 answered`;
+}
+function updateNavStates(){
+  document.querySelectorAll('.subQuestion').forEach(btn => {
+    const q = Number(btn.dataset.q);
+    btn.classList.remove('answered');
+    if(getUserAnswer(q)) btn.classList.add('answered');
+    if(q === currentQuestion) btn.classList.add('active'); else btn.classList.remove('active');
+  });
+}
+function goToQuestion(q){
+  currentQuestion = q;
+  updateNavStates();
+  const card = document.getElementById(`question-${q}`);
+  if(card) card.scrollIntoView({behavior:'smooth', block:'center'});
+}
+function previousQuestion(){ if(currentQuestion > 27) goToQuestion(currentQuestion - 1); }
+function nextQuestion(){ if(currentQuestion < 40) goToQuestion(currentQuestion + 1); }
+function updateTimerDisplay(){
+  const m = Math.floor(timeInSeconds / 60).toString().padStart(2,'0');
+  const s = (timeInSeconds % 60).toString().padStart(2,'0');
+  const el = document.getElementById('timer');
+  el.textContent = `${m}:${s}`;
+  el.classList.toggle('low', timeInSeconds <= 300);
+}
+function toggleTimer(){
+  const btn = document.getElementById('timerToggle');
+  if(timerRunning){
+    clearInterval(timerInterval); timerRunning = false; btn.textContent = '▶'; return;
+  }
+  timerRunning = true; btn.textContent = '⏸';
+  timerInterval = setInterval(() => {
+    if(timeInSeconds <= 0){
+      clearInterval(timerInterval); timerRunning = false; btn.textContent = '▶';
+      if(!checked) checkAnswers();
+      return;
+    }
+    timeInSeconds--;
+    updateTimerDisplay();
+  }, 1000);
+}
+function resetTimer(){
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timeInSeconds = 20 * 60;
+  document.getElementById('timerToggle').textContent = '▶';
+  updateTimerDisplay();
+}
+function disableQuestionInputs(){
+  document.querySelectorAll('.questions-panel input, .questions-panel select').forEach(el => el.disabled = true);
+}
+function checkAnswers(){
+  checked = true;
+  clearInterval(timerInterval);
+  timerRunning = false;
+  document.getElementById('timerToggle').textContent = '▶';
+  disableQuestionInputs();
+
+  let correctCount = 0;
+  const tbody = document.getElementById('resultsTbody');
+  tbody.innerHTML = '';
+
+  // clear old styles
+  document.querySelectorAll('.option, .yn-option').forEach(el => el.classList.remove('correct','incorrect'));
+  document.querySelectorAll('.answer-input').forEach(el => el.classList.remove('correct','incorrect'));
+  document.querySelectorAll('.correct-answer-display').forEach(el => el.textContent = '');
+  document.querySelectorAll('.subQuestion').forEach(el => el.classList.remove('correct','incorrect'));
+
+  questionNumbers.forEach(q => {
+    const user = getUserAnswer(q);
+    const correct = correctAnswers[q];
+    const isCorrect = user === correct;
+    if(isCorrect) correctCount++;
+
+    const nav = document.querySelector(`.subQuestion[data-q="${q}"]`);
+    if(nav) nav.classList.add(isCorrect ? 'correct' : 'incorrect');
+
+    if(q <= 36){
+      const labels = document.querySelectorAll(`input[name="q${q}"]`);
+      labels.forEach(input => {
+        const wrap = input.closest('.option, .yn-option');
+        if(input.value === correct) wrap.classList.add('correct');
+        if(input.checked && input.value !== correct) wrap.classList.add('incorrect');
+      });
+    } else {
+      const sel = document.getElementById(`q${q}`);
+      sel.classList.add(isCorrect ? 'correct' : 'incorrect');
+    }
+
+    const cad = document.getElementById(`cad-${q}`);
+    if(cad) cad.innerHTML = isCorrect
+      ? `✓ Correct: <strong>${correct}</strong>`
+      : `➜ Correct answer: <strong>${correct}</strong>`;
+
+    const tr = document.createElement('tr');
+    tr.className = isCorrect ? 'correct-row' : 'incorrect-row';
+    tr.innerHTML = `<td>${q}</td><td>${user || '—'}</td><td>${correct}</td><td>${escapeHTML(explanations[q].text)}</td>`;
+    tbody.appendChild(tr);
+  });
+
+  document.getElementById('scoreNum').textContent = `${correctCount}/14`;
+  document.getElementById('correctNum').textContent = correctCount;
+  document.getElementById('incorrectNum').textContent = 14 - correctCount;
+  document.body.classList.add('review-mode');
+  document.getElementById('allExplanationsPanel').classList.add('show');
+
+  highlightCorrectAnswersInPassage();
+
+  document.getElementById('checkBtn').classList.add('result-btn');
+  document.getElementById('checkBtn').textContent = 'My Result';
+
+  showResultsModal();
+}
+function showResultsModal(){
+  document.getElementById('resultsModal').classList.add('show');
+}
+function highlightCorrectAnswersInPassage(){
+  const container = document.getElementById('passageContent');
+  container.innerHTML = originalPassageHTML;
+  const highlights = [
+    {question:27, text:'identifiable by trained people who can recognize its existence before a person has achieved exceptional levels of performance'},
+    {question:28, text:'it’s not clear if it starts out larger in people who eventually acquire AP, or if the acquisition of AP makes the planum increase in size'},
+    {question:29, text:'increases in size as a result of practice'},
+    {question:30, text:'the students who achieved the highest performance ratings had practiced the most'},
+    {question:32, text:'ten thousand hours of practice is required to achieve the level of mastery associated with being a world-class expert — in anything'},
+    {question:34, text:'some people do not seem to get anywhere when they practice'},
+    {question:35, text:'no-one has yet found a case in which true world-class expertise was accomplished in less time'},
+    {question:36, text:'The ten-thousand-hour theory is consistent with what we know about how the brain learns'},
+    {question:37, text:'Mozart had an expert teacher in his father'},
+    {question:38, text:'Mozart did not write it until he was eight'},
+    {question:39, text:'this early work received little acclaim and was not performed very often'},
+    {question:40, text:'inborn traits may not be the only cause'}
+  ];
+  highlights.forEach(h => applyEvidenceHighlight(container, h.text, h.question));
+}
+function applyEvidenceHighlight(container, text, q){
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+  let node;
+  const targetLower = text.toLowerCase();
+  while((node = walker.nextNode())){
+    const value = node.nodeValue;
+    const lower = value.toLowerCase();
+    const idx = lower.indexOf(targetLower);
+    if(idx !== -1){
+      const range = document.createRange();
+      range.setStart(node, idx);
+      range.setEnd(node, idx + text.length);
+      const span = document.createElement('span');
+      span.className = 'answer-highlight';
+      span.innerHTML = `${value.slice(idx, idx + text.length)}<span class="badge">${q}</span>`;
+      range.deleteContents();
+      range.insertNode(span);
+      return true;
+    }
+  }
+  return false;
+}
+function handleSelection(){
+  const sel = window.getSelection();
+  if(!sel.rangeCount || !sel.toString().trim()) return document.getElementById('hlToolbar').classList.remove('show');
+  const range = sel.getRangeAt(0);
+  const passage = document.getElementById('passagePanel');
+  const questions = document.getElementById('questionsPanel');
+  if(!(passage.contains(range.commonAncestorContainer) || questions.contains(range.commonAncestorContainer))){
+    document.getElementById('hlToolbar').classList.remove('show');
+    return;
+  }
+  savedRange = range.cloneRange();
+  activeHLMark = null;
+  const rect = range.getBoundingClientRect();
+  positionToolbar(rect.left + rect.width / 2, rect.top);
+}
+function positionToolbar(clientX, clientY){
+  const toolbar = document.getElementById('hlToolbar');
+  toolbar.classList.add('show');
+  const tw = 170, th = 150;
+  let lx = clientX - tw / 2;
+  let ly = clientY - th - 14;
+  if(ly < 8) ly = clientY + 20;
+  lx = Math.max(8, Math.min(window.innerWidth - tw - 8, lx));
+  toolbar.style.left = `${lx}px`;
+  toolbar.style.top = `${ly}px`;
+}
+function applyHL(color){
+  const toolbar = document.getElementById('hlToolbar');
+  if(activeHLMark){
+    activeHLMark.className = `hl-${color}`;
+    toolbar.classList.remove('show');
+    return;
+  }
+  if(!savedRange) return;
+  const mark = document.createElement('mark');
+  mark.className = `hl-${color}`;
+  try {
+    savedRange.surroundContents(mark);
+  } catch(e) {
+    const fragment = savedRange.extractContents();
+    mark.appendChild(fragment);
+    savedRange.insertNode(mark);
+  }
+  window.getSelection().removeAllRanges();
+  savedRange = null;
+  toolbar.classList.remove('show');
+}
+function unwrapElement(el){
+  const parent = el.parentNode;
+  while(el.firstChild) parent.insertBefore(el.firstChild, el);
+  parent.removeChild(el);
+  parent.normalize();
+}
+function removeCurrentHL(){
+  if(activeHLMark) unwrapElement(activeHLMark);
+  activeHLMark = null; savedRange = null;
+  document.getElementById('hlToolbar').classList.remove('show');
+}
+function clearAllHL(){
+  document.querySelectorAll('mark.hl-y, mark.hl-g, mark.hl-p, mark.hl-b').forEach(unwrapElement);
+  notesData = [];
+  renderNotesList();
+  document.getElementById('hlToolbar').classList.remove('show');
+}
+function openNoteInput(excerpt){
+  document.getElementById('noteExcerptPreview').textContent = excerpt || 'Selected text';
+  document.getElementById('noteTextarea').value = '';
+  document.getElementById('noteModalOverlay').classList.add('show');
+}
+function closeNoteInput(){
+  document.getElementById('noteModalOverlay').classList.remove('show');
+}
+function saveNote(){
+  const text = document.getElementById('noteTextarea').value.trim();
+  const excerpt = document.getElementById('noteExcerptPreview').textContent.trim();
+  if(!text) return;
+  notesData.push({id: ++noteIdCounter, text, excerpt});
+  renderNotesList();
+  closeNoteInput();
+}
+function renderNotesList(){
+  const list = document.getElementById('notesList');
+  if(!notesData.length){
+    list.innerHTML = `<div style="text-align:center;padding:28px;color:#999;font-size:14px">📝 No notes yet.<br>Select text and click ✏ Note</div>`;
+    return;
+  }
+  list.innerHTML = '';
+  notesData.forEach(note => {
+    const card = document.createElement('div');
+    card.className = 'note-card';
+    card.innerHTML = `<span class="note-excerpt">${escapeHTML(note.excerpt)}</span>
+      <div style="font-size:14px;line-height:1.5;margin-bottom:8px">${escapeHTML(note.text)}</div>`;
+    const btn = document.createElement('button');
+    btn.className = 'note-delete';
+    btn.textContent = '🗑 Delete';
+    btn.addEventListener('click', () => { notesData = notesData.filter(n => n.id !== note.id); renderNotesList(); });
+    card.appendChild(btn);
+    list.appendChild(card);
+  });
+}
+function initDivider(){
+  const divider = document.getElementById('divider');
+  const left = document.getElementById('passagePanel');
+  let startX = 0, startWidth = 0, dragging = false;
+  divider.addEventListener('mousedown', e => {
+    dragging = true;
+    startX = e.clientX;
+    startWidth = left.getBoundingClientRect().width;
+    document.body.style.cursor = 'col-resize';
+    e.preventDefault();
+  });
+  window.addEventListener('mousemove', e => {
+    if(!dragging) return;
+    const containerWidth = document.querySelector('.main').clientWidth;
+    let next = startWidth + (e.clientX - startX);
+    next = Math.max(240, Math.min(containerWidth - 240, next));
+    left.style.width = next + 'px';
+  });
+  window.addEventListener('mouseup', () => {
+    dragging = false;
+    document.body.style.cursor = '';
+  });
+}
+
+initialize();
+</script>
+</body>
+</html>

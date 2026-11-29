@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{TITLE}}</title>
+<style>
+{{CSS}}
+</style>
+</head>
+<body>
+<div class="app-header">
+  <div class="header-title" id="headerTitle"></div>
+  <div class="header-center">
+    <button class="circle-btn" id="timerToggle" title="Start/Pause">▶</button>
+    <button class="circle-btn" id="timerReset" title="Reset">↺</button>
+    <div class="timer" id="timer">20:00</div>
+  </div>
+  <div class="header-right">
+    <button class="notes-btn" id="openNotes">📝 Notes</button>
+    <button class="circle-btn" id="themeToggle" title="Night mode">🌙</button>
+    <a class="tg-pill-btn" id="brandPill" href="#" target="_blank" rel="noopener">
+      <span class="tg-icon"></span><span id="brandName"></span>
+    </a>
+  </div>
+</div>
+
+<div class="main" id="main">
+  <div class="panel passage-panel" id="passagePanel"><div id="passageParts"></div></div>
+  <div class="divider" id="divider" title="Resize panels"></div>
+  <div class="panel questions-panel" id="questionsPanel">
+    <div id="questionParts"></div>
+    <div class="explanations-panel" id="allExplanationsPanel">
+      <h3>Answer explanations</h3>
+      <div class="explanations-list" id="allExplanationsList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-arrows">
+    <button class="nav-arrow prev" id="prevBtn">◄</button>
+    <button class="nav-arrow next" id="nextBtn">►</button>
+  </div>
+  <div class="part-tabs" id="partTabs"></div>
+  <div class="qnav-wrap"><div class="qnav" id="qnav"></div></div>
+  <div class="bottom-right">
+    <div class="answered-counter" id="answeredCounter">0 answered</div>
+    <button class="check-btn" id="checkBtn">✓ Check Answers</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="resultsModal">
+  <div class="modal">
+    <h2>My Result</h2>
+    <div class="results-summary">
+      <div class="stat"><div>Score</div><div class="num" id="scoreNum">0</div></div>
+      <div class="stat"><div>Correct</div><div class="num" id="correctNum">0</div></div>
+      <div class="stat"><div>Incorrect / blank</div><div class="num" id="incorrectNum">0</div></div>
+    </div>
+    <table class="results-table">
+      <thead><tr><th>Q</th><th>Your answer</th><th>Correct answer</th><th>Explanation</th></tr></thead>
+      <tbody id="resultsTbody"></tbody>
+    </table>
+    <div class="close-row">
+      <button type="button" id="retakeBtn">🔄 Retake Test</button>
+      <button type="button" id="closeResultsBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="hl-floating-toolbar" id="hlToolbar">
+  <div class="hl-section-label">Highlight</div>
+  <div class="hl-colors-row">
+    <button class="hl-dot cy" type="button" data-color="y"></button>
+    <button class="hl-dot cg" type="button" data-color="g"></button>
+    <button class="hl-dot cp" type="button" data-color="p"></button>
+    <button class="hl-dot cb" type="button" data-color="b"></button>
+  </div>
+  <div class="hl-divider"></div>
+  <button class="hl-text-btn note-btn" type="button" id="noteBtn">✏ Note</button>
+  <button class="hl-text-btn remove-btn" type="button" id="removeHlBtn">🗑 Remove</button>
+  <button class="hl-text-btn clear-btn" type="button" id="clearAllHlBtn">✕ Clear all</button>
+</div>
+
+<div class="note-modal-overlay" id="noteModalOverlay">
+  <div class="note-modal">
+    <h3>✏️ Add Note</h3>
+    <div class="excerpt-preview" id="noteExcerptPreview"></div>
+    <textarea class="note-textarea" id="noteTextarea" placeholder="Write your note..."></textarea>
+    <div class="note-actions">
+      <button class="save-btn" type="button" id="saveNoteBtn">Save</button>
+      <button class="cancel-btn" type="button" id="cancelNoteBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="notes-panel-overlay" id="notesPanelOverlay">
+  <div class="notes-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h3>📝 My Notes</h3>
+      <button class="circle-btn" type="button" id="closeNotesBtn">×</button>
+    </div>
+    <div id="notesList"></div>
+  </div>
+</div>
+
+<div class="watermark" id="watermark"></div>
+
+<script>window.TEST = {{DATA}};</script>
+<script>
+{{RUNTIME}}
+</script>
+</body>
+</html>
