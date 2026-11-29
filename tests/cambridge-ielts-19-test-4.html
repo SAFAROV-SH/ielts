@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Reading Test - Cambridge IELTS 19 Test 4</title>
+<style>
+:root{
+  --bg:#ffffff; --panel:#ffffff; --text:#111111; --muted:#666666; --border:#e0e0e0;
+  --accent:#4a90e2; --accent-2:#3581d8; --correct:#28a745; --incorrect:#dc3545;
+  --soft:#f7f8fa; --soft2:#f1f2ec; --timer:#f0f0f0; --shadow:0 8px 24px rgba(0,0,0,.08);
+  --yellow:#FEF08A; --green:#BBF7D0; --pink:#FBCFE8; --blue:#BFDBFE;
+}
+[data-theme="dark"]{
+  --bg:#1a1a1a; --panel:#2d2d2d; --text:#e0e0e0; --muted:#bdbdbd; --border:#444444;
+  --accent:#6aa8ef; --accent-2:#7db3f5; --correct:#45c465; --incorrect:#ff6b6b;
+  --soft:#242424; --soft2:#3a3a3a; --timer:#444444; --shadow:none;
+  --yellow:#854D0E; --green:#166534; --pink:#9D174D; --blue:#1E3A5F;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.4;
+  transition:background-color .3s,color .3s;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.app-header{
+  position:fixed;top:0;left:0;right:0;height:60px;background:var(--panel);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:50;
+}
+.header-title{font-size:16px;font-weight:700}
+.header-center,.header-right{display:flex;align-items:center;gap:10px}
+.timer{
+  display:inline-flex;align-items:center;justify-content:center;min-width:92px;height:34px;padding:0 12px;
+  background:var(--timer);border:1px solid var(--border);border-radius:18px;font-size:16px;font-weight:600;color:var(--text)
+}
+.timer.low{color:var(--incorrect);animation:timerBlink 1s steps(1) infinite}
+@keyframes timerBlink{0%,100%{opacity:1}50%{opacity:.35}}
+.circle-btn{
+  width:32px;height:32px;border-radius:50%;border:1px solid #ccc;background:var(--timer);color:var(--text);
+}
+.notes-btn{
+  background:#f0f0f0;border:1px solid #ccc;border-radius:4px;padding:6px 12px;font-size:14px;font-weight:600;color:var(--text)
+}
+.tg-pill-btn{
+  display:inline-flex;align-items:center;gap:8px;color:#3e3e3e;background:#fff;border:2px solid #3e3e3e;border-radius:9999px;
+  padding:6px 14px;font-size:14px;font-weight:700;text-decoration:none;line-height:1;transition:background-color .2s;
+}
+.tg-pill-btn:hover{background:#f5f5f5;text-decoration:underline}
+[data-theme="dark"] .tg-pill-btn{color:#e0e0e0;border-color:#e0e0e0;background:transparent}
+.tg-icon{
+  width:18px;height:18px;background-color:currentColor;display:inline-block;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M9.993 15.474 9.58 21.29c.591 0 .847-.254 1.154-.56l2.769-2.646 5.738 4.201c1.052.586 1.794.278 2.078-.967l3.764-17.635.001-.001c.334-1.558-.563-2.168-1.588-1.787L1.397 10.34c-1.509.586-1.486 1.428-.257 1.804l5.651 1.761L19.92 5.69c.618-.409 1.18-.183.718.226z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M9.993 15.474 9.58 21.29c.591 0 .847-.254 1.154-.56l2.769-2.646 5.738 4.201c1.052.586 1.794.278 2.078-.967l3.764-17.635.001-.001c.334-1.558-.563-2.168-1.588-1.787L1.397 10.34c-1.509.586-1.486 1.428-.257 1.804l5.651 1.761L19.92 5.69c.618-.409 1.18-.183.718.226z'/%3E%3C/svg%3E");
+  -webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+}
+.main{
+  position:fixed;top:60px;bottom:80px;left:0;right:0;display:flex;background:var(--bg);
+}
+.panel{
+  background:var(--panel);height:100%;overflow:auto;transition:background-color .3s,color .3s;
+}
+.passage-panel{width:50%;border-right:1px solid var(--border);padding:18px 20px 28px;position:relative}
+.questions-panel{flex:1;padding:18px 20px 28px}
+.divider{width:8px;background:var(--soft);cursor:col-resize;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.part-rubric{
+  background:var(--soft2);border:1px solid var(--border);padding:14px 16px;border-radius:8px;margin-bottom:16px;
+}
+.part-rubric h2{margin:0 0 8px;font-size:18px}
+.pass-tabs{display:flex;gap:8px;margin-bottom:14px}
+.pass-tab{
+  border:none;background:none;padding:10px 12px;font-weight:700;border-bottom:2px solid var(--accent);color:var(--text)
+}
+.pass-title{font-size:24px;font-weight:700;text-align:center;margin:8px 0 6px}
+.pass-subtitle{font-style:italic;color:var(--muted);text-align:center;margin-bottom:16px}
+.passage-text p{margin:0 0 1.1em;font-size:16px}
+.q-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px;
+}
+.q-card h3{margin:0 0 10px;font-size:18px}
+.instructions{color:var(--muted);margin:0 0 12px}
+.question-item{padding:14px 0;border-top:1px solid var(--border)}
+.question-item:first-child{border-top:none;padding-top:6px}
+.question-text{margin:0 0 12px}
+.q-num{
+  display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:26px;padding:0 8px;
+  border:1px solid #d0d7e2;border-radius:6px;background:#fff;color:#111;font-weight:700;margin-right:6px
+}
+[data-theme="dark"] .q-num{background:var(--soft);color:var(--text);border-color:var(--border)}
+.option-list{display:flex;flex-direction:column;gap:10px}
+.option, .yn-option{
+  display:flex;align-items:flex-start;gap:10px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--panel);
+}
+.option:hover,.yn-option:hover{background:rgba(74,144,226,.08)}
+.option.correct,.yn-option.correct,.answer-input.correct{background:rgba(40,167,69,.14)!important;border-color:var(--correct)!important}
+.option.incorrect,.yn-option.incorrect,.answer-input.incorrect{background:rgba(220,53,69,.14)!important;border-color:var(--incorrect)!important}
+.answer-input{
+  border:1px solid #bfbfbf;border-radius:4px;background:#fff;padding:6px 8px;font-size:16px;font-weight:700;min-width:150px;color:#111;
+}
+.answer-input:focus{border-color:var(--accent-2);outline:none}
+[data-theme="dark"] .answer-input{background:var(--soft);color:var(--text);border-color:#555}
+.summary-box{
+  background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:16px;line-height:2.4
+}
+.word-bank{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:12px;margin:10px 0 14px}
+.word-bank-grid{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:8px}
+.correct-answer-display{color:var(--correct);font-weight:700;font-size:14px}
+.explain-toggle{
+  display:none;margin-top:8px;background:none;border:none;color:var(--accent);font-weight:700;padding:0;cursor:pointer
+}
+body.review-mode .explain-toggle{display:inline-block}
+.explanation{
+  display:none;margin-top:10px;padding:12px;border-left:4px solid var(--accent);background:var(--soft);border-radius:6px
+}
+.explanation.show{display:block}
+.explanations-panel{
+  margin-top:20px;border:1px solid var(--border);border-radius:12px;background:var(--soft);padding:16px;display:none
+}
+.explanations-panel.show{display:block}
+.explanations-panel h3{margin:0 0 12px}
+.explanations-list{display:flex;flex-direction:column;gap:10px}
+.explanation-mini{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px}
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;height:80px;background:var(--panel);border-top:1px solid var(--border);z-index:50;
+  display:flex;align-items:center;gap:14px;padding:12px 16px
+}
+.nav-arrows{display:flex;gap:8px}
+.nav-arrow{
+  width:48px;height:48px;border-radius:50%;border:none;color:#fff;font-size:18px
+}
+.nav-arrow.prev{background:#4b5563}
+.nav-arrow.next{background:#000}
+.part-tabs{display:flex;gap:6px}
+.part-tab{
+  background:none;color:var(--text);border:none;padding:10px 15px;border-radius:6px
+}
+.part-tab.active{font-weight:700;background:var(--soft)}
+.qnav-wrap{flex:1;overflow:auto}
+.qnav{display:flex;gap:8px;min-width:max-content}
+.subQuestion{
+  width:32px;height:32px;border-radius:2px;border:1px solid #ccc;background:#fff;color:#333;font-size:14px;font-weight:500
+}
+.subQuestion.answered{background:cornflowerblue;border-color:cornflowerblue;color:#fff}
+.subQuestion.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.subQuestion.correct{background:var(--correct);color:#fff;border-color:var(--correct)}
+.subQuestion.incorrect{background:var(--incorrect);color:#fff;border-color:var(--incorrect)}
+.bottom-right{display:flex;align-items:center;gap:12px}
+.answered-counter{white-space:nowrap;font-weight:700}
+.check-btn{
+  background:#f3f4f6;color:#111827;border:1px solid #d1d5db;border-radius:4px;font-size:15px;font-weight:700;padding:10px 16px;min-width:160px
+}
+.check-btn.result-btn{background:#4CAF50;color:#fff;border-color:#4CAF50}
+.modal-overlay,.note-modal-overlay,.notes-panel-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:100
+}
+.modal-overlay.show,.note-modal-overlay.show,.notes-panel-overlay.show{display:flex}
+.modal,.note-modal,.notes-panel{
+  background:var(--panel);color:var(--text);border-radius:14px;padding:22px;width:90%;max-width:960px;max-height:84vh;overflow:auto;box-shadow:var(--shadow)
+}
+.note-modal{max-width:440px}
+.notes-panel{max-width:520px;display:flex;flex-direction:column}
+.modal h2,.notes-panel h3,.note-modal h3{margin-top:0}
+.results-summary{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px
+}
+.stat{
+  background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center
+}
+.stat .num{font-size:28px;font-weight:700}
+.results-table{width:100%;border-collapse:collapse}
+.results-table th,.results-table td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+.results-table tr.correct-row{background:rgba(40,167,69,.06)}
+.results-table tr.incorrect-row{background:rgba(220,53,69,.06)}
+.close-row{display:flex;gap:10px;margin-top:16px}
+.close-row button{
+  flex:1;background:#f3f4f6;color:#111827;border:1px solid #d1d5db;border-radius:4px;padding:10px 16px;font-weight:700
+}
+.hl-floating-toolbar{
+  position:fixed;z-index:9999;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 12px;
+  display:none;flex-direction:column;gap:8px;min-width:150px;box-shadow:0 8px 32px rgba(0,0,0,.18)
+}
+.hl-floating-toolbar.show{display:flex;animation:toolbarPop .15s cubic-bezier(.34,1.56,.64,1)}
+@keyframes toolbarPop{from{opacity:0;transform:translateY(8px) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hl-section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#999;opacity:.8;padding:0 2px}
+.hl-colors-row{display:flex;gap:7px;align-items:center}
+.hl-dot{
+  width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.hl-dot:hover{transform:scale(1.2);border-color:#e0e0e0}
+.hl-dot.cy{background:#FEF08A}.hl-dot.cg{background:#BBF7D0}.hl-dot.cp{background:#FBCFE8}.hl-dot.cb{background:#BFDBFE}
+.hl-divider{height:1px;background:var(--border);margin:0 -2px}
+.hl-text-btn{
+  display:flex;align-items:center;gap:7px;padding:6px 10px;border:none;border-radius:4px;background:none;color:var(--text);font-size:13px;font-weight:500;text-align:left;width:100%
+}
+.hl-text-btn.note-btn:hover{color:var(--accent);background:rgba(74,144,226,.08)}
+.hl-text-btn.remove-btn:hover{color:#F59E0B;background:#fffbeb}
+.hl-text-btn.clear-btn:hover{color:var(--incorrect);background:#fff5f5}
+mark.hl-y{background:var(--yellow);color:inherit;border-radius:3px;padding:1px 0;cursor:pointer}
+mark.hl-g{background:var(--green);color:inherit;border-radius:3px;padding:1px 0;cursor:pointer}
+mark.hl-p{background:var(--pink);color:inherit;border-radius:3px;padding:1px 0;cursor:pointer}
+mark.hl-b{background:var(--blue);color:inherit;border-radius:3px;padding:1px 0;cursor:pointer}
+.excerpt-preview{background:#FEF08A;border-radius:6px;padding:8px 12px;font-size:13px;font-style:italic;color:#333;margin-bottom:14px;max-height:60px;overflow:hidden}
+.note-textarea{width:100%;min-height:100px;resize:vertical;padding:10px;border:1.5px solid #bfbfbf;border-radius:8px}
+.note-textarea:focus{border-color:var(--accent-2);outline:none}
+.note-actions{display:flex;gap:10px;margin-top:12px}
+.note-actions button{flex:1;padding:8px 18px;border-radius:4px;font-size:14px;font-weight:700}
+.save-btn{background:var(--accent);color:#fff;border:none}
+.cancel-btn{background:#f3f4f6;color:#111827;border:1px solid #d1d5db}
+.note-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px}
+.note-excerpt{display:block;background:#FEF08A;border-radius:4px;padding:3px 8px;font-size:12px;font-style:italic;color:#333;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note-delete{border:1px solid #ddd;border-radius:4px;background:none;color:var(--incorrect);cursor:pointer;font-size:13px;font-weight:600;padding:4px 10px}
+.answer-highlight{
+  background-color:#ffeb3b;font-weight:bold;border-radius:3px;padding:2px 4px;position:relative;color:#000 !important
+}
+.answer-highlight .badge{
+  position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:#1a73e8;color:#fff;
+  font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:10;box-shadow:0 1px 3px rgba(0,0,0,.3)
+}
+.watermark{
+  position:fixed;right:16px;bottom:94px;font-size:13px;font-weight:700;opacity:.18;pointer-events:none;z-index:10
+}
+[data-theme="dark"] .watermark{opacity:.25}
+@media (max-width: 900px){
+  .header-right .tg-pill-btn span:last-child{display:none}
+  .results-summary{grid-template-columns:1fr}
+}
+
+/* --- additions for multi-part / multi-type tests --- */
+.part-view{display:none}
+.part-view.active{display:block}
+.passage-text p .para-label{font-weight:700;margin-right:6px}
+.option-box{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:12px;margin:10px 0 14px}
+.option-box .ob-title{font-weight:700;margin-bottom:8px}
+.option-box .ob-row{padding:3px 0}
+.option-box .ob-key{font-weight:700;margin-right:8px;display:inline-block;min-width:22px}
+.gap-content{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:16px;line-height:2.3}
+.gap-content h4{margin:6px 0 4px;font-size:16px}
+.gap-content p{margin:0 0 6px}
+.gap-content ul{margin:0 0 6px;padding-left:22px}
+.gap-content table{border-collapse:collapse;width:100%;margin:6px 0;line-height:1.8}
+.gap-content th,.gap-content td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+.gap-content th{background:var(--soft2)}
+.gap-input{min-width:120px;width:150px}
+.gap-num{font-size:13px;min-width:26px;height:22px;margin-right:4px}
+.inline-select{margin-left:6px}
+.multi-limit{font-size:13px;color:var(--muted);margin-top:6px}
+.main.no-passage .passage-panel,.main.no-passage .divider{display:none}
+.ai-badge{font-size:12px;color:var(--muted);border:1px dashed var(--border);border-radius:6px;padding:6px 10px;margin-bottom:12px}
+@media (max-width: 760px){
+  .app-header{height:auto;min-height:60px;flex-wrap:wrap;gap:6px;padding:8px 10px}
+  .header-title{font-size:14px;width:100%}
+  .main{position:static;display:block;margin-top:110px;margin-bottom:150px}
+  .panel{height:auto;overflow:visible}
+  .passage-panel{width:100%!important;border-right:none;border-bottom:1px solid var(--border)}
+  .divider{display:none}
+  .bottom-nav{height:auto;flex-wrap:wrap;gap:8px;padding:8px 10px}
+  .nav-arrow{width:38px;height:38px}
+  .qnav-wrap{order:5;width:100%;flex:none}
+  .check-btn{min-width:0}
+}
+
+</style>
+</head>
+<body>
+<div class="app-header">
+  <div class="header-title" id="headerTitle"></div>
+  <div class="header-center">
+    <button class="circle-btn" id="timerToggle" title="Start/Pause">▶</button>
+    <button class="circle-btn" id="timerReset" title="Reset">↺</button>
+    <div class="timer" id="timer">20:00</div>
+  </div>
+  <div class="header-right">
+    <button class="notes-btn" id="openNotes">📝 Notes</button>
+    <button class="circle-btn" id="themeToggle" title="Night mode">🌙</button>
+    <a class="tg-pill-btn" id="brandPill" href="#" target="_blank" rel="noopener">
+      <span class="tg-icon"></span><span id="brandName"></span>
+    </a>
+  </div>
+</div>
+
+<div class="main" id="main">
+  <div class="panel passage-panel" id="passagePanel"><div id="passageParts"></div></div>
+  <div class="divider" id="divider" title="Resize panels"></div>
+  <div class="panel questions-panel" id="questionsPanel">
+    <div id="questionParts"></div>
+    <div class="explanations-panel" id="allExplanationsPanel">
+      <h3>Answer explanations</h3>
+      <div class="explanations-list" id="allExplanationsList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-arrows">
+    <button class="nav-arrow prev" id="prevBtn">◄</button>
+    <button class="nav-arrow next" id="nextBtn">►</button>
+  </div>
+  <div class="part-tabs" id="partTabs"></div>
+  <div class="qnav-wrap"><div class="qnav" id="qnav"></div></div>
+  <div class="bottom-right">
+    <div class="answered-counter" id="answeredCounter">0 answered</div>
+    <button class="check-btn" id="checkBtn">✓ Check Answers</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="resultsModal">
+  <div class="modal">
+    <h2>My Result</h2>
+    <div class="results-summary">
+      <div class="stat"><div>Score</div><div class="num" id="scoreNum">0</div></div>
+      <div class="stat"><div>Correct</div><div class="num" id="correctNum">0</div></div>
+      <div class="stat"><div>Incorrect / blank</div><div class="num" id="incorrectNum">0</div></div>
+    </div>
+    <table class="results-table">
+      <thead><tr><th>Q</th><th>Your answer</th><th>Correct answer</th><th>Explanation</th></tr></thead>
+      <tbody id="resultsTbody"></tbody>
+    </table>
+    <div class="close-row">
+      <button type="button" id="retakeBtn">🔄 Retake Test</button>
+      <button type="button" id="closeResultsBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="hl-floating-toolbar" id="hlToolbar">
+  <div class="hl-section-label">Highlight</div>
+  <div class="hl-colors-row">
+    <button class="hl-dot cy" type="button" data-color="y"></button>
+    <button class="hl-dot cg" type="button" data-color="g"></button>
+    <button class="hl-dot cp" type="button" data-color="p"></button>
+    <button class="hl-dot cb" type="button" data-color="b"></button>
+  </div>
+  <div class="hl-divider"></div>
+  <button class="hl-text-btn note-btn" type="button" id="noteBtn">✏ Note</button>
+  <button class="hl-text-btn remove-btn" type="button" id="removeHlBtn">🗑 Remove</button>
+  <button class="hl-text-btn clear-btn" type="button" id="clearAllHlBtn">✕ Clear all</button>
+</div>
+
+<div class="note-modal-overlay" id="noteModalOverlay">
+  <div class="note-modal">
+    <h3>✏️ Add Note</h3>
+    <div class="excerpt-preview" id="noteExcerptPreview"></div>
+    <textarea class="note-textarea" id="noteTextarea" placeholder="Write your note..."></textarea>
+    <div class="note-actions">
+      <button class="save-btn" type="button" id="saveNoteBtn">Save</button>
+      <button class="cancel-btn" type="button" id="cancelNoteBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="notes-panel-overlay" id="notesPanelOverlay">
+  <div class="notes-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h3>📝 My Notes</h3>
+      <button class="circle-btn" type="button" id="closeNotesBtn">×</button>
+    </div>
+    <div id="notesList"></div>
+  </div>
+</div>
+
+<div class="watermark" id="watermark"></div>
+
+<script>window.TEST = {"title":"IELTS Reading Test - Cambridge IELTS 19 Test 4","header":"IELTS Reading Test","kind":"ielts_reading","duration_minutes":60,"answers_source":"key","parts":[{"label":"Part 1","rubric":"You should spend about 20 minutes on **Questions 1–13**, which are based on Reading Passage 1 below.","passage":{"tab":"Passage 1","title":"The impact of climate change on butterflies in Britain","subtitle":"Reading Passage 1","paragraphs":[{"label":null,"text":"According to conservationists, populations of around two thirds of butterfly species have declined in Britain over the past 40 years. If this trend continues, it might have unpredictable knock-on effects for other species in the ecosystem. Butterfly eggs develop into caterpillars and these insects, which are the second stage in a new butterfly’s lifecycle, consume vast quantities of plant material, and in turn act as prey for birds as well as bats and other small mammals. Only by arming themselves with an understanding of why butterfly numbers are down can conservationists hope to halt or reverse the decline."},{"label":null,"text":"Butterflies prefer outdoor conditions to be ‘just right’, which means neither too hot nor too cold. Under the conditions of climate change, the temperature at any given time in summer is generally getting warmer, leaving butterflies with the challenge of how to deal with this. One of the main ways in which species are ensuring conditions suit them is by changing the time of year at which they are active and reproduce. Scientists refer to the timing of such lifecycle events as ‘phenology’, so when an animal or plant starts to do something earlier in the year than it usually does, it is said to be ‘advancing its phenology’."},{"label":null,"text":"These advances have been observed already in a wide range of butterflies – indeed, most species are advancing their phenology to some extent. In Britain, as the average spring temperature has increased by roughly 0.5 °C over the past 20 years, species have advanced by between three days and a week on average, to keep in line with cooler temperatures. Is this a sign that butterflies are well equipped to cope with climate change, and readily adjust to new temperatures? Or are these populations under stress, being dragged along unwillingly by unnaturally fast changes? The answer is still unknown, but a new study is seeking to answer these questions."},{"label":null,"text":"First, the researchers pulled together data from millions of records that had been submitted by butterfly enthusiasts – people who spend their free time observing the activities of different species. This provided information on 130 species of butterflies in Great Britain every year for a 20-year period. They then estimated the abundance and distribution of each species across this time, along with how far north in the country they had moved. The data also, crucially, allowed researchers to estimate subtle changes in what time of the year each species was changing into an adult butterfly."},{"label":null,"text":"Analysing the trends in each variable, the researchers discovered that species with more flexible lifecycles were more likely to be able to benefit from an earlier emergence driven by climate change. Some species are able to go from caterpillar to butterfly twice or more per year, so that the individual butterflies you see flying in the spring are the grandchildren or great-grandchildren of the individuals seen a year previously."},{"label":null,"text":"Among these species, researchers observed that those which have been advancing their phenology the most over the 20-year study period also had the most positive trends in abundance, distribution and northwards extent. For these species, such as Britain’s tiniest butterfly, the dainty Small Blue, whose colonies are up to a hundred strong, some develop into butterflies early in spring, allowing their summer generations to complete another reproductive cycle by autumn so that more population growth occurs."},{"label":null,"text":"Other species, however, are less flexible and restricted to a single reproductive cycle per year. For these species, there was no evidence of any benefit to emerging earlier. Indeed, worryingly, it was found that the species in this group that specialise in very specific habitat types, often related to the caterpillar’s preferred diet, actually tended to be most at harm from advancing phenology. The beautiful High Brown Fritillary, often described as Britain’s most endangered butterfly, is in this group. It is found only in coppiced woodland and limestone pavement habitats. It is also a single-generation butterfly that has advanced its phenology. This suggests that climate change, while undoubtedly not the sole cause, might have played a part in the downfall of this species."},{"label":null,"text":"All is not lost, however. Many of Britain’s single-generation species show the capacity, in continental Europe, to add a second generation in years that are sufficiently warm. Therefore, as the climate continues to warm, species like the Silver-studded Blue might be able to switch to multiple generations in the UK as well, and so begin to extract benefits from the additional warmth, potentially leading to population increases."},{"label":null,"text":"More immediately, conservationists can arm themselves with all this knowledge to spot the warning signs of species that may be at risk. The White Admiral of southern England, a much sought-after butterfly, experienced a significant increase in numbers from the 1920s but has shown a considerable decline in the past 20 years. This may be because the caterpillar exists solely on a diet of a plant called honeysuckle. But it is also likely to be due to climate change."}]},"groups":[{"type":"tfng","title":"Questions 1–6","instructions":["Do the following statements agree with the information given in Reading Passage 1?","In boxes 1–6 on your answer sheet, write","**TRUE** if the statement agrees with the information","**FALSE** if the statement contradicts the information","**NOT GIVEN** if there is no information on this"],"questions":[{"number":1,"text":"Forty years ago, there were fewer butterflies in Britain than at present."},{"number":2,"text":"Caterpillars are eaten by a number of different predators."},{"number":3,"text":"‘Phenology’ is a term used to describe a creature’s ability to alter the location of a lifecycle event."},{"number":4,"text":"Some species of butterfly have a reduced lifespan due to spring temperature increases."},{"number":5,"text":"There is a clear reason for the adaptations that butterflies are making to climate change."},{"number":6,"text":"The data used in the study was taken from the work of amateur butterfly watchers."}]},{"type":"gap","title":"Questions 7–13","instructions":["Complete the notes below.","Choose **ONE WORD ONLY** from the passage for each answer.","Write your answers in boxes 7–13 on your answer sheet."],"content":[{"type":"heading","text":"Butterflies in the UK"},{"type":"heading","text":"The Small Blue"},{"type":"bullet","text":"lives in large {{7}}"},{"type":"bullet","text":"first appears at the start of {{8}}"},{"type":"bullet","text":"completes more than one reproductive cycle per year"},{"type":"heading","text":"The High Brown Fritillary"},{"type":"bullet","text":"has one reproductive cycle"},{"type":"bullet","text":"is considered to be more {{9}} than other species"},{"type":"bullet","text":"its caterpillars occupy a limited range of {{10}}"},{"type":"heading","text":"The Silver-studded Blue"},{"type":"bullet","text":"is already able to reproduce twice a year in warm areas of {{11}}"},{"type":"heading","text":"The White Admiral"},{"type":"bullet","text":"is found in {{12}} areas of England"},{"type":"bullet","text":"both climate change and the {{13}} of the caterpillar are possible reasons for decline"}]}]},{"label":"Part 2","rubric":"You should spend about 20 minutes on **Questions 14–26**, which are based on Reading Passage 2.","passage":{"tab":"Passage 2","title":"Deep-sea mining","subtitle":"Bacteria from the ocean floor can beat superbugs and cancer. But habitats are at risk from the hunger for marine minerals","paragraphs":[{"label":"A","text":"When Professor Mat Upton found that a microbe from a deep-sea sponge was killing pathogenic bugs in his laboratory, he realised it could be a breakthrough in the fight against antibiotic-resistant superbugs, which are responsible for thousands of deaths a year in the UK alone. Further tests confirmed that an antibiotic from the sponge bacteria, found living more than 700 metres under the sea at the Rockall trough in the north-east Atlantic, was previously unknown to science, boosting its potential as a life-saving medicine. But Upton, and other scientists who view the deep ocean and its wealth of unique and undocumented species as a prospecting ground for new medicines, fear such potential will be lost in the rush to exploit the deep sea’s equally rich metal and mineral resources."},{"label":"B","text":"‘We’re looking at the bioactive potential of marine resources, to see if there are any more medicines or drugs down there before we destroy it for ever,’ says Upton, a medical microbiologist at the University of Plymouth. He is among many scientists urging a halt to deep-sea mining, asking for time to weigh up the pros and cons. ‘In sustainability terms, this could be a better way of exploiting the economic potential of the deep sea,’ he argues. Oceanographers using remotely operated vehicles have spotted many new species. Among them have been sea cucumbers with tails allowing them to sail along the ocean floor, and a rare ‘Dumbo’ octopus, found 3,000 metres under the Pacific Ocean, off the coast of California. Any one of these could offer lifesaving potential. Upton estimates it could take up to a decade for a newly discovered antibiotic to become a medicine – but the race towards commercial mining in the ocean abyss has already begun."},{"label":"C","text":"The deep sea contains more nickel, cobalt and rare earth metals than all land reserves combined, according to the US Geological Survey. Mining corporations argue that deep-sea exploration could help diversify the supply of metals and point to the fact that demand for resources such as copper, aluminium, cobalt for electric car batteries and other metals to power technology and smartphones, is soaring. They say that deep-sea mining could yield far superior ore to land mining with little, if any, waste. Different methods of extraction exist, but most involve employing some form of converted machinery previously used in terrestrial mining to excavate materials from the sea floor, at depths of up to 6,000 metres, then drawing a seawater slurry, containing rock and other solid particles, from the sea floor to ships on the surface. The slurry is then ‘de-watered’ and transferred to another vessel for shipping. Extracted seawater is pumped back down and discharged close to the sea floor."},{"label":"D","text":"But environmental and legal groups have urged caution, arguing there are potentially massive and unknown ramifications for the environment and for nearby communities, and that the global regulatory framework is not yet drafted. ‘Despite arising in the last half century, the “new global gold rush” of deep-sea mining shares many features with past resource scrambles – including a general disregard for environmental and social impacts, and the marginalisation of indigenous peoples and their rights,’ a paper, written by Julie Hunter and Julian Aguon, from Blue Ocean Law, and Pradeep Singh, from the Center for Marine Environmental Sciences, Bremen, argues. The authors say that knowledge of the deep seabed remains extremely limited. ‘The surface of the Moon, Mars and even Venus have all been mapped and studied in much greater detail, leading marine scientists to commonly remark that, with respect to the deep sea, “We don’t yet know what we need to know”.’"},{"label":"E","text":"Scientific research – including a recent paper in Marine Policy journal – has suggested the deep seabed, and hydrothermal vents, which are created when seawater meets volcanic magma, have crucial impacts upon biodiversity and the global climate. The mineral-rich vents and their surrounds are also home to many well-known animals including crustaceans, tubeworms, clams, slugs, anemones and fish. ‘It is becoming increasingly clear that deep-sea mining poses a grave threat to these vital seabed functions,’ the paper says. ‘Extraction methods would produce large sediment plumes and involve the discharge of waste back into the ocean, significantly disturbing seafloor environments,’ the paper continues. ‘On deep sea vents, scientists are clear,’ says Dr Jon Copley of the National Oceanography Centre, Southampton: ‘we don’t want mining on them.’"},{"label":"F","text":"The oceans occupy around 70% of the planet and are relatively unexplored, says Mike Johnston, chief executive of Nautilus, a Canadian underwater exploration company: ‘It makes sense to explore this untapped potential in an environmentally sustainable way, instead of continually looking at the fast depleting land resources of the planet to meet society’s rising needs.’ Those leading the global rush to place giant mining machines thousands of metres below the sea surface say the environmental impacts will be far lower than on land. But critics say exotic and little-known ecosystems in the deep oceans could be destroyed and must be protected. ‘Mining will be the greatest assault on deep-sea ecosystems ever inflicted by humans,’ according to hydrothermal vent expert Verena Tunnicliffe, at the University of Victoria in Canada. She argues that active vents must be off-limits for mining to protect the new knowledge and biotechnology spin-offs they can deliver, and that strict controls must be in place elsewhere."}]},"groups":[{"type":"matching","title":"Questions 14–17","instructions":["Reading Passage 2 has six paragraphs, **A–F**.","Which paragraph contains the following information?","Write the correct letter, **A–F**, in boxes 14–17 on your answer sheet."],"options_title":"Paragraphs","options":[{"key":"A","text":""},{"key":"B","text":""},{"key":"C","text":""},{"key":"D","text":""},{"key":"E","text":""},{"key":"F","text":""}],"questions":[{"number":14,"text":"reference to the rapidly increasing need for one raw material in the transport industry"},{"number":15,"text":"a rough estimate of the area of the Earth covered by the oceans"},{"number":16,"text":"how a particular underwater habitat, where minerals and organisms co-exist, is formed"},{"number":17,"text":"reference to the fact that the countries of the world have yet to agree on rules for the exploration of the seabed"}]},{"type":"matching","title":"Questions 18–23","instructions":["Look at the following statements (Questions 18–23) and the list of people below.","Match each statement with the correct person or people, **A–E**.","Write the correct letter, **A–E**, in boxes 18–23 on your answer sheet.","**NB** You may use any letter more than once."],"options_title":"List of People","options":[{"key":"A","text":"Professor Mat Upton"},{"key":"B","text":"Julie Hunter, Julian Aguon and Pradeep Singh"},{"key":"C","text":"Dr Jon Copley"},{"key":"D","text":"Mike Johnston"},{"key":"E","text":"Verena Tunnicliffe"}],"questions":[{"number":18,"text":"A move away from the exploration of heavily mined reserves on land is a good idea."},{"number":19,"text":"The negative effects of undersea exploration on local areas and their inhabitants are being ignored."},{"number":20,"text":"There are more worthwhile things to extract from the sea than minerals."},{"number":21,"text":"No other form of human exploration will have such a destructive impact on marine life as deep-sea mining."},{"number":22,"text":"More is known about outer space than about what lies beneath the oceans."},{"number":23,"text":"There is one marine life habitat where experts agree mining should not take place."}]},{"type":"gap","title":"Questions 24–26","instructions":["Complete the summary below.","Choose **ONE WORD ONLY** from the passage for each answer.","Write your answers in boxes 24–26 on your answer sheet."],"content":[{"type":"heading","text":"Mining the sea floor"},{"type":"paragraph","text":"Mining corporations believe that the mineral resources lying under the sea may be superior to those found in the earth. They also say that these can be removed without producing much {{24}} ."},{"type":"paragraph","text":"The extraction is often done by adapting the {{25}} that has already been used to work on land. The method of excavation involves removing the seawater from the slurry that is brought up to ships and returning it to the seabed. However, concerned groups strongly believe that {{26}} is necessary due to the possible number of unidentified consequences."}]}]},{"error":"EXTRACTION_FAILED","label":"Part 3","reason":"The same two problems remain (no groups; Questions 27-40 missing) because I still can't read the source. On this attempt page 4 of t4p3.pdf also failed with 'pdftoppm is not installed', and pages 2, 3 and 10 failed earlier. The PDF is image-only, so I can't see the passage 'The unselfish gene', the question groups or the Test 4 answer key. I won't make up questions or answers, because that would put wrong content and a false answer key into the user's test. Sending this same request again will give the same result until the environment changes.","fix":"Install poppler, which provides pdftoppm (on Windows: 'winget install oschwartz10612.Poppler' or 'choco install poppler', then add its bin folder to PATH and restart the job). Alternatively, put PNG/JPG renders or OCR text of PDF pages 93-98 and 121-129 in the job folder. Once the pages can be read, the full PART JSON with all groups and answers 27-40 can be produced.","first_question":27,"last_question":40,"passage":null,"groups":[]}],"answers":{"1":{"answer":["FALSE"],"explanation":"The passage says populations of about two thirds of species have declined over the past 40 years, so there were more butterflies forty years ago, not fewer.","evidence":"populations of around two thirds of butterfly species have declined in Britain over the past 40 years"},"2":{"answer":["TRUE"],"explanation":"Caterpillars are prey for several kinds of animal: birds, bats and other small mammals.","evidence":"in turn act as prey for birds as well as bats and other small mammals"},"3":{"answer":["FALSE"],"explanation":"Phenology refers to the timing of lifecycle events, not where they happen.","evidence":"Scientists refer to the timing of such lifecycle events as ‘phenology’"},"4":{"answer":["NOT GIVEN"],"explanation":"The passage says species have advanced their timing because spring temperatures have risen. It never mentions butterflies living shorter lives.","evidence":""},"5":{"answer":["FALSE"],"explanation":"The passage asks whether butterflies are adapting well or are under stress, and says the answer is still unknown. So there is no clear reason yet.","evidence":"The answer is still unknown, but a new study is seeking to answer these questions."},"6":{"answer":["TRUE"],"explanation":"The data came from butterfly enthusiasts who watch butterflies in their free time, which means amateurs.","evidence":"submitted by butterfly enthusiasts – people who spend their free time observing the activities of different species"},"7":{"answer":["colonies"],"explanation":"The Small Blue's colonies can have up to a hundred butterflies, so it lives in large colonies.","evidence":"the dainty Small Blue, whose colonies are up to a hundred strong"},"8":{"answer":["spring"],"explanation":"Some Small Blues become butterflies early in spring.","evidence":"some develop into butterflies early in spring"},"9":{"answer":["endangered"],"explanation":"The High Brown Fritillary is often called Britain's most endangered butterfly.","evidence":"often described as Britain’s most endangered butterfly"},"10":{"answer":["habitat","habitats"],"explanation":"It is found only in coppiced woodland and limestone pavement habitats, which is a limited range.","evidence":"It is found only in coppiced woodland and limestone pavement habitats."},"11":{"answer":["Europe"],"explanation":"Single-generation species like the Silver-studded Blue already add a second generation in warm years in continental Europe.","evidence":"in continental Europe, to add a second generation in years that are sufficiently warm"},"12":{"answer":["southern"],"explanation":"The passage calls it the White Admiral of southern England.","evidence":"The White Admiral of southern England"},"13":{"answer":["diet"],"explanation":"The decline may be because the caterpillar eats only honeysuckle (its diet). Climate change is also given as a likely cause.","evidence":"the caterpillar exists solely on a diet of a plant called honeysuckle"},"14":{"answer":["C"],"explanation":"Paragraph C says that demand for cobalt for electric car batteries is 'soaring'. That is a rapidly increasing need for one raw material in the transport industry.","evidence":"cobalt for electric car batteries and other metals to power technology and smartphones, is soaring"},"15":{"answer":["F"],"explanation":"Paragraph F says the oceans occupy 'around 70%' of the planet, which is a rough estimate of the area they cover.","evidence":"The oceans occupy around 70% of the planet"},"16":{"answer":["E"],"explanation":"Paragraph E explains how hydrothermal vents form (seawater meets volcanic magma). It also says these mineral-rich vents are home to many animals, so minerals and organisms co-exist there.","evidence":"hydrothermal vents, which are created when seawater meets volcanic magma"},"17":{"answer":["D"],"explanation":"Paragraph D says the global regulatory framework has not yet been drafted. This means the world has yet to agree on rules for seabed exploration.","evidence":"the global regulatory framework is not yet drafted"},"18":{"answer":["D"],"explanation":"Mike Johnston says it makes sense to explore the ocean instead of continually looking at the fast depleting land resources. That is a move away from heavily mined land reserves.","evidence":"instead of continually looking at the fast depleting land resources of the planet"},"19":{"answer":["B"],"explanation":"The paper by Hunter, Aguon and Singh points to a general disregard for environmental and social impacts and the marginalisation of indigenous peoples. In other words, the harm to local areas and their inhabitants is being ignored.","evidence":"a general disregard for environmental and social impacts, and the marginalisation of indigenous peoples and their rights"},"20":{"answer":["A"],"explanation":"Upton wants to find medicines and drugs in the deep sea before mining destroys it. He argues this could be a better way of exploiting the deep sea's economic potential than mining for minerals.","evidence":"to see if there are any more medicines or drugs down there before we destroy it for ever"},"21":{"answer":["E"],"explanation":"Verena Tunnicliffe calls mining the greatest assault on deep-sea ecosystems ever inflicted by humans. This means no other human activity will be as destructive.","evidence":"Mining will be the greatest assault on deep-sea ecosystems ever inflicted by humans"},"22":{"answer":["B"],"explanation":"The paper's authors say the Moon, Mars and Venus have been mapped in much greater detail than the deep sea. So more is known about outer space than about the ocean depths.","evidence":"The surface of the Moon, Mars and even Venus have all been mapped and studied in much greater detail"},"23":{"answer":["C"],"explanation":"Dr Jon Copley says scientists are clear that they do not want mining on deep-sea vents, so experts agree on this one habitat. Tunnicliffe also wants vents protected, but she speaks only for herself, not for experts as a group.","evidence":"‘On deep sea vents, scientists are clear,’ says Dr Jon Copley"},"24":{"answer":["waste"],"explanation":"Mining corporations say deep-sea mining could yield far better ore than land mining 'with little, if any, waste'. 'Without producing much waste' says the same thing.","evidence":"deep-sea mining could yield far superior ore to land mining with little, if any, waste"},"25":{"answer":["machinery"],"explanation":"Most extraction methods use converted machinery previously used in terrestrial (land) mining. 'Adapting' matches 'converted'.","evidence":"employing some form of converted machinery previously used in terrestrial mining"},"26":{"answer":["caution"],"explanation":"Environmental and legal groups have urged caution because of potentially massive and unknown ramifications. These are the summary's 'unidentified consequences'.","evidence":"environmental and legal groups have urged caution"}},"problems":["Part 3: Part has no \"groups\".","Part 3: Questions missing from the part (expected 27-40): 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40.","[Part 3] Part has no \"groups\"."],"id":"cambridge-ielts-19-test-4","updated_at":"2026-11-29T07:53:46.012Z","brand":{"name":"@IELTS_MOCKZONE","link":"https://t.me/IELTS_MOCKZONE"}};</script>
+<script>
+/* Data-driven test runtime. Reads window.TEST (see src/schema.md) and builds the page
+   using the same markup/classes as the original IELTS template. */
+(function(){
+const T = window.TEST;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+
+// ---------- question registry ----------
+const Q = {};          // number -> {num, part, kind, group, answers:[...], expl, evidence}
+const order = [];      // all question numbers in order
+let currentPart = 0, currentQuestion = null, checked = false;
+
+function reg(num, partIdx, kind, group){
+  num = Number(num);
+  const a = (T.answers && T.answers[num]) || {};
+  Q[num] = { num, part: partIdx, kind, group,
+    answers: (Array.isArray(a.answer) ? a.answer : [a.answer]).filter(x => x != null && x !== '').map(String),
+    expl: a.explanation || '', evidence: a.evidence || '' };
+  order.push(num);
+}
+
+// ---------- build ----------
+function build(){
+  document.title = T.title || 'Test';
+  $('headerTitle').textContent = T.header || T.title || 'Test';
+  const brand = T.brand || {};
+  if(brand.name){
+    $('brandPill').href = brand.link || '#';
+    $('brandName').textContent = brand.name;
+    $('watermark').textContent = brand.name;
+  } else { $('brandPill').style.display = 'none'; }
+
+  const passWrap = $('passageParts'), qWrap = $('questionParts'), tabs = $('partTabs');
+  T.parts.forEach((part, pi) => {
+    // passage
+    const pv = document.createElement('div');
+    pv.className = 'part-view'; pv.dataset.part = pi;
+    let html = '';
+    if(part.rubric || part.label) html += `<div class="part-rubric"><h2>${esc(part.label || ('Part ' + (pi+1)))}</h2>${part.rubric ? `<p>${fmt(part.rubric)}</p>` : ''}</div>`;
+    if(part.passage){
+      const P = part.passage;
+      html += `<div class="pass-tabs"><button class="pass-tab" type="button">${esc(P.tab || P.subtitle || 'Passage')}</button></div>`;
+      if(P.title) html += `<div class="pass-title">${esc(P.title)}</div>`;
+      if(P.subtitle) html += `<div class="pass-subtitle">${esc(P.subtitle)}</div>`;
+      html += `<div class="passage-text">` + (P.paragraphs || []).map(p => {
+        const o = typeof p === 'string' ? {text:p} : p;
+        return `<p>${o.label ? `<span class="para-label">${esc(o.label)}</span>` : ''}${fmt(o.text)}</p>`;
+      }).join('') + `</div>`;
+    }
+    pv.innerHTML = html;
+    passWrap.appendChild(pv);
+
+    // questions
+    const qv = document.createElement('div');
+    qv.className = 'part-view'; qv.dataset.part = pi;
+    if(!part.passage && (part.rubric || part.label)) qv.innerHTML = `<div class="part-rubric"><h2>${esc(part.label || ('Part ' + (pi+1)))}</h2>${part.rubric ? `<p>${fmt(part.rubric)}</p>` : ''}</div>`;
+    if(pi === 0 && T.answers_source === 'ai') qv.innerHTML += `<div class="ai-badge">ℹ️ Answer key was not in the source — answers were worked out by AI.</div>`;
+    (part.groups || []).forEach((g, gi) => qv.appendChild(buildGroup(g, pi, gi)));
+    qWrap.appendChild(qv);
+
+    const tab = document.createElement('button');
+    tab.className = 'part-tab'; tab.type = 'button'; tab.dataset.part = pi;
+    tab.textContent = part.label || ('Part ' + (pi+1));
+    tab.addEventListener('click', () => showPart(pi, true));
+    tabs.appendChild(tab);
+  });
+  if(T.parts.length < 2) tabs.style.display = 'none';
+  // store originals for evidence highlighting
+  document.querySelectorAll('#passageParts .passage-text').forEach(el => el.dataset.orig = el.innerHTML);
+}
+
+function explainBlock(num, label){
+  return `<div class="correct-answer-display" id="cad-${num}"></div>
+    <button class="explain-toggle" type="button" data-target="exp-${num}">${label || 'Show explanation'}</button>
+    <div class="explanation" id="exp-${num}"></div>`;
+}
+function optionBox(g){
+  if(!g.options || !g.options.length) return '';
+  return `<div class="option-box">${g.options_title ? `<div class="ob-title">${fmt(g.options_title)}</div>` : ''}` +
+    g.options.map(o => `<div class="ob-row"><span class="ob-key">${esc(o.key)}</span>${fmt(o.text)}</div>`).join('') + `</div>`;
+}
+function selectHTML(num, opts, extraClass){
+  return `<select class="answer-input ${extraClass||''}" id="q${num}" data-q="${num}"><option value="">Select</option>` +
+    opts.map(o => `<option value="${esc(o.key)}">${esc(o.key)}</option>`).join('') + `</select>`;
+}
+function gapText(text, g, pi){
+  // replace {{n}} with inputs/selects
+  return fmt(text).replace(/\{\{\s*(\d+)\s*\}\}/g, (_, n) => {
+    if(g.type === 'summary_select') return `<span class="q-num gap-num">${n}</span>` + selectHTML(n, g.options);
+    return `<span class="q-num gap-num">${n}</span><input type="text" class="answer-input gap-input" id="q${n}" data-q="${n}" autocomplete="off" spellcheck="false">`;
+  });
+}
+
+function buildGroup(g, pi, gi){
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  let html = `<h3>${esc(g.title || '')}</h3>` + (g.instructions || []).map(i => `<p class="instructions">${fmt(i)}</p>`).join('');
+  const t = g.type;
+
+  if(t === 'mcq' || t === 'tfng' || t === 'ynng'){
+    const fixed = t === 'tfng' ? ['TRUE','FALSE','NOT GIVEN'] : t === 'ynng' ? ['YES','NO','NOT GIVEN'] : null;
+    (g.questions || []).forEach(q => {
+      reg(q.number, pi, 'radio', g);
+      const opts = fixed ? fixed.map(v => ({key:v, text:''})) : (q.options || []);
+      html += `<div class="question-item" id="question-${q.number}" data-q="${q.number}">
+        <p class="question-text"><span class="q-num">${q.number}</span> ${fmt(q.text)}</p>
+        <div class="option-list">` + opts.map(o =>
+          `<label class="${fixed ? 'yn-option' : 'option'}"><input type="radio" name="q${q.number}" value="${esc(o.key)}"> <span>${fixed ? esc(o.key) : `<strong>${esc(o.key)}</strong> ${fmt(o.text)}`}</span></label>`
+        ).join('') + `</div>${explainBlock(q.number)}</div>`;
+    });
+  }
+  else if(t === 'multi'){
+    // choose N letters for several question numbers
+    (g.questions || []).forEach((q, qi) => {
+      const nums = q.numbers.map(Number);
+      nums.forEach(n => reg(n, pi, 'multi', {g, q, nums}));
+      const name = `m${pi}_${gi}_${qi}`;
+      html += `<div class="question-item" id="question-${nums[0]}" data-q="${nums[0]}">
+        <p class="question-text"><span class="q-num">${nums[0]}–${nums[nums.length-1]}</span> ${fmt(q.text)}</p>
+        <div class="option-list">` + q.options.map(o =>
+          `<label class="option"><input type="checkbox" name="${name}" data-nums="${nums.join(',')}" value="${esc(o.key)}"> <span><strong>${esc(o.key)}</strong> ${fmt(o.text)}</span></label>`
+        ).join('') + `</div><div class="multi-limit">Choose ${nums.length}.</div>` +
+        nums.slice(1).map(n => `<span id="question-${n}" data-q="${n}"></span>`).join('') +
+        nums.map(n => explainBlock(n, `Show explanation for ${n}`)).join('') + `</div>`;
+    });
+  }
+  else if(t === 'matching'){
+    html += optionBox(g);
+    (g.questions || []).forEach(q => {
+      reg(q.number, pi, 'select', g);
+      html += `<div class="question-item" id="question-${q.number}" data-q="${q.number}">
+        <p class="question-text"><span class="q-num">${q.number}</span> ${fmt(q.text)} ${selectHTML(q.number, g.options, 'inline-select')}</p>
+        ${explainBlock(q.number)}</div>`;
+    });
+  }
+  else if(t === 'gap' || t === 'summary_select'){
+    if(t === 'summary_select') html += optionBox(g);
+    html += `<div class="gap-content">`;
+    (g.content || []).forEach(b => {
+      if(b.type === 'heading') html += `<h4>${gapText(b.text, g, pi)}</h4>`;
+      else if(b.type === 'bullet') html += `<ul><li>${gapText(b.text, g, pi)}</li></ul>`;
+      else if(b.type === 'table'){
+        html += `<table>` + (b.headers ? `<tr>${b.headers.map(h => `<th>${gapText(h, g, pi)}</th>`).join('')}</tr>` : '') +
+          (b.rows || []).map(r => `<tr>${r.map(c => `<td>${gapText(c, g, pi)}</td>`).join('')}</tr>`).join('') + `</table>`;
+      }
+      else html += `<p>${gapText(b.text, g, pi)}</p>`;
+    });
+    html += `</div>`;
+    const nums = [];
+    JSON.stringify(g.content || []).replace(/\{\{\s*(\d+)\s*\}\}/g, (_, n) => { nums.push(Number(n)); return ''; });
+    nums.forEach(n => {
+      reg(n, pi, t === 'gap' ? 'text' : 'select', g);
+      html += `<div class="question-item" id="question-${n}" data-q="${n}">${explainBlock(n, `Show explanation for ${n}`)}</div>`;
+    });
+  }
+  card.innerHTML = html;
+  return card;
+}
+
+// ---------- answers ----------
+function multiSelection(nums){
+  const boxes = document.querySelectorAll(`input[type="checkbox"][data-nums="${nums.join(',')}"]`);
+  return Array.from(boxes).filter(b => b.checked).map(b => b.value).sort();
+}
+function getUserAnswer(n){
+  const q = Q[n];
+  if(q.kind === 'radio'){ const r = document.querySelector(`input[name="q${n}"]:checked`); return r ? r.value : ''; }
+  if(q.kind === 'multi'){ const sel = multiSelection(q.group.nums); return sel[q.group.nums.indexOf(n)] || ''; }
+  const el = $('q' + n); return el ? el.value.trim() : '';
+}
+const norm = s => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[.,;:!?"]+$/g, '').replace(/\s+/g, ' ').trim();
+function isCorrect(n, user){
+  const q = Q[n];
+  if(!user) return false;
+  if(q.kind === 'multi'){
+    const all = q.group.nums.flatMap(m => Q[m].answers);
+    return all.map(norm).includes(norm(user));
+  }
+  return q.answers.some(a => norm(a) === norm(user));
+}
+function correctLabel(n){ return Q[n].answers.join(' / ') || '—'; }
+
+// ---------- nav ----------
+function buildQNav(){
+  const qnav = $('qnav'); qnav.innerHTML = '';
+  order.forEach(n => {
+    const b = document.createElement('button');
+    b.className = 'subQuestion'; b.type = 'button'; b.dataset.q = n; b.textContent = n;
+    b.addEventListener('click', () => goToQuestion(n));
+    qnav.appendChild(b);
+  });
+}
+function updateAnswered(){
+  const a = order.filter(n => !!getUserAnswer(n)).length;
+  $('answeredCounter').textContent = `${a} of ${order.length} answered`;
+}
+function updateNavStates(){
+  document.querySelectorAll('.subQuestion').forEach(b => {
+    const n = Number(b.dataset.q);
+    b.classList.toggle('answered', !!getUserAnswer(n));
+    b.classList.toggle('active', n === currentQuestion);
+  });
+}
+function showPart(pi, scrollTop){
+  currentPart = pi;
+  document.querySelectorAll('.part-view').forEach(v => v.classList.toggle('active', Number(v.dataset.part) === pi));
+  document.querySelectorAll('.part-tab').forEach(t => t.classList.toggle('active', Number(t.dataset.part) === pi));
+  $('main').classList.toggle('no-passage', !T.parts[pi].passage);
+  if(scrollTop){ $('passagePanel').scrollTop = 0; $('questionsPanel').scrollTop = 0; }
+}
+function goToQuestion(n){
+  currentQuestion = n;
+  if(Q[n].part !== currentPart) showPart(Q[n].part);
+  updateNavStates();
+  const el = $('question-' + n);
+  if(el) (el.closest('.question-item') || el).scrollIntoView({behavior:'smooth', block:'center'});
+}
+function step(d){
+  const i = order.indexOf(currentQuestion);
+  const j = Math.max(0, Math.min(order.length - 1, i + d));
+  goToQuestion(order[j]);
+}
+
+// ---------- timer ----------
+const TOTAL = Math.round((T.duration_minutes || 20 * T.parts.length) * 60);
+let timeLeft = TOTAL, timerRunning = false, timerInterval = null;
+function updateTimer(){
+  const m = String(Math.floor(timeLeft / 60)).padStart(2,'0'), s = String(timeLeft % 60).padStart(2,'0');
+  $('timer').textContent = `${m}:${s}`;
+  $('timer').classList.toggle('low', timeLeft <= 300);
+}
+function toggleTimer(){
+  const btn = $('timerToggle');
+  if(timerRunning){ clearInterval(timerInterval); timerRunning = false; btn.textContent = '▶'; return; }
+  timerRunning = true; btn.textContent = '⏸';
+  timerInterval = setInterval(() => {
+    if(timeLeft <= 0){ clearInterval(timerInterval); timerRunning = false; btn.textContent = '▶'; if(!checked) checkAnswers(); return; }
+    timeLeft--; updateTimer();
+  }, 1000);
+}
+function resetTimer(){ clearInterval(timerInterval); timerRunning = false; timeLeft = TOTAL; $('timerToggle').textContent = '▶'; updateTimer(); }
+
+// ---------- check ----------
+function populateExplanations(){
+  order.forEach(n => {
+    const q = Q[n], exp = $('exp-' + n);
+    if(!exp) return;
+    const ev = q.evidence ? `<div style="margin-top:8px"><strong>Evidence:</strong> ${esc(q.evidence)}</div>` : `<div style="margin-top:8px"><strong>Evidence:</strong> Not given in the passage.</div>`;
+    exp.innerHTML = `<strong>Correct answer:</strong> ${esc(correctLabel(n))}<br>${esc(q.expl)}${ev}`;
+  });
+  const list = $('allExplanationsList'); list.innerHTML = '';
+  order.forEach(n => {
+    const d = document.createElement('div'); d.className = 'explanation-mini';
+    d.innerHTML = `<strong>${n}. ${esc(correctLabel(n))}</strong><br>${esc(Q[n].expl)}`;
+    list.appendChild(d);
+  });
+}
+function checkAnswers(){
+  checked = true; clearInterval(timerInterval); timerRunning = false; $('timerToggle').textContent = '▶';
+  document.querySelectorAll('.questions-panel input, .questions-panel select').forEach(el => el.disabled = true);
+  let correct = 0;
+  const tbody = $('resultsTbody'); tbody.innerHTML = '';
+  order.forEach(n => {
+    const q = Q[n], user = getUserAnswer(n), ok = isCorrect(n, user);
+    if(ok) correct++;
+    const nav = document.querySelector(`.subQuestion[data-q="${n}"]`);
+    if(nav) nav.classList.add(ok ? 'correct' : 'incorrect');
+    if(q.kind === 'radio'){
+      document.querySelectorAll(`input[name="q${n}"]`).forEach(inp => {
+        const w = inp.closest('.option, .yn-option');
+        if(q.answers.map(norm).includes(norm(inp.value))) w.classList.add('correct');
+        if(inp.checked && !ok) w.classList.add('incorrect');
+      });
+    } else if(q.kind === 'multi'){
+      const all = q.group.nums.flatMap(m => Q[m].answers).map(norm);
+      document.querySelectorAll(`input[data-nums="${q.group.nums.join(',')}"]`).forEach(inp => {
+        const w = inp.closest('.option');
+        if(all.includes(norm(inp.value))) w.classList.add('correct');
+        else if(inp.checked) w.classList.add('incorrect');
+      });
+    } else {
+      const el = $('q' + n); if(el) el.classList.add(ok ? 'correct' : 'incorrect');
+    }
+    const cad = $('cad-' + n);
+    if(cad) cad.innerHTML = ok ? `✓ ${n} Correct: <strong>${esc(correctLabel(n))}</strong>` : `➜ ${n} Correct answer: <strong>${esc(correctLabel(n))}</strong>`;
+    const tr = document.createElement('tr');
+    tr.className = ok ? 'correct-row' : 'incorrect-row';
+    tr.innerHTML = `<td>${n}</td><td>${esc(user || '—')}</td><td>${esc(correctLabel(n))}</td><td>${esc(q.expl)}</td>`;
+    tbody.appendChild(tr);
+  });
+  $('scoreNum').textContent = `${correct}/${order.length}`;
+  $('correctNum').textContent = correct;
+  $('incorrectNum').textContent = order.length - correct;
+  if(T.show_band !== false && order.length === 40) $('scoreNum').textContent += ` · Band ${band(correct)}`;
+  document.body.classList.add('review-mode');
+  $('allExplanationsPanel').classList.add('show');
+  highlightEvidence();
+  $('checkBtn').classList.add('result-btn'); $('checkBtn').textContent = 'My Result';
+  $('resultsModal').classList.add('show');
+}
+function band(c){
+  const t = T.kind === 'ielts_listening'
+    ? [[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4]]
+    : [[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4]];
+  for(const [min, b] of t) if(c >= min) return b;
+  return c >= 6 ? 3.5 : 3;
+}
+function highlightEvidence(){
+  const containers = document.querySelectorAll('#passageParts .passage-text');
+  containers.forEach(c => c.innerHTML = c.dataset.orig);
+  order.forEach(n => {
+    const q = Q[n]; if(!q.evidence) return;
+    const c = document.querySelector(`#passageParts .part-view[data-part="${q.part}"] .passage-text`);
+    if(c) applyEvidence(c, q.evidence, n);
+  });
+}
+function applyEvidence(container, text, n){
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+  const target = text.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+  let node;
+  while((node = walker.nextNode())){
+    if(node.parentNode.closest && node.parentNode.closest('.answer-highlight')) continue;
+    const lower = node.nodeValue.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+    const idx = lower.indexOf(target);
+    if(idx !== -1){
+      const range = document.createRange();
+      range.setStart(node, idx); range.setEnd(node, idx + text.length);
+      const span = document.createElement('span');
+      span.className = 'answer-highlight';
+      span.innerHTML = `${esc(node.nodeValue.slice(idx, idx + text.length))}<span class="badge">${n}</span>`;
+      range.deleteContents(); range.insertNode(span);
+      return true;
+    }
+  }
+  return false;
+}
+
+// ---------- highlighter & notes (same as template) ----------
+let savedRange = null, activeHLMark = null, notesData = [], noteId = 0;
+function handleSelection(){
+  const sel = window.getSelection();
+  if(!sel.rangeCount || !sel.toString().trim()) return $('hlToolbar').classList.remove('show');
+  const range = sel.getRangeAt(0);
+  if(!($('passagePanel').contains(range.commonAncestorContainer) || $('questionsPanel').contains(range.commonAncestorContainer))) return $('hlToolbar').classList.remove('show');
+  savedRange = range.cloneRange(); activeHLMark = null;
+  const r = range.getBoundingClientRect();
+  positionToolbar(r.left + r.width / 2, r.top);
+}
+function positionToolbar(x, y){
+  const tb = $('hlToolbar'); tb.classList.add('show');
+  const tw = 170, th = 150;
+  let lx = x - tw / 2, ly = y - th - 14;
+  if(ly < 8) ly = y + 20;
+  lx = Math.max(8, Math.min(window.innerWidth - tw - 8, lx));
+  tb.style.left = lx + 'px'; tb.style.top = ly + 'px';
+}
+function applyHL(color){
+  const tb = $('hlToolbar');
+  if(activeHLMark){ activeHLMark.className = 'hl-' + color; tb.classList.remove('show'); return; }
+  if(!savedRange) return;
+  const mark = document.createElement('mark'); mark.className = 'hl-' + color;
+  try { savedRange.surroundContents(mark); } catch(e){ const f = savedRange.extractContents(); mark.appendChild(f); savedRange.insertNode(mark); }
+  window.getSelection().removeAllRanges(); savedRange = null; tb.classList.remove('show');
+}
+function unwrap(el){ const p = el.parentNode; while(el.firstChild) p.insertBefore(el.firstChild, el); p.removeChild(el); p.normalize(); }
+function renderNotes(){
+  const list = $('notesList');
+  if(!notesData.length){ list.innerHTML = `<div style="text-align:center;padding:28px;color:#999;font-size:14px">📝 No notes yet.<br>Select text and click ✏ Note</div>`; return; }
+  list.innerHTML = '';
+  notesData.forEach(note => {
+    const card = document.createElement('div'); card.className = 'note-card';
+    card.innerHTML = `<span class="note-excerpt">${esc(note.excerpt)}</span><div style="font-size:14px;line-height:1.5;margin-bottom:8px">${esc(note.text)}</div>`;
+    const b = document.createElement('button'); b.className = 'note-delete'; b.textContent = '🗑 Delete';
+    b.addEventListener('click', () => { notesData = notesData.filter(x => x.id !== note.id); renderNotes(); });
+    card.appendChild(b); list.appendChild(card);
+  });
+}
+function initDivider(){
+  const d = $('divider'), left = $('passagePanel');
+  let sx = 0, sw = 0, drag = false;
+  d.addEventListener('mousedown', e => { drag = true; sx = e.clientX; sw = left.getBoundingClientRect().width; document.body.style.cursor = 'col-resize'; e.preventDefault(); });
+  window.addEventListener('mousemove', e => { if(!drag) return; const cw = $('main').clientWidth; left.style.width = Math.max(240, Math.min(cw - 240, sw + e.clientX - sx)) + 'px'; });
+  window.addEventListener('mouseup', () => { drag = false; document.body.style.cursor = ''; });
+}
+
+// ---------- events ----------
+function bind(){
+  $('themeToggle').addEventListener('click', () => {
+    const r = document.documentElement, dark = r.getAttribute('data-theme') === 'dark';
+    if(dark){ r.removeAttribute('data-theme'); $('themeToggle').textContent = '🌙'; } else { r.setAttribute('data-theme','dark'); $('themeToggle').textContent = '☀️'; }
+  });
+  $('timerToggle').addEventListener('click', toggleTimer);
+  $('timerReset').addEventListener('click', resetTimer);
+  $('prevBtn').addEventListener('click', () => step(-1));
+  $('nextBtn').addEventListener('click', () => step(1));
+  $('checkBtn').addEventListener('click', () => checked ? $('resultsModal').classList.add('show') : checkAnswers());
+  $('closeResultsBtn').addEventListener('click', () => $('resultsModal').classList.remove('show'));
+  $('retakeBtn').addEventListener('click', () => location.reload());
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if(t.type === 'checkbox' && t.dataset.nums){
+      const nums = t.dataset.nums.split(',');
+      const boxes = document.querySelectorAll(`input[data-nums="${t.dataset.nums}"]:checked`);
+      if(boxes.length > nums.length) t.checked = false;
+    }
+    if(t.matches('.questions-panel input, .questions-panel select')){ updateAnswered(); updateNavStates(); }
+  });
+  document.addEventListener('input', e => { if(e.target.classList.contains('gap-input')){ updateAnswered(); updateNavStates(); } });
+  document.addEventListener('focusin', e => { const n = Number(e.target.dataset && e.target.dataset.q); if(n && Q[n]){ currentQuestion = n; updateNavStates(); } });
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.explain-toggle');
+    if(btn){
+      const tgt = $(btn.dataset.target); tgt.classList.toggle('show');
+      if(!btn.dataset.label) btn.dataset.label = btn.textContent;
+      btn.textContent = tgt.classList.contains('show') ? 'Hide explanation' : btn.dataset.label;
+    }
+    const mark = e.target.closest('mark.hl-y, mark.hl-g, mark.hl-p, mark.hl-b');
+    if(mark){ activeHLMark = mark; savedRange = null; positionToolbar(e.clientX, e.clientY); }
+  });
+  ['resultsModal','noteModalOverlay','notesPanelOverlay'].forEach(id => $(id).addEventListener('click', e => { if(e.target.id === id) e.currentTarget.classList.remove('show'); }));
+  $('openNotes').addEventListener('click', () => { renderNotes(); $('notesPanelOverlay').classList.add('show'); });
+  $('closeNotesBtn').addEventListener('click', () => $('notesPanelOverlay').classList.remove('show'));
+  $('noteBtn').addEventListener('click', () => {
+    const ex = activeHLMark ? activeHLMark.textContent : (savedRange ? savedRange.toString() : '');
+    $('noteExcerptPreview').textContent = ex || 'Selected text'; $('noteTextarea').value = ''; $('noteModalOverlay').classList.add('show');
+  });
+  $('cancelNoteBtn').addEventListener('click', () => $('noteModalOverlay').classList.remove('show'));
+  $('saveNoteBtn').addEventListener('click', () => {
+    const text = $('noteTextarea').value.trim(); if(!text) return;
+    notesData.push({id: ++noteId, text, excerpt: $('noteExcerptPreview').textContent.trim()});
+    renderNotes(); $('noteModalOverlay').classList.remove('show');
+  });
+  document.addEventListener('mouseup', () => setTimeout(handleSelection, 10));
+  document.addEventListener('mousedown', e => { if(!$('hlToolbar').contains(e.target) && !e.target.closest('mark')) $('hlToolbar').classList.remove('show'); });
+  document.querySelectorAll('.hl-dot').forEach(b => b.addEventListener('click', () => applyHL(b.dataset.color)));
+  $('removeHlBtn').addEventListener('click', () => { if(activeHLMark) unwrap(activeHLMark); activeHLMark = null; savedRange = null; $('hlToolbar').classList.remove('show'); });
+  $('clearAllHlBtn').addEventListener('click', () => { document.querySelectorAll('mark.hl-y, mark.hl-g, mark.hl-p, mark.hl-b').forEach(unwrap); notesData = []; renderNotes(); $('hlToolbar').classList.remove('show'); });
+  initDivider();
+}
+
+build();
+buildQNav();
+bind();
+populateExplanations();
+showPart(0);
+updateTimer();
+updateAnswered();
+if(order.length) { currentQuestion = order[0]; updateNavStates(); }
+})();
+
+</script>
+</body>
+</html>

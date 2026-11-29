@@ -1,0 +1,53 @@
+{
+  "tests": [
+    {
+      "title": "IELTS Reading Test - Cambridge IELTS 19 Test 1",
+      "header": "IELTS Reading Test",
+      "kind": "ielts_reading",
+      "duration_minutes": 60,
+      "parts": [
+        { "label": "Part 1", "passage_title": "How tennis rackets have changed", "first_question": 1, "last_question": 13, "pdf_pages": [16, 19], "where": "printed pages 16-19 (text layer present, checked)" },
+        { "label": "Part 2", "passage_title": "The pirates of the ancient Mediterranean", "first_question": 14, "last_question": 26, "pdf_pages": [21, 25], "where": "printed pages ~20-24 (image-only scan, estimated)" },
+        { "label": "Part 3", "passage_title": "The persistence and peril of misinformation", "first_question": 27, "last_question": 40, "pdf_pages": [25, 31], "where": "printed pages ~25-29 (image-only scan, estimated)" }
+      ]
+    },
+    {
+      "title": "IELTS Reading Test - Cambridge IELTS 19 Test 2",
+      "header": "IELTS Reading Test",
+      "kind": "ielts_reading",
+      "duration_minutes": 60,
+      "parts": [
+        { "label": "Part 1", "passage_title": "The industrial revolution in Britain", "first_question": 1, "last_question": 13, "pdf_pages": [39, 44], "where": "printed pages ~39-42 (image-only scan, estimated)" },
+        { "label": "Part 2", "passage_title": "Athletes and stress", "first_question": 14, "last_question": 26, "pdf_pages": [43, 49], "where": "printed pages ~43-47 (image-only scan, estimated)" },
+        { "label": "Part 3", "passage_title": "Alfred Wegener: science, exploration and the theory of continental drift", "first_question": 27, "last_question": 40, "pdf_pages": [48, 53], "where": "printed pages ~48-51 (image-only scan, estimated)" }
+      ]
+    },
+    {
+      "title": "IELTS Reading Test - Cambridge IELTS 19 Test 3",
+      "header": "IELTS Reading Test",
+      "kind": "ielts_reading",
+      "duration_minutes": 60,
+      "parts": [
+        { "label": "Part 1", "passage_title": "Archaeologists discover evidence of prehistoric island settlers", "first_question": 1, "last_question": 13, "pdf_pages": [61, 66], "where": "printed pages ~61-64 (image-only scan, estimated)" },
+        { "label": "Part 2", "passage_title": "The global importance of wetlands", "first_question": 14, "last_question": 26, "pdf_pages": [65, 71], "where": "printed pages ~65-69 (image-only scan, estimated)" },
+        { "label": "Part 3", "passage_title": "Is the era of artificial speech translation upon us?", "first_question": 27, "last_question": 40, "pdf_pages": [70, 76], "where": "printed pages ~70-74 (image-only scan, estimated)" }
+      ]
+    },
+    {
+      "title": "IELTS Reading Test - Cambridge IELTS 19 Test 4",
+      "header": "IELTS Reading Test",
+      "kind": "ielts_reading",
+      "duration_minutes": 60,
+      "parts": [
+        { "label": "Part 1", "passage_title": "The impact of climate change on butterflies in Britain", "first_question": 1, "last_question": 13, "pdf_pages": [84, 89], "where": "printed pages ~84-87 (image-only scan, estimated)" },
+        { "label": "Part 2", "passage_title": "Deep-sea mining", "first_question": 14, "last_question": 26, "pdf_pages": [88, 94], "where": "printed pages ~88-92 (image-only scan, estimated)" },
+        { "label": "Part 3", "passage_title": "The unselfish gene", "first_question": 27, "last_question": 40, "pdf_pages": [93, 98], "where": "printed pages ~93-96 (image-only scan, estimated)" }
+      ]
+    }
+  ],
+  "answer_key_found": true,
+  "answer_key_where": "printed pages 120-127 (Listening and Reading answer keys, per contents page; Reading keys on printed pages 121, 123, 125, 127)",
+  "answer_key_pages": [121, 129],
+  "skipped": "Listening, Writing and Speaking sections of Tests 1-4. Also skipped: introduction, audioscripts and sample Writing answers. The user asked for the Reading of all 4 tests, with answers included.",
+  "notes": "This survey could not be fully checked, and most page numbers are estimates. Rendering PDF pages failed (pdftoppm/poppler is not installed), and only PDF pages 1-20 have a text layer. Pages 1-20 are a publisher sample: cover, front matter, contents, introduction, all of Test 1 Listening and Test 1 Reading Passage 1 (printed 16-19 = PDF 16-19, offset 0). PDF page 20 is introduction page 9, out of order. PDF pages 21-139 are image-only scans with no text. Their page ranges assume printed page N = PDF page N+1, worked out from page counts: the book's 143 printed pages against 139 in the PDF, with the answer sheets and acknowledgements (printed 139-143) probably left out. The ranges are padded, but they need checking once pages can be viewed. The question numbers follow the standard IELTS 13/13/14 split, but only Test 1 Passage 1 (Q1-13) was confirmed. Passage titles other than Test 1 Passage 1 come from general knowledge of Cambridge IELTS 19 and are not confirmed from the scan. The answer key's position comes from the contents page and the introduction ('answer keys are on pages 120-127'); it could not be confirmed visually. Transcribing pages 21-139 needs image rendering or OCR, so install poppler or render the pages another way before Step 2. The 'local link' the user asked for will be produced in a later step."
+}

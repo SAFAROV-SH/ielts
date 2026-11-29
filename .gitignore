@@ -1,11 +1,2 @@
-# secrets
-.env
-bot/.env
-# dependencies
+﻿# faqat qayta tiklanadigan kutubxonalar (npm install)
 node_modules/
-# runtime data: job inputs, AI outputs, owner id, logs
-bot/data/
-bot/logs/
-# generated tests (may contain copyrighted passages) — only the demo is tracked
-tests/*
-!tests/demo-musical-expert.html

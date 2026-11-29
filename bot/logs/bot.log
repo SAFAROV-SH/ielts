@@ -1,0 +1,76 @@
+[2026-11-29T06:10:11.040Z] Server: http://localhost:3000/  (LAN: http://172.20.10.2:3000/)
+[2026-11-29T06:10:15.741Z] Bot @IeltsMookZoneBot ishga tushdi. Owner: (birinchi /start bosgan odam)
+[2026-11-29T06:10:26.053Z] Owner set: 823327308
+[2026-11-29T06:22:16.906Z] Server: http://localhost:3000/  (LAN: http://172.20.10.2:3000/)
+[2026-11-29T06:22:17.930Z] Bot @IeltsMookZoneBot ishga tushdi. Owner: 823327308
+[2026-11-29T06:23:45.689Z] Local file used: C:\Users\Akmal Farmonov\Downloads\Telegram Desktop\Cambridge IELTS 19 Academic l[@cambridge_library].pdf
+[2026-11-29T06:23:51.939Z] Job 2026-11-29T06-23-51-939Z: 1 file(s): C:\Users\Akmal Farmonov\Downloads\Telegram Desktop\Cambridge IELTS 19 Academic l[@cambridge_library].pdf | note: manashu pdf dagi 4 ta testni qilib bergin. yani reading ni. va menga lokal link ber. ichida javoblari bor
+[2026-11-29T06:23:52.455Z] Job 2026-11-29T06-23-51-939Z FAILED: Error: Could not resolve authentication method. Expected one of apiKey, authToken, credentials, config, or profile to be set. Or for the "Authorization" header to be explicitly omitted
+    at Anthropic.validateHeaders (file:///C:/Users/Akmal%20Farmonov/OneDrive/Desktop/testlar/bot/node_modules/@anthropic-ai/sdk/client.mjs:410:19)
+    at Anthropic.buildHeaders (file:///C:/Users/Akmal%20Farmonov/OneDrive/Desktop/testlar/bot/node_modules/@anthropic-ai/sdk/client.mjs:989:18)
+    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+    at async Anthropic.buildRequest (file:///C:/Users/Akmal%20Farmonov/OneDrive/Desktop/testlar/bot/node_modules/@anthropic-ai/sdk/client.mjs:952:32)
+    at async Anthropic.makeRequest (file:///C:/Users/Akmal%20Farmonov/OneDrive/Desktop/testlar/bot/node_modules/@anthropic-ai/sdk/client.mjs:628:43)
+    at async pdfSource (file:///C:/Users/Akmal%20Farmonov/OneDrive/Desktop/testlar/bot/src/ai.js:26:16)
+    at async filesToBlocks (file:///C:/Users/Akmal%20Farmonov/OneDrive/Desktop/testlar/bot/src/ai.js:59:47)
+    at async convert (file:///C:/Users/Akmal%20Farmonov/OneDrive/Desktop/testlar/bot/src/ai.js:145:18)
+    at async runConvert (file:///C:/Users/Akmal%20Farmonov/OneDrive/Desktop/testlar/bot/src/index.js:197:32)
+[2026-11-29T06:29:03.805Z] AI outline: 16s success turns=2 stop=end_turn in=4 cacheR=35884 cacheW=41173 out=616
+[2026-11-29T06:29:52.700Z] AI t1p1: 49s success turns=2 stop=end_turn in=4 cacheR=3192 cacheW=45691 out=5720
+[2026-11-29T06:31:20.742Z] Server: http://localhost:3000/  (LAN: http://172.20.10.2:3000/)
+[2026-11-29T06:31:21.877Z] Bot @IeltsMookZoneBot ishga tushdi. Owner: 823327308
+[2026-11-29T06:32:54.849Z] Local file used: C:\Users\Akmal Farmonov\Downloads\Telegram Desktop\Cambridge IELTS 19 Academic l[@cambridge_library].pdf
+[2026-11-29T06:32:56.683Z] Job 2026-11-29T06-32-56-683Z: 1 file(s): C:\Users\Akmal Farmonov\Downloads\Telegram Desktop\Cambridge IELTS 19 Academic l[@cambridge_library].pdf | note: manashu pdf dagi 4 ta testni qilib bergin. yani reading ni. va menga lokal link ber. ichida javoblari bor
+[2026-11-29T06:34:03.847Z] AI outline: 59s success turns=7 stop=end_turn in=12 cacheR=207714 cacheW=57865 out=4763
+[2026-11-29T06:34:52.816Z] AI t1p1: 49s success turns=3 stop=end_turn in=6 cacheR=53651 cacheW=48258 out=5215
+[2026-11-29T06:35:54.491Z] AI t1p2: 62s success turns=3 stop=end_turn in=6 cacheR=48504 cacheW=69084 out=5912
+[2026-11-29T06:37:00.257Z] AI t1p3: 66s success turns=3 stop=end_turn in=6 cacheR=48507 cacheW=71497 out=7347
+[2026-11-29T06:37:56.524Z] AI t2p1: 56s success turns=4 stop=end_turn in=8 cacheR=120472 cacheW=68859 out=5167
+[2026-11-29T06:39:06.289Z] AI t2p2: 69s success turns=3 stop=end_turn in=6 cacheR=115108 cacheW=35734 out=6810
+[2026-11-29T06:40:08.266Z] AI t2p3: 62s success turns=4 stop=end_turn in=6 cacheR=48515 cacheW=70115 out=7415
+[2026-11-29T06:40:56.080Z] AI t3p1: 48s success turns=3 stop=end_turn in=6 cacheR=48513 cacheW=69907 out=4709
+[2026-11-29T06:42:07.237Z] AI t3p2: 71s success turns=3 stop=end_turn in=6 cacheR=117265 cacheW=33617 out=7814
+[2026-11-29T06:43:01.704Z] AI t3p3: 54s success turns=3 stop=end_turn in=6 cacheR=117267 cacheW=33629 out=5407
+[2026-11-29T06:44:01.665Z] AI t4p1: 60s success turns=4 stop=end_turn in=8 cacheR=153772 cacheW=35513 out=6025
+[2026-11-29T06:45:11.258Z] AI t4p2: 69s success turns=3 stop=end_turn in=6 cacheR=116902 cacheW=34192 out=7789
+[2026-11-29T06:45:42.164Z] AI t4p3: 31s success turns=6 stop=end_turn in=10 cacheR=133724 cacheW=43987 out=1360
+[2026-11-29T06:45:42.170Z] AI t4p3: 2 problem(s) on attempt 1 ["Part has no \"groups\".","Questions missing from the part (expected 27-40): 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40."]
+[2026-11-29T06:45:56.674Z] AI t4p3-fix1: 14s success turns=2 stop=end_turn in=6 cacheR=87123 cacheW=752 out=640
+[2026-11-29T06:45:56.679Z] AI t4p3: 2 problem(s) on attempt 2 ["Part has no \"groups\".","Questions missing from the part (expected 27-40): 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40."]
+[2026-11-29T06:46:11.530Z] AI t4p3-fix2: 15s success turns=2 stop=end_turn in=6 cacheR=88703 cacheW=829 out=582
+[2026-11-29T06:46:11.537Z] AI t4p3: 2 problem(s) on attempt 3 ["Part has no \"groups\".","Questions missing from the part (expected 27-40): 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40."]
+[2026-11-29T06:46:11.559Z] Job 2026-11-29T06-32-56-683Z: saved cambridge-ielts-19-test-1 problems=0
+[2026-11-29T06:46:13.187Z] Job 2026-11-29T06-32-56-683Z: saved cambridge-ielts-19-test-2 problems=0
+[2026-11-29T06:46:14.520Z] Job 2026-11-29T06-32-56-683Z: saved cambridge-ielts-19-test-3 problems=0
+[2026-11-29T06:46:15.634Z] Job 2026-11-29T06-32-56-683Z: saved cambridge-ielts-19-test-4 problems=3
+[2026-11-29T07:20:13.842Z] Server: http://localhost:3000/  (LAN: http://172.20.10.2:3000/)
+[2026-11-29T07:20:14.912Z] Bot @IeltsMookZoneBot ishga tushdi. Owner: 823327308
+[2026-11-29T07:20:15.834Z] Local file used: C:\Users\Akmal Farmonov\Downloads\Telegram Desktop\Cambridge IELTS 19 Academic l[@cambridge_library].pdf
+[2026-11-29T07:20:50.874Z] Job 2026-11-29T07-20-50-874Z: 1 file(s): C:\Users\Akmal Farmonov\Downloads\Telegram Desktop\Cambridge IELTS 19 Academic l[@cambridge_library].pdf | note: manashu pdf dagi 4 ta testni qilib bergin. yani reading ni. va menga lokal link ber. ichida javoblari bor
+[2026-11-29T07:24:06.464Z] AI outline: 86s success turns=22 stop=end_turn in=20 cacheR=593092 cacheW=61863 out=5301
+[2026-11-29T07:25:01.681Z] AI t1p1: 54s success turns=5 stop=end_turn in=6 cacheR=120594 cacheW=19563 out=4807
+[2026-11-29T07:26:06.541Z] AI t1p2: 65s success turns=8 stop=end_turn in=6 cacheR=118912 cacheW=18813 out=7007
+[2026-11-29T07:27:05.244Z] AI t1p3: 59s success turns=8 stop=end_turn in=6 cacheR=118053 cacheW=17957 out=6539
+[2026-11-29T07:27:52.078Z] AI t2p1: 47s success turns=6 stop=end_turn in=4 cacheR=4414 cacheW=55227 out=5054
+[2026-11-29T07:28:47.409Z] AI t2p2: 55s success turns=7 stop=end_turn in=6 cacheR=117980 cacheW=15801 out=5450
+[2026-11-29T07:29:49.022Z] AI t2p3: 61s success turns=7 stop=end_turn in=6 cacheR=117996 cacheW=15809 out=6674
+[2026-11-29T07:30:42.348Z] AI t3p1: 53s success turns=7 stop=end_turn in=6 cacheR=118008 cacheW=15815 out=5073
+[2026-11-29T07:31:35.233Z] AI t3p2: 53s success turns=6 stop=end_turn in=4 cacheR=6726 cacheW=52907 out=5757
+[2026-11-29T07:32:39.894Z] AI t3p3: 65s success turns=7 stop=end_turn in=4 cacheR=6726 cacheW=54703 out=7990
+[2026-11-29T07:33:27.779Z] AI t4p1: 48s success turns=6 stop=end_turn in=4 cacheR=6726 cacheW=52636 out=5185
+[2026-11-29T07:34:19.660Z] AI t4p2: 52s success turns=6 stop=end_turn in=4 cacheR=6726 cacheW=52905 out=6237
+[2026-11-29T07:35:08.717Z] AI t4p3: 49s success turns=6 stop=end_turn in=4 cacheR=6726 cacheW=52622 out=5662
+[2026-11-29T07:35:08.768Z] Job 2026-11-29T07-20-50-874Z: saved cambridge-ielts-19-test-1-2 problems=0
+[2026-11-29T07:35:10.568Z] Job 2026-11-29T07-20-50-874Z: saved cambridge-ielts-19-test-2-2 problems=0
+[2026-11-29T07:35:12.154Z] Job 2026-11-29T07-20-50-874Z: saved cambridge-ielts-19-test-3-2 problems=0
+[2026-11-29T07:35:13.877Z] Job 2026-11-29T07-20-50-874Z: saved cambridge-ielts-19-test-4-2 problems=0
+[2026-11-29T07:55:13.936Z] Local file used: C:\Users\Akmal Farmonov\Downloads\Telegram Desktop\Cambridge IELTS 19 Academic l[@cambridge_library].pdf
+[2026-11-29T07:55:16.265Z] Job 2026-11-29T07-55-16-265Z: 1 file(s): C:\Users\Akmal Farmonov\Downloads\Telegram Desktop\Cambridge IELTS 19 Academic l[@cambridge_library].pdf | note: manashu pdf dagi 4 ta testni qilib bergin. yani reading ni. va menga lokal link ber. ichida javoblari bor
+[2026-11-29T07:58:43.001Z] AI outline: 82s success turns=21 stop=end_turn in=16 cacheR=515216 cacheW=62023 out=4857
+[2026-11-29T07:59:32.453Z] AI t1p1: 48s success turns=4 stop=end_turn in=6 cacheR=54190 cacheW=52449 out=4587
+[2026-11-29T07:59:44.145Z] AI t1p2: 11s success turns=1 stop=stop_sequence in=0 cacheR=0 cacheW=0 out=0
+[2026-11-29T07:59:44.151Z] Job 2026-11-29T07-55-16-265Z FAILED: Error: Claude xatosi: You've hit your 5-hour limit · resets 3:40pm (Asia/Tashkent)
+    at ChildProcess.<anonymous> (file:///C:/Users/Akmal%20Farmonov/OneDrive/Desktop/testlar/bot/src/ai.js:39:37)
+    at ChildProcess.emit (node:events:514:20)
+    at maybeClose (node:internal/child_process:1156:16)
+    at ChildProcess._handle.onexit (node:internal/child_process:334:5)

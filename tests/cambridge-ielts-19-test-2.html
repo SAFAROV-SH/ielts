@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IELTS Reading Test - Cambridge IELTS 19 Test 2</title>
+<style>
+:root{
+  --bg:#ffffff; --panel:#ffffff; --text:#111111; --muted:#666666; --border:#e0e0e0;
+  --accent:#4a90e2; --accent-2:#3581d8; --correct:#28a745; --incorrect:#dc3545;
+  --soft:#f7f8fa; --soft2:#f1f2ec; --timer:#f0f0f0; --shadow:0 8px 24px rgba(0,0,0,.08);
+  --yellow:#FEF08A; --green:#BBF7D0; --pink:#FBCFE8; --blue:#BFDBFE;
+}
+[data-theme="dark"]{
+  --bg:#1a1a1a; --panel:#2d2d2d; --text:#e0e0e0; --muted:#bdbdbd; --border:#444444;
+  --accent:#6aa8ef; --accent-2:#7db3f5; --correct:#45c465; --incorrect:#ff6b6b;
+  --soft:#242424; --soft2:#3a3a3a; --timer:#444444; --shadow:none;
+  --yellow:#854D0E; --green:#166534; --pink:#9D174D; --blue:#1E3A5F;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.4;
+  transition:background-color .3s,color .3s;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.app-header{
+  position:fixed;top:0;left:0;right:0;height:60px;background:var(--panel);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;padding:0 16px;z-index:50;
+}
+.header-title{font-size:16px;font-weight:700}
+.header-center,.header-right{display:flex;align-items:center;gap:10px}
+.timer{
+  display:inline-flex;align-items:center;justify-content:center;min-width:92px;height:34px;padding:0 12px;
+  background:var(--timer);border:1px solid var(--border);border-radius:18px;font-size:16px;font-weight:600;color:var(--text)
+}
+.timer.low{color:var(--incorrect);animation:timerBlink 1s steps(1) infinite}
+@keyframes timerBlink{0%,100%{opacity:1}50%{opacity:.35}}
+.circle-btn{
+  width:32px;height:32px;border-radius:50%;border:1px solid #ccc;background:var(--timer);color:var(--text);
+}
+.notes-btn{
+  background:#f0f0f0;border:1px solid #ccc;border-radius:4px;padding:6px 12px;font-size:14px;font-weight:600;color:var(--text)
+}
+.tg-pill-btn{
+  display:inline-flex;align-items:center;gap:8px;color:#3e3e3e;background:#fff;border:2px solid #3e3e3e;border-radius:9999px;
+  padding:6px 14px;font-size:14px;font-weight:700;text-decoration:none;line-height:1;transition:background-color .2s;
+}
+.tg-pill-btn:hover{background:#f5f5f5;text-decoration:underline}
+[data-theme="dark"] .tg-pill-btn{color:#e0e0e0;border-color:#e0e0e0;background:transparent}
+.tg-icon{
+  width:18px;height:18px;background-color:currentColor;display:inline-block;
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M9.993 15.474 9.58 21.29c.591 0 .847-.254 1.154-.56l2.769-2.646 5.738 4.201c1.052.586 1.794.278 2.078-.967l3.764-17.635.001-.001c.334-1.558-.563-2.168-1.588-1.787L1.397 10.34c-1.509.586-1.486 1.428-.257 1.804l5.651 1.761L19.92 5.69c.618-.409 1.18-.183.718.226z'/%3E%3C/svg%3E");
+  mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M9.993 15.474 9.58 21.29c.591 0 .847-.254 1.154-.56l2.769-2.646 5.738 4.201c1.052.586 1.794.278 2.078-.967l3.764-17.635.001-.001c.334-1.558-.563-2.168-1.588-1.787L1.397 10.34c-1.509.586-1.486 1.428-.257 1.804l5.651 1.761L19.92 5.69c.618-.409 1.18-.183.718.226z'/%3E%3C/svg%3E");
+  -webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+}
+.main{
+  position:fixed;top:60px;bottom:80px;left:0;right:0;display:flex;background:var(--bg);
+}
+.panel{
+  background:var(--panel);height:100%;overflow:auto;transition:background-color .3s,color .3s;
+}
+.passage-panel{width:50%;border-right:1px solid var(--border);padding:18px 20px 28px;position:relative}
+.questions-panel{flex:1;padding:18px 20px 28px}
+.divider{width:8px;background:var(--soft);cursor:col-resize;border-left:1px solid var(--border);border-right:1px solid var(--border)}
+.part-rubric{
+  background:var(--soft2);border:1px solid var(--border);padding:14px 16px;border-radius:8px;margin-bottom:16px;
+}
+.part-rubric h2{margin:0 0 8px;font-size:18px}
+.pass-tabs{display:flex;gap:8px;margin-bottom:14px}
+.pass-tab{
+  border:none;background:none;padding:10px 12px;font-weight:700;border-bottom:2px solid var(--accent);color:var(--text)
+}
+.pass-title{font-size:24px;font-weight:700;text-align:center;margin:8px 0 6px}
+.pass-subtitle{font-style:italic;color:var(--muted);text-align:center;margin-bottom:16px}
+.passage-text p{margin:0 0 1.1em;font-size:16px}
+.q-card{
+  background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:16px;margin-bottom:16px;
+}
+.q-card h3{margin:0 0 10px;font-size:18px}
+.instructions{color:var(--muted);margin:0 0 12px}
+.question-item{padding:14px 0;border-top:1px solid var(--border)}
+.question-item:first-child{border-top:none;padding-top:6px}
+.question-text{margin:0 0 12px}
+.q-num{
+  display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:26px;padding:0 8px;
+  border:1px solid #d0d7e2;border-radius:6px;background:#fff;color:#111;font-weight:700;margin-right:6px
+}
+[data-theme="dark"] .q-num{background:var(--soft);color:var(--text);border-color:var(--border)}
+.option-list{display:flex;flex-direction:column;gap:10px}
+.option, .yn-option{
+  display:flex;align-items:flex-start;gap:10px;border:1px solid var(--border);border-radius:8px;padding:10px 12px;background:var(--panel);
+}
+.option:hover,.yn-option:hover{background:rgba(74,144,226,.08)}
+.option.correct,.yn-option.correct,.answer-input.correct{background:rgba(40,167,69,.14)!important;border-color:var(--correct)!important}
+.option.incorrect,.yn-option.incorrect,.answer-input.incorrect{background:rgba(220,53,69,.14)!important;border-color:var(--incorrect)!important}
+.answer-input{
+  border:1px solid #bfbfbf;border-radius:4px;background:#fff;padding:6px 8px;font-size:16px;font-weight:700;min-width:150px;color:#111;
+}
+.answer-input:focus{border-color:var(--accent-2);outline:none}
+[data-theme="dark"] .answer-input{background:var(--soft);color:var(--text);border-color:#555}
+.summary-box{
+  background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:16px;line-height:2.4
+}
+.word-bank{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:12px;margin:10px 0 14px}
+.word-bank-grid{display:grid;grid-template-columns:repeat(2,minmax(140px,1fr));gap:8px}
+.correct-answer-display{color:var(--correct);font-weight:700;font-size:14px}
+.explain-toggle{
+  display:none;margin-top:8px;background:none;border:none;color:var(--accent);font-weight:700;padding:0;cursor:pointer
+}
+body.review-mode .explain-toggle{display:inline-block}
+.explanation{
+  display:none;margin-top:10px;padding:12px;border-left:4px solid var(--accent);background:var(--soft);border-radius:6px
+}
+.explanation.show{display:block}
+.explanations-panel{
+  margin-top:20px;border:1px solid var(--border);border-radius:12px;background:var(--soft);padding:16px;display:none
+}
+.explanations-panel.show{display:block}
+.explanations-panel h3{margin:0 0 12px}
+.explanations-list{display:flex;flex-direction:column;gap:10px}
+.explanation-mini{background:var(--panel);border:1px solid var(--border);border-radius:8px;padding:12px}
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;height:80px;background:var(--panel);border-top:1px solid var(--border);z-index:50;
+  display:flex;align-items:center;gap:14px;padding:12px 16px
+}
+.nav-arrows{display:flex;gap:8px}
+.nav-arrow{
+  width:48px;height:48px;border-radius:50%;border:none;color:#fff;font-size:18px
+}
+.nav-arrow.prev{background:#4b5563}
+.nav-arrow.next{background:#000}
+.part-tabs{display:flex;gap:6px}
+.part-tab{
+  background:none;color:var(--text);border:none;padding:10px 15px;border-radius:6px
+}
+.part-tab.active{font-weight:700;background:var(--soft)}
+.qnav-wrap{flex:1;overflow:auto}
+.qnav{display:flex;gap:8px;min-width:max-content}
+.subQuestion{
+  width:32px;height:32px;border-radius:2px;border:1px solid #ccc;background:#fff;color:#333;font-size:14px;font-weight:500
+}
+.subQuestion.answered{background:cornflowerblue;border-color:cornflowerblue;color:#fff}
+.subQuestion.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+.subQuestion.correct{background:var(--correct);color:#fff;border-color:var(--correct)}
+.subQuestion.incorrect{background:var(--incorrect);color:#fff;border-color:var(--incorrect)}
+.bottom-right{display:flex;align-items:center;gap:12px}
+.answered-counter{white-space:nowrap;font-weight:700}
+.check-btn{
+  background:#f3f4f6;color:#111827;border:1px solid #d1d5db;border-radius:4px;font-size:15px;font-weight:700;padding:10px 16px;min-width:160px
+}
+.check-btn.result-btn{background:#4CAF50;color:#fff;border-color:#4CAF50}
+.modal-overlay,.note-modal-overlay,.notes-panel-overlay{
+  position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:100
+}
+.modal-overlay.show,.note-modal-overlay.show,.notes-panel-overlay.show{display:flex}
+.modal,.note-modal,.notes-panel{
+  background:var(--panel);color:var(--text);border-radius:14px;padding:22px;width:90%;max-width:960px;max-height:84vh;overflow:auto;box-shadow:var(--shadow)
+}
+.note-modal{max-width:440px}
+.notes-panel{max-width:520px;display:flex;flex-direction:column}
+.modal h2,.notes-panel h3,.note-modal h3{margin-top:0}
+.results-summary{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px
+}
+.stat{
+  background:var(--soft);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center
+}
+.stat .num{font-size:28px;font-weight:700}
+.results-table{width:100%;border-collapse:collapse}
+.results-table th,.results-table td{border-bottom:1px solid var(--border);padding:10px 8px;text-align:left;vertical-align:top}
+.results-table tr.correct-row{background:rgba(40,167,69,.06)}
+.results-table tr.incorrect-row{background:rgba(220,53,69,.06)}
+.close-row{display:flex;gap:10px;margin-top:16px}
+.close-row button{
+  flex:1;background:#f3f4f6;color:#111827;border:1px solid #d1d5db;border-radius:4px;padding:10px 16px;font-weight:700
+}
+.hl-floating-toolbar{
+  position:fixed;z-index:9999;background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:10px 12px;
+  display:none;flex-direction:column;gap:8px;min-width:150px;box-shadow:0 8px 32px rgba(0,0,0,.18)
+}
+.hl-floating-toolbar.show{display:flex;animation:toolbarPop .15s cubic-bezier(.34,1.56,.64,1)}
+@keyframes toolbarPop{from{opacity:0;transform:translateY(8px) scale(.93)}to{opacity:1;transform:translateY(0) scale(1)}}
+.hl-section-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:#999;opacity:.8;padding:0 2px}
+.hl-colors-row{display:flex;gap:7px;align-items:center}
+.hl-dot{
+  width:30px;height:30px;border-radius:50%;border:2px solid transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all .15s
+}
+.hl-dot:hover{transform:scale(1.2);border-color:#e0e0e0}
+.hl-dot.cy{background:#FEF08A}.hl-dot.cg{background:#BBF7D0}.hl-dot.cp{background:#FBCFE8}.hl-dot.cb{background:#BFDBFE}
+.hl-divider{height:1px;background:var(--border);margin:0 -2px}
+.hl-text-btn{
+  display:flex;align-items:center;gap:7px;padding:6px 10px;border:none;border-radius:4px;background:none;color:var(--text);font-size:13px;font-weight:500;text-align:left;width:100%
+}
+.hl-text-btn.note-btn:hover{color:var(--accent);background:rgba(74,144,226,.08)}
+.hl-text-btn.remove-btn:hover{color:#F59E0B;background:#fffbeb}
+.hl-text-btn.clear-btn:hover{color:var(--incorrect);background:#fff5f5}
+mark.hl-y{background:var(--yellow);color:inherit;border-radius:3px;padding:1px 0;cursor:pointer}
+mark.hl-g{background:var(--green);color:inherit;border-radius:3px;padding:1px 0;cursor:pointer}
+mark.hl-p{background:var(--pink);color:inherit;border-radius:3px;padding:1px 0;cursor:pointer}
+mark.hl-b{background:var(--blue);color:inherit;border-radius:3px;padding:1px 0;cursor:pointer}
+.excerpt-preview{background:#FEF08A;border-radius:6px;padding:8px 12px;font-size:13px;font-style:italic;color:#333;margin-bottom:14px;max-height:60px;overflow:hidden}
+.note-textarea{width:100%;min-height:100px;resize:vertical;padding:10px;border:1.5px solid #bfbfbf;border-radius:8px}
+.note-textarea:focus{border-color:var(--accent-2);outline:none}
+.note-actions{display:flex;gap:10px;margin-top:12px}
+.note-actions button{flex:1;padding:8px 18px;border-radius:4px;font-size:14px;font-weight:700}
+.save-btn{background:var(--accent);color:#fff;border:none}
+.cancel-btn{background:#f3f4f6;color:#111827;border:1px solid #d1d5db}
+.note-card{background:var(--panel);border:1px solid var(--border);border-radius:10px;padding:12px;margin-bottom:10px}
+.note-excerpt{display:block;background:#FEF08A;border-radius:4px;padding:3px 8px;font-size:12px;font-style:italic;color:#333;margin-bottom:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.note-delete{border:1px solid #ddd;border-radius:4px;background:none;color:var(--incorrect);cursor:pointer;font-size:13px;font-weight:600;padding:4px 10px}
+.answer-highlight{
+  background-color:#ffeb3b;font-weight:bold;border-radius:3px;padding:2px 4px;position:relative;color:#000 !important
+}
+.answer-highlight .badge{
+  position:absolute;top:-8px;right:-8px;width:22px;height:22px;border-radius:50%;background:#1a73e8;color:#fff;
+  font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;z-index:10;box-shadow:0 1px 3px rgba(0,0,0,.3)
+}
+.watermark{
+  position:fixed;right:16px;bottom:94px;font-size:13px;font-weight:700;opacity:.18;pointer-events:none;z-index:10
+}
+[data-theme="dark"] .watermark{opacity:.25}
+@media (max-width: 900px){
+  .header-right .tg-pill-btn span:last-child{display:none}
+  .results-summary{grid-template-columns:1fr}
+}
+
+/* --- additions for multi-part / multi-type tests --- */
+.part-view{display:none}
+.part-view.active{display:block}
+.passage-text p .para-label{font-weight:700;margin-right:6px}
+.option-box{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:12px;margin:10px 0 14px}
+.option-box .ob-title{font-weight:700;margin-bottom:8px}
+.option-box .ob-row{padding:3px 0}
+.option-box .ob-key{font-weight:700;margin-right:8px;display:inline-block;min-width:22px}
+.gap-content{background:var(--soft);border:1px solid var(--border);border-radius:8px;padding:16px;line-height:2.3}
+.gap-content h4{margin:6px 0 4px;font-size:16px}
+.gap-content p{margin:0 0 6px}
+.gap-content ul{margin:0 0 6px;padding-left:22px}
+.gap-content table{border-collapse:collapse;width:100%;margin:6px 0;line-height:1.8}
+.gap-content th,.gap-content td{border:1px solid var(--border);padding:6px 8px;text-align:left;vertical-align:top}
+.gap-content th{background:var(--soft2)}
+.gap-input{min-width:120px;width:150px}
+.gap-num{font-size:13px;min-width:26px;height:22px;margin-right:4px}
+.inline-select{margin-left:6px}
+.multi-limit{font-size:13px;color:var(--muted);margin-top:6px}
+.main.no-passage .passage-panel,.main.no-passage .divider{display:none}
+.ai-badge{font-size:12px;color:var(--muted);border:1px dashed var(--border);border-radius:6px;padding:6px 10px;margin-bottom:12px}
+@media (max-width: 760px){
+  .app-header{height:auto;min-height:60px;flex-wrap:wrap;gap:6px;padding:8px 10px}
+  .header-title{font-size:14px;width:100%}
+  .main{position:static;display:block;margin-top:110px;margin-bottom:150px}
+  .panel{height:auto;overflow:visible}
+  .passage-panel{width:100%!important;border-right:none;border-bottom:1px solid var(--border)}
+  .divider{display:none}
+  .bottom-nav{height:auto;flex-wrap:wrap;gap:8px;padding:8px 10px}
+  .nav-arrow{width:38px;height:38px}
+  .qnav-wrap{order:5;width:100%;flex:none}
+  .check-btn{min-width:0}
+}
+
+</style>
+</head>
+<body>
+<div class="app-header">
+  <div class="header-title" id="headerTitle"></div>
+  <div class="header-center">
+    <button class="circle-btn" id="timerToggle" title="Start/Pause">▶</button>
+    <button class="circle-btn" id="timerReset" title="Reset">↺</button>
+    <div class="timer" id="timer">20:00</div>
+  </div>
+  <div class="header-right">
+    <button class="notes-btn" id="openNotes">📝 Notes</button>
+    <button class="circle-btn" id="themeToggle" title="Night mode">🌙</button>
+    <a class="tg-pill-btn" id="brandPill" href="#" target="_blank" rel="noopener">
+      <span class="tg-icon"></span><span id="brandName"></span>
+    </a>
+  </div>
+</div>
+
+<div class="main" id="main">
+  <div class="panel passage-panel" id="passagePanel"><div id="passageParts"></div></div>
+  <div class="divider" id="divider" title="Resize panels"></div>
+  <div class="panel questions-panel" id="questionsPanel">
+    <div id="questionParts"></div>
+    <div class="explanations-panel" id="allExplanationsPanel">
+      <h3>Answer explanations</h3>
+      <div class="explanations-list" id="allExplanationsList"></div>
+    </div>
+  </div>
+</div>
+
+<div class="bottom-nav">
+  <div class="nav-arrows">
+    <button class="nav-arrow prev" id="prevBtn">◄</button>
+    <button class="nav-arrow next" id="nextBtn">►</button>
+  </div>
+  <div class="part-tabs" id="partTabs"></div>
+  <div class="qnav-wrap"><div class="qnav" id="qnav"></div></div>
+  <div class="bottom-right">
+    <div class="answered-counter" id="answeredCounter">0 answered</div>
+    <button class="check-btn" id="checkBtn">✓ Check Answers</button>
+  </div>
+</div>
+
+<div class="modal-overlay" id="resultsModal">
+  <div class="modal">
+    <h2>My Result</h2>
+    <div class="results-summary">
+      <div class="stat"><div>Score</div><div class="num" id="scoreNum">0</div></div>
+      <div class="stat"><div>Correct</div><div class="num" id="correctNum">0</div></div>
+      <div class="stat"><div>Incorrect / blank</div><div class="num" id="incorrectNum">0</div></div>
+    </div>
+    <table class="results-table">
+      <thead><tr><th>Q</th><th>Your answer</th><th>Correct answer</th><th>Explanation</th></tr></thead>
+      <tbody id="resultsTbody"></tbody>
+    </table>
+    <div class="close-row">
+      <button type="button" id="retakeBtn">🔄 Retake Test</button>
+      <button type="button" id="closeResultsBtn">Close</button>
+    </div>
+  </div>
+</div>
+
+<div class="hl-floating-toolbar" id="hlToolbar">
+  <div class="hl-section-label">Highlight</div>
+  <div class="hl-colors-row">
+    <button class="hl-dot cy" type="button" data-color="y"></button>
+    <button class="hl-dot cg" type="button" data-color="g"></button>
+    <button class="hl-dot cp" type="button" data-color="p"></button>
+    <button class="hl-dot cb" type="button" data-color="b"></button>
+  </div>
+  <div class="hl-divider"></div>
+  <button class="hl-text-btn note-btn" type="button" id="noteBtn">✏ Note</button>
+  <button class="hl-text-btn remove-btn" type="button" id="removeHlBtn">🗑 Remove</button>
+  <button class="hl-text-btn clear-btn" type="button" id="clearAllHlBtn">✕ Clear all</button>
+</div>
+
+<div class="note-modal-overlay" id="noteModalOverlay">
+  <div class="note-modal">
+    <h3>✏️ Add Note</h3>
+    <div class="excerpt-preview" id="noteExcerptPreview"></div>
+    <textarea class="note-textarea" id="noteTextarea" placeholder="Write your note..."></textarea>
+    <div class="note-actions">
+      <button class="save-btn" type="button" id="saveNoteBtn">Save</button>
+      <button class="cancel-btn" type="button" id="cancelNoteBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="notes-panel-overlay" id="notesPanelOverlay">
+  <div class="notes-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+      <h3>📝 My Notes</h3>
+      <button class="circle-btn" type="button" id="closeNotesBtn">×</button>
+    </div>
+    <div id="notesList"></div>
+  </div>
+</div>
+
+<div class="watermark" id="watermark"></div>
+
+<script>window.TEST = {"title":"IELTS Reading Test - Cambridge IELTS 19 Test 2","header":"IELTS Reading Test","kind":"ielts_reading","duration_minutes":60,"answers_source":"key","parts":[{"label":"Part 1","rubric":"You should spend about 20 minutes on **Questions 1-13**, which are based on Reading Passage 1 below.","passage":{"tab":"Passage 1","title":"The Industrial Revolution in Britain","subtitle":"Reading Passage 1","paragraphs":[{"label":null,"text":"The Industrial Revolution began in Britain in the mid-1700s and by the 1830s and 1840s had spread to many other parts of the world, including the United States. In Britain, it was a period when a largely rural, agrarian* society was transformed into an industrialised, urban one. Goods that had once been crafted by hand started to be produced in mass quantities by machines in factories, thanks to the invention of steam power and the introduction of new machines and manufacturing techniques in textiles, iron-making and other industries."},{"label":null,"text":"The foundations of the Industrial Revolution date back to the early 1700s, when the English inventor Thomas Newcomen designed the first modern steam engine. Called the 'atmospheric steam engine', Newcomen's invention was originally used to power machines that pumped water out of mines. In the 1760s, the Scottish engineer James Watt started to adapt one of Newcomen's models, and succeeded in making it far more efficient. Watt later worked with the English manufacturer Matthew Boulton to invent a new steam engine driven by both the forward and backward strokes of the piston, while the gear mechanism it was connected to produced rotary motion. It was a key innovation that would allow steam power to spread across British industries."},{"label":null,"text":"The demand for coal, which was a relatively cheap energy source, grew rapidly during the Industrial Revolution, as it was needed to run not only the factories used to produce manufactured goods, but also steam-powered transportation. In the early 1800s, the English engineer Richard Trevithick built a steam-powered locomotive, and by 1830 goods and passengers were being transported between the industrial centres of Manchester and Liverpool. In addition, steam-powered boats and ships were widely used to carry goods along Britain's canals as well as across the Atlantic."},{"label":null,"text":"Britain had produced textiles like wool, linen and cotton, for hundreds of years, but prior to the Industrial Revolution, the British textile business was a true 'cottage industry', with the work performed in small workshops or even homes by individual spinners, weavers and dyers. Starting in the mid-1700s, innovations like the spinning jenny and the power loom made weaving cloth and spinning yarn and thread much easier. With these machines, relatively little labour was required to produce cloth, and the new, mechanised textile factories that opened around the country were quickly able to meet customer demand for cloth both at home and abroad."},{"label":null,"text":"The British iron industry also underwent major change as it adopted new innovations. Chief among the new techniques was the smelting of iron ore with coke (a material made by heating coal) instead of the traditional charcoal. This method was cheaper and produced metals that were of a higher quality, enabling Britain's iron and steel production to expand in response to demand created by the Napoleonic Wars (1803–15) and the expansion of the railways from the 1830s."},{"label":null,"text":"The latter part of the Industrial Revolution also saw key advances in communication methods, as people increasingly saw the need to communicate efficiently over long distances. In 1837, British inventors William Cooke and Charles Wheatstone patented the first commercial telegraphy system. In the 1830s and 1840s, Samuel Morse and other inventors worked on their own versions in the United States. Cooke and Wheatstone's system was soon used for railway signalling in the UK. As the speed of the new locomotives increased, it was essential to have a fast and effective means of avoiding collisions."},{"label":null,"text":"The impact of the Industrial Revolution on people's lives was immense. Although many people in Britain had begun moving to the cities from rural areas before the Industrial Revolution, this accelerated dramatically with industrialisation, as the rise of large factories turned smaller towns into major cities in just a few decades. This rapid urbanisation brought significant challenges, as overcrowded cities suffered from pollution and inadequate sanitation."},{"label":null,"text":"Although industrialisation increased the country's economic output overall and improved the standard of living for the middle and upper classes, many poor people continued to struggle. Factory workers had to work long hours in dangerous conditions for extremely low wages. These conditions along with the rapid pace of change fuelled opposition to industrialisation. A group of British workers who became known as 'Luddites' were British weavers and textile workers who objected to the increased use of mechanised looms and knitting frames. Many had spent years learning their craft, and they feared that unskilled machine operators were robbing them of their livelihood. A few desperate weavers began breaking into factories and smashing textile machines. They called themselves Luddites after Ned Ludd, a young apprentice who was rumoured to have wrecked a textile machine in 1779."},{"label":null,"text":"The first major instances of machine breaking took place in 1811 in the city of Nottingham, and the practice soon spread across the country. Machine-breaking Luddites attacked and burned factories, and in some cases they even exchanged gunfire with company guards and soldiers. The workers wanted employers to stop installing new machinery, but the British government responded to the uprisings by making machine-breaking punishable by death. The unrest finally reached its peak in April 1812, when a few Luddites were shot during an attack on a mill near Huddersfield. In the days that followed, other Luddites were arrested, and dozens were hanged or transported to Australia. By 1813, the Luddite resistance had all but vanished."},{"label":null,"text":"* agrarian: relating to the land, especially the use of land for farming"}]},"groups":[{"type":"gap","title":"Questions 1-7","instructions":["Complete the notes below.","Choose **ONE WORD ONLY** from the passage for each answer.","Write your answers in boxes 1-7 on your answer sheet."],"content":[{"type":"heading","text":"Britain's Industrial Revolution"},{"type":"heading","text":"Steam power"},{"type":"bullet","text":"Newcomen's steam engine was used in mines to remove water."},{"type":"bullet","text":"In Watt and Boulton's steam engine, the movement of the {{1}} was linked to a gear system."},{"type":"bullet","text":"A greater supply of {{2}} was required to power steam engines."},{"type":"heading","text":"Textile industry"},{"type":"bullet","text":"Before the Industrial Revolution, spinners and weavers worked at home and in {{3}} ."},{"type":"bullet","text":"Not as much {{4}} was needed to produce cloth once the spinning jenny and power loom were invented."},{"type":"heading","text":"Iron industry"},{"type":"bullet","text":"Smelting of iron ore with coke resulted in material that was better {{5}} ."},{"type":"bullet","text":"Demand for iron increased with the growth of the {{6}} ."},{"type":"heading","text":"Communications"},{"type":"bullet","text":"Cooke and Wheatstone patented the first telegraphy system."},{"type":"bullet","text":"The telegraphy system was used to prevent locomotives colliding."},{"type":"heading","text":"Urbanisation"},{"type":"bullet","text":"Small towns turned into cities very quickly."},{"type":"bullet","text":"The new cities were dirty, crowded and lacked sufficient {{7}} ."}]},{"type":"tfng","title":"Questions 8-13","instructions":["Do the following statements agree with the information given in Reading Passage 1?","In boxes 8-13 on your answer sheet, write","**TRUE** if the statement agrees with the information","**FALSE** if the statement contradicts the information","**NOT GIVEN** if there is no information on this"],"questions":[{"number":8,"text":"Britain's canal network grew rapidly so that more goods could be transported around the country."},{"number":9,"text":"Costs in the iron industry rose when the technique of smelting iron ore with coke was introduced."},{"number":10,"text":"Samuel Morse's communication system was more reliable than that developed by William Cooke and Charles Wheatstone."},{"number":11,"text":"The economic benefits of industrialisation were limited to certain sectors of society."},{"number":12,"text":"Some skilled weavers believed that the introduction of the new textile machines would lead to job losses."},{"number":13,"text":"There was some sympathy among local people for the Luddites who were arrested near Huddersfield."}]}]},{"label":"Part 2","rubric":"You should spend about 20 minutes on **Questions 14–26**, which are based on Reading Passage 2 below.","passage":{"tab":"Passage 2","title":"Athletes and stress","subtitle":"Reading Passage 2","paragraphs":[{"label":"A","text":"It isn’t easy being a professional athlete. Not only are the physical demands greater than most people could handle, athletes also face intense psychological pressure during competition. This is something that British tennis player Emma Raducanu wrote about on social media following her withdrawal from the 2021 Wimbledon tournament. Though the young player had been doing well in the tournament, she began having difficulty regulating her breathing and heart rate during a match, which she later attributed to ‘the accumulation of the excitement and the buzz’."},{"label":"B","text":"For athletes, some level of performance stress is almost unavoidable. But there are many different factors that dictate just how people’s minds and bodies respond to stressful events. Typically, stress is the result of an exchange between two factors: demands and resources. An athlete may feel stressed about an event if they feel the demands on them are greater than they can handle. These demands include the high level of physical and mental effort required to succeed, and also the athlete’s concerns about the difficulty of the event, their chance of succeeding, and any potential dangers such as injury. Resources, on the other hand, are a person’s ability to cope with these demands. These include factors such as the competitor’s degree of confidence, how much they believe they can control the situation’s outcome, and whether they’re looking forward to the event or not."},{"label":"C","text":"Each new demand or change in circumstances affects whether a person responds positively or negatively to stress. Typically, the more resources a person feels they have in handling the situation, the more positive their stress response. This positive stress response is called a challenge state. But should the person feel there are too many demands placed on them, the more likely they are to experience a negative stress response – known as a threat state. Research shows that the challenge states lead to good performance, while threat states lead to poorer performance. So, in Emma Raducanu’s case, a much larger audience, higher expectations and facing a more skilful opponent, may all have led her to feel there were greater demands being placed on her at Wimbledon – but she didn’t have the resources to tackle them. This led to her experiencing a threat response."},{"label":"D","text":"Our challenge and threat responses essentially influence how our body responds to stressful situations, as both affect the production of adrenaline and cortisol – also known as ‘stress hormones’. During a challenge state, adrenaline increases the amount of blood pumped from the heart and expands the blood vessels, which allows more energy to be delivered to the muscles and brain. This increase of blood and decrease of pressure in the blood vessels has been consistently related to superior sport performance in everything from cricket batting, to golf putting and football penalty taking. But during a threat state, cortisol inhibits the positive effect of adrenaline, resulting in tighter blood vessels, higher blood pressure, slower psychological responses, and a faster heart rate. In short, a threat state makes people more anxious – they make worse decisions and perform more poorly. In tennis players, cortisol has been associated with more unsuccessful serves and greater anxiety."},{"label":"E","text":"That said, anxiety is also a common experience for athletes when they’re under pressure. Anxiety can increase heart rate and perspiration, cause heart palpitations, muscle tremors and shortness of breath, as well as headaches, nausea, stomach pain, weakness and a desire to escape in more extreme cases. Anxiety can also reduce concentration and self-control and cause overthinking. The intensity with which a person experiences anxiety depends on the demands and resources they have. Anxiety may also manifest itself in the form of excitement or nervousness depending on the stress response. Negative stress responses can be damaging to both physical and mental health – and repeated episodes of anxiety coupled with negative responses can increase risk of heart disease and depression."},{"label":"F","text":"But there are many ways athletes can ensure they respond positively under pressure. Positive stress responses can be promoted through the language that they and others – such as coaches or parents – use. Psychologists can also help athletes change how they see their physiological responses – such as helping them see a higher heart rate as excitement, rather than nerves. Developing psychological skills, such as visualisation, can also help decrease physiological responses to threat. Visualisation may involve the athlete recreating a mental picture of a time when they performed well, or picturing themselves doing well in the future. This can help create a feeling of control over the stressful event. Recreating competitive pressure during training can also help athletes learn how to deal with stress. An example of this might be scoring athletes against their peers to create a sense of competition. This would increase the demands which players experience compared to a normal training session, while still allowing them to practise coping with stress."}]},"groups":[{"type":"matching","title":"Questions 14–18","instructions":["Reading Passage 2 has six paragraphs, **A–F**.","Which paragraph contains the following information?","Write the correct letter, **A–F**, in boxes 14–18 on your answer sheet.","**NB** You may use any letter more than once."],"options_title":"Paragraphs","options":[{"key":"A","text":""},{"key":"B","text":""},{"key":"C","text":""},{"key":"D","text":""},{"key":"E","text":""},{"key":"F","text":""}],"questions":[{"number":14,"text":"reference to two chemical compounds which impact on performance"},{"number":15,"text":"examples of strategies for minimising the effects of stress"},{"number":16,"text":"how a sportsperson accounted for their own experience of stress"},{"number":17,"text":"study results indicating links between stress responses and performance"},{"number":18,"text":"mention of people who can influence how athletes perceive their stress responses"}]},{"type":"gap","title":"Questions 19–22","instructions":["Complete the sentences below.","Choose **ONE WORD ONLY** from the passage for each answer.","Write your answers in boxes 19–22 on your answer sheet."],"content":[{"type":"paragraph","text":"19 Performance stress involves many demands on the athlete, for example, coping with the possible risk of {{19}} ."},{"type":"paragraph","text":"20 Cortisol can cause tennis players to produce fewer good {{20}} ."},{"type":"paragraph","text":"21 Psychologists can help athletes to view their physiological responses as the effect of a positive feeling such as {{21}} ."},{"type":"paragraph","text":"22 {{22}} is an example of a psychological technique which can reduce an athlete’s stress responses."}]},{"type":"multi","title":"Questions 23 and 24","instructions":["Choose **TWO** letters, **A–E**.","Write the correct letters in boxes 23 and 24 on your answer sheet."],"questions":[{"numbers":[23,24],"text":"Which **TWO** facts about Emma Raducanu’s withdrawal from the Wimbledon tournament are mentioned in the text?","options":[{"key":"A","text":"the stage at which she dropped out of the tournament"},{"key":"B","text":"symptoms of her performance stress at the tournament"},{"key":"C","text":"measures which she had taken to manage her stress levels"},{"key":"D","text":"aspects of the Wimbledon tournament which increased her stress levels"},{"key":"E","text":"reactions to her social media posts about her experience at Wimbledon"}]}]},{"type":"multi","title":"Questions 25 and 26","instructions":["Choose **TWO** letters, **A–E**.","Write the correct letters in boxes 25 and 26 on your answer sheet."],"questions":[{"numbers":[25,26],"text":"Which **TWO** facts about anxiety are mentioned in Paragraph E of the text?","options":[{"key":"A","text":"the factors which determine how severe it may be"},{"key":"B","text":"how long it takes for its effects to become apparent"},{"key":"C","text":"which of its symptoms is most frequently encountered"},{"key":"D","text":"the types of athletes who are most likely to suffer from it"},{"key":"E","text":"the harm that can result if athletes experience it too often"}]}]}]},{"label":"Part 3","rubric":"You should spend about 20 minutes on **Questions 27-40**, which are based on Reading Passage 3 below.","passage":{"tab":"Passage 3","title":"An inquiry into the existence of the gifted child","subtitle":"Reading Passage 3","paragraphs":[{"label":null,"text":"Let us start by looking at a modern ‘genius’, Maryam Mirzakhani, who died at the early age of 40. She was the only woman to win the Fields Medal – the mathematical equivalent of a Nobel prize. It would be easy to assume that someone as special as Mirzakhani must have been one of those ‘gifted’ children, those who have an extraordinary ability in a specific sphere of activity or knowledge. But look closer and a different story emerges. Mirzakhani was born in Tehran, Iran. She went to a highly selective girls’ school but maths wasn’t her interest – reading was. She loved novels and would read anything she could lay her hands on. As for maths, she did rather poorly at it for the first couple of years in her middle school, but became interested when her elder brother told her about what he’d learned. He shared a famous maths problem from a magazine that fascinated her – and she was hooked."},{"label":null,"text":"In adult life it is clear that she was curious, excited by what she did and also resolute in the face of setbacks. One of her comments sums it up. ‘Of course, the most rewarding part is the “Aha” moment, the excitement of discovery and enjoyment of understanding something new . . . But most of the time, doing mathematics for me is like being on a long hike with no trail and no end in sight.’ That trail took her to the heights of original research into mathematics."},{"label":null,"text":"Is her background unusual? Apparently not. Most Nobel prize winners were unexceptional in childhood. Einstein was slow to talk as a baby. He failed the general part of the entry test to Zurich Polytechnic – though they let him in because of high physics and maths scores. He struggled at work initially, but he kept plugging away and eventually rewrote the laws of Newtonian mechanics with his theory of relativity."},{"label":null,"text":"There has been a considerable amount of research on high performance over the last century that suggests it goes way beyond tested intelligence. On top of that, research is clear that brains are flexible, new neural pathways can be created, and IQ isn’t fixed. For example, just because you can read stories with hundreds of pages at the age of five doesn’t mean you will still be ahead of your contemporaries in your teens."},{"label":null,"text":"While the jury is out on giftedness being innate and other factors potentially making the difference, what is certain is that the behaviours associated with high levels of performance are replicable and most can be taught – even traits such as curiosity."},{"label":null,"text":"According to my colleague Prof Deborah Eyre, with whom I’ve collaborated on the book Great Minds and How to Grow Them, the latest neuroscience and psychological research suggests most individuals can reach levels of performance associated in school with the gifted and talented. However, they must be taught the right attitudes and approaches to their learning and develop the attributes of high performers – curiosity, persistence and hard work, for example – an approach Eyre calls ‘high performance learning’. Critically, they need the right support in developing those approaches at home as well as at school."},{"label":null,"text":"Prof Anders Ericsson, an eminent education psychologist at Florida State University, US, is the co-author of Peak: Secrets from the New Science of Expertise. After research going back to 1980 into diverse achievements, from music to memory to sport, he doesn’t think unique and innate talents are at the heart of performance. Deliberate practice, that stretches you every step of the way, and around 10,000 hours of it, is what produces the goods. It’s not a magic number – the highest performers move on to doing a whole lot more, of course. Ericsson’s memory research is particularly interesting because random students, trained in memory techniques for the study, went on to outperform others thought to have innately superior memories – those who you might call gifted."},{"label":null,"text":"But it is perhaps the work of Benjamin Bloom, another distinguished American educationist working in the 1980s, that gives the most pause for thought. Bloom’s team looked at a group of extraordinarily high achieving people in disciplines as varied as ballet, swimming, piano, tennis, maths, sculpture and neurology. He found a pattern of parents encouraging and supporting their children, often in areas they enjoyed themselves. Bloom’s outstanding people had worked very hard and consistently at something they had become hooked on when at a young age, and their parents all emerged as having strong work ethics themselves."},{"label":null,"text":"Eyre says we know how high performers learn. From that she has developed a high performing learning approach. She is working on this with a group of schools, both in Britain and abroad. Some spin-off research, which looked in detail at 24 of the 3,000 children being studied who were succeeding despite difficult circumstances, found something remarkable. Half were getting free school meals because of poverty, more than half were living with a single parent, and four in five were living in disadvantaged areas. Interviews uncovered strong evidence of an adult or adults in the child’s life who valued and supported education, either in the immediate or extended family or in the child’s wider community. Children talked about the need to work hard at school, to listen in class and keep trying."},{"label":null,"text":"Let us end with Einstein, the epitome of a genius. He clearly had curiosity, character and determination. He struggled against rejection in early life but was undeterred. Did he think he was a genius or even gifted? He once wrote: ‘It’s not that I’m so smart, it’s just that I stay with problems longer. Most people say it is the intellect which makes a great scientist. They are wrong: it is character.’"}]},"groups":[{"type":"summary_select","title":"Questions 27-32","instructions":["Complete the summary using the list of phrases, **A-K**, below.","Write the correct letter, **A-K**, in boxes 27-32 on your answer sheet."],"content":[{"type":"heading","text":"Maryam Mirzakhani"},{"type":"paragraph","text":"Maryam Mirzakhani is regarded as {{27}} in the field of mathematics because she was the only female holder of the prestigious Fields Medal – a record that she retained at the time of her death. However, maths held little {{28}} for her as a child and in fact her performance was below average until she was {{29}} by a difficult puzzle that one of her siblings showed her."},{"type":"paragraph","text":"Later, as a professional mathematician, she had an inquiring mind and proved herself to be {{30}} when things did not go smoothly. She said she got the greatest {{31}} from making ground-breaking discoveries and in fact she was responsible for some extremely {{32}} mathematical studies."}],"options_title":"List of Phrases","options":[{"key":"A","text":"appeal"},{"key":"B","text":"determined"},{"key":"C","text":"intrigued"},{"key":"D","text":"single"},{"key":"E","text":"achievement"},{"key":"F","text":"devoted"},{"key":"G","text":"involved"},{"key":"H","text":"unique"},{"key":"I","text":"innovative"},{"key":"J","text":"satisfaction"},{"key":"K","text":"intent"}]},{"type":"ynng","title":"Questions 33-37","instructions":["Do the following statements agree with the claims of the writer in Reading Passage 3?","In boxes 33-37 on your answer sheet, write","**YES** if the statement agrees with the claims of the writer","**NO** if the statement contradicts the claims of the writer","**NOT GIVEN** if it is impossible to say what the writer thinks about this"],"questions":[{"number":33,"text":"Many people who ended up winning prestigious intellectual prizes only reached an average standard when young."},{"number":34,"text":"Einstein’s failures as a young man were due to his lack of confidence."},{"number":35,"text":"It is difficult to reach agreement on whether some children are actually born gifted."},{"number":36,"text":"Einstein was upset by the public’s view of his life’s work."},{"number":37,"text":"Einstein put his success down to the speed at which he dealt with scientific questions."}]},{"type":"mcq","title":"Questions 38-40","instructions":["Choose the correct letter, **A, B, C or D**.","Write the correct letter in boxes 38-40 on your answer sheet."],"questions":[{"number":38,"text":"What does Eyre believe is needed for children to equal ‘gifted’ standards?","options":[{"key":"A","text":"strict discipline from the teaching staff"},{"key":"B","text":"assistance from their peers in the classroom"},{"key":"C","text":"the development of a spirit of inquiry towards their studies"},{"key":"D","text":"the determination to surpass everyone else’s achievements"}]},{"number":39,"text":"What is the result of Ericsson’s research?","options":[{"key":"A","text":"Very gifted students do not need to work on improving memory skills."},{"key":"B","text":"Being born with a special gift is not the key factor in becoming expert."},{"key":"C","text":"Including time for physical exercise is crucial in raising performance."},{"key":"D","text":"10,000 hours of relevant and demanding work will create a genius."}]},{"number":40,"text":"In the penultimate paragraph, it is stated the key to some deprived children’s success is","options":[{"key":"A","text":"a regular and nourishing diet at home."},{"key":"B","text":"the loving support of more than one parent."},{"key":"C","text":"a community which has well-funded facilities for learning."},{"key":"D","text":"the guidance of someone who recognises the benefits of learning."}]}]}]}],"answers":{"1":{"answer":["piston"],"explanation":"Watt and Boulton's engine was driven by the strokes of the piston, and the gear mechanism it was connected to produced rotary motion, so the piston's movement was linked to the gears.","evidence":"driven by both the forward and backward strokes of the piston, while the gear mechanism it was connected to produced rotary motion"},"2":{"answer":["coal"],"explanation":"Demand for coal grew rapidly because it was needed to run factories and steam-powered transport, so a greater supply of coal was required.","evidence":"The demand for coal, which was a relatively cheap energy source, grew rapidly during the Industrial Revolution"},"3":{"answer":["workshops"],"explanation":"Before industrialisation, textile work was done in small workshops or even in homes by individual spinners, weavers and dyers.","evidence":"with the work performed in small workshops or even homes by individual spinners, weavers and dyers"},"4":{"answer":["labour","labor"],"explanation":"With the spinning jenny and power loom, relatively little labour was needed to produce cloth.","evidence":"With these machines, relatively little labour was required to produce cloth"},"5":{"answer":["quality"],"explanation":"Smelting with coke produced metals of a higher quality, which means the material was better quality.","evidence":"This method was cheaper and produced metals that were of a higher quality"},"6":{"answer":["railways","railway"],"explanation":"Iron and steel production expanded to meet the demand created by the Napoleonic Wars and the expansion of the railways.","evidence":"the expansion of the railways from the 1830s"},"7":{"answer":["sanitation"],"explanation":"Overcrowded cities suffered from pollution (dirty) and inadequate sanitation, which matches 'lacked sufficient sanitation'.","evidence":"overcrowded cities suffered from pollution and inadequate sanitation"},"8":{"answer":["NOT GIVEN"],"explanation":"The passage only says steam-powered boats carried goods along Britain's canals. It says nothing about the canal network growing.","evidence":""},"9":{"answer":["FALSE"],"explanation":"The passage says smelting with coke was cheaper, which contradicts the idea that costs rose.","evidence":"This method was cheaper and produced metals that were of a higher quality"},"10":{"answer":["NOT GIVEN"],"explanation":"Morse is mentioned as working on his own version in the United States, but the reliability of the two systems is never compared.","evidence":""},"11":{"answer":["TRUE"],"explanation":"Industrialisation raised the standard of living for the middle and upper classes, while many poor people continued to struggle, so the benefits went only to some parts of society.","evidence":"improved the standard of living for the middle and upper classes, many poor people continued to struggle"},"12":{"answer":["TRUE"],"explanation":"Weavers who had spent years learning their craft feared that unskilled machine operators were taking away their livelihood, which means they feared losing their jobs.","evidence":"they feared that unskilled machine operators were robbing them of their livelihood"},"13":{"answer":["NOT GIVEN"],"explanation":"The passage describes the shootings, arrests, hangings and transportations after the Huddersfield attack, but it does not mention how local people felt about the Luddites.","evidence":""},"14":{"answer":["D"],"explanation":"Paragraph D names adrenaline and cortisol, the two 'stress hormones', and explains how each one affects sports performance.","evidence":"both affect the production of adrenaline and cortisol"},"15":{"answer":["F"],"explanation":"Paragraph F gives several ways to reduce stress: positive language, reframing physiological responses, visualisation and recreating competitive pressure in training.","evidence":"Developing psychological skills, such as visualisation, can also help decrease physiological responses to threat."},"16":{"answer":["A"],"explanation":"In Paragraph A, Emma Raducanu herself explains her breathing and heart-rate difficulties as 'the accumulation of the excitement and the buzz'.","evidence":"which she later attributed to ‘the accumulation of the excitement and the buzz’"},"17":{"answer":["C"],"explanation":"Paragraph C reports research findings: challenge states lead to good performance and threat states lead to poorer performance.","evidence":"Research shows that the challenge states lead to good performance, while threat states lead to poorer performance."},"18":{"answer":["F"],"explanation":"Paragraph F mentions coaches, parents and psychologists, all of whom can change how athletes see their physiological stress responses.","evidence":"Psychologists can also help athletes change how they see their physiological responses"},"19":{"answer":["injury"],"explanation":"Paragraph B lists the demands on athletes, including 'potential dangers such as injury'.","evidence":"any potential dangers such as injury"},"20":{"answer":["serves"],"explanation":"Paragraph D says that in tennis players cortisol is linked to more unsuccessful serves, which means fewer good serves.","evidence":"cortisol has been associated with more unsuccessful serves"},"21":{"answer":["excitement"],"explanation":"Psychologists help athletes see a higher heart rate as excitement, a positive feeling, rather than nerves.","evidence":"helping them see a higher heart rate as excitement, rather than nerves"},"22":{"answer":["Visualisation","Visualization","visualisation","visualization"],"explanation":"Visualisation is given as an example of a psychological skill that decreases physiological responses to threat.","evidence":"Developing psychological skills, such as visualisation, can also help decrease physiological responses to threat."},"23":{"answer":["B"],"explanation":"B: the text describes her symptoms (trouble regulating her breathing and heart rate). A, C and E are not mentioned: there is nothing about the stage she reached, any coping measures, or reactions to her posts.","evidence":"she began having difficulty regulating her breathing and heart rate during a match"},"24":{"answer":["D"],"explanation":"D: Paragraph C lists features of Wimbledon that added to the demands on her: a bigger audience, higher expectations and a more skilful opponent.","evidence":"a much larger audience, higher expectations and facing a more skilful opponent"},"25":{"answer":["A"],"explanation":"A: Paragraph E says how intense anxiety is depends on the demands and resources a person has. Nothing is said about how long effects take to appear, which symptom is most common, or which types of athlete suffer most.","evidence":"The intensity with which a person experiences anxiety depends on the demands and resources they have."},"26":{"answer":["E"],"explanation":"E: Paragraph E warns that repeated episodes of anxiety can increase the risk of heart disease and depression.","evidence":"repeated episodes of anxiety coupled with negative responses can increase risk of heart disease and depression"},"27":{"answer":["H"],"explanation":"Being the only woman to have won the Fields Medal makes her 'unique' in mathematics.","evidence":"She was the only woman to win the Fields Medal"},"28":{"answer":["A"],"explanation":"Maths was not her interest as a child, so it held little 'appeal' for her.","evidence":"maths wasn’t her interest – reading was"},"29":{"answer":["C"],"explanation":"She got interested when a problem her brother showed her fascinated her, so she was 'intrigued'. 'Involved' does not fit the sense of 'fascinated'.","evidence":"He shared a famous maths problem from a magazine that fascinated her – and she was hooked."},"30":{"answer":["B"],"explanation":"'Resolute in the face of setbacks' means she was 'determined' when things went wrong.","evidence":"resolute in the face of setbacks"},"31":{"answer":["J"],"explanation":"She said the most rewarding part was the excitement of discovery, which means she got the greatest 'satisfaction' from it.","evidence":"the most rewarding part is the “Aha” moment, the excitement of discovery"},"32":{"answer":["I"],"explanation":"'Original research' matches 'innovative' mathematical studies.","evidence":"That trail took her to the heights of original research into mathematics."},"33":{"answer":["YES"],"explanation":"The writer says most Nobel prize winners were unexceptional, meaning average, in childhood.","evidence":"Most Nobel prize winners were unexceptional in childhood."},"34":{"answer":["NOT GIVEN"],"explanation":"Einstein's early failures are described, but the writer never gives lack of confidence as the reason.","evidence":""},"35":{"answer":["YES"],"explanation":"'The jury is out' on whether giftedness is innate means it is hard to agree on whether children are born gifted.","evidence":"While the jury is out on giftedness being innate and other factors potentially making the difference"},"36":{"answer":["NOT GIVEN"],"explanation":"Nothing is said about the public's view of Einstein's work or how he felt about it.","evidence":""},"37":{"answer":["NO"],"explanation":"Einstein said he stayed with problems longer. That is persistence, not speed, so the statement contradicts the writer.","evidence":"It’s not that I’m so smart, it’s just that I stay with problems longer."},"38":{"answer":["C"],"explanation":"Eyre says children must develop the attributes of high performers, including curiosity, which is a spirit of inquiry. Discipline, help from peers and beating others are not mentioned.","evidence":"develop the attributes of high performers – curiosity, persistence and hard work"},"39":{"answer":["B"],"explanation":"Ericsson does not think innate talent is at the heart of performance. D is wrong because 10,000 hours is 'not a magic number'.","evidence":"he doesn’t think unique and innate talents are at the heart of performance"},"40":{"answer":["D"],"explanation":"The successful deprived children had an adult who valued and supported education. Free meals, two parents and well-funded facilities are not given as the key; in fact many lived with a single parent.","evidence":"strong evidence of an adult or adults in the child’s life who valued and supported education"}},"problems":[],"id":"cambridge-ielts-19-test-2","updated_at":"2026-11-29T07:53:46.034Z","brand":{"name":"@IELTS_MOCKZONE","link":"https://t.me/IELTS_MOCKZONE"}};</script>
+<script>
+/* Data-driven test runtime. Reads window.TEST (see src/schema.md) and builds the page
+   using the same markup/classes as the original IELTS template. */
+(function(){
+const T = window.TEST;
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const fmt = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\n/g, '<br>');
+
+// ---------- question registry ----------
+const Q = {};          // number -> {num, part, kind, group, answers:[...], expl, evidence}
+const order = [];      // all question numbers in order
+let currentPart = 0, currentQuestion = null, checked = false;
+
+function reg(num, partIdx, kind, group){
+  num = Number(num);
+  const a = (T.answers && T.answers[num]) || {};
+  Q[num] = { num, part: partIdx, kind, group,
+    answers: (Array.isArray(a.answer) ? a.answer : [a.answer]).filter(x => x != null && x !== '').map(String),
+    expl: a.explanation || '', evidence: a.evidence || '' };
+  order.push(num);
+}
+
+// ---------- build ----------
+function build(){
+  document.title = T.title || 'Test';
+  $('headerTitle').textContent = T.header || T.title || 'Test';
+  const brand = T.brand || {};
+  if(brand.name){
+    $('brandPill').href = brand.link || '#';
+    $('brandName').textContent = brand.name;
+    $('watermark').textContent = brand.name;
+  } else { $('brandPill').style.display = 'none'; }
+
+  const passWrap = $('passageParts'), qWrap = $('questionParts'), tabs = $('partTabs');
+  T.parts.forEach((part, pi) => {
+    // passage
+    const pv = document.createElement('div');
+    pv.className = 'part-view'; pv.dataset.part = pi;
+    let html = '';
+    if(part.rubric || part.label) html += `<div class="part-rubric"><h2>${esc(part.label || ('Part ' + (pi+1)))}</h2>${part.rubric ? `<p>${fmt(part.rubric)}</p>` : ''}</div>`;
+    if(part.passage){
+      const P = part.passage;
+      html += `<div class="pass-tabs"><button class="pass-tab" type="button">${esc(P.tab || P.subtitle || 'Passage')}</button></div>`;
+      if(P.title) html += `<div class="pass-title">${esc(P.title)}</div>`;
+      if(P.subtitle) html += `<div class="pass-subtitle">${esc(P.subtitle)}</div>`;
+      html += `<div class="passage-text">` + (P.paragraphs || []).map(p => {
+        const o = typeof p === 'string' ? {text:p} : p;
+        return `<p>${o.label ? `<span class="para-label">${esc(o.label)}</span>` : ''}${fmt(o.text)}</p>`;
+      }).join('') + `</div>`;
+    }
+    pv.innerHTML = html;
+    passWrap.appendChild(pv);
+
+    // questions
+    const qv = document.createElement('div');
+    qv.className = 'part-view'; qv.dataset.part = pi;
+    if(!part.passage && (part.rubric || part.label)) qv.innerHTML = `<div class="part-rubric"><h2>${esc(part.label || ('Part ' + (pi+1)))}</h2>${part.rubric ? `<p>${fmt(part.rubric)}</p>` : ''}</div>`;
+    if(pi === 0 && T.answers_source === 'ai') qv.innerHTML += `<div class="ai-badge">ℹ️ Answer key was not in the source — answers were worked out by AI.</div>`;
+    (part.groups || []).forEach((g, gi) => qv.appendChild(buildGroup(g, pi, gi)));
+    qWrap.appendChild(qv);
+
+    const tab = document.createElement('button');
+    tab.className = 'part-tab'; tab.type = 'button'; tab.dataset.part = pi;
+    tab.textContent = part.label || ('Part ' + (pi+1));
+    tab.addEventListener('click', () => showPart(pi, true));
+    tabs.appendChild(tab);
+  });
+  if(T.parts.length < 2) tabs.style.display = 'none';
+  // store originals for evidence highlighting
+  document.querySelectorAll('#passageParts .passage-text').forEach(el => el.dataset.orig = el.innerHTML);
+}
+
+function explainBlock(num, label){
+  return `<div class="correct-answer-display" id="cad-${num}"></div>
+    <button class="explain-toggle" type="button" data-target="exp-${num}">${label || 'Show explanation'}</button>
+    <div class="explanation" id="exp-${num}"></div>`;
+}
+function optionBox(g){
+  if(!g.options || !g.options.length) return '';
+  return `<div class="option-box">${g.options_title ? `<div class="ob-title">${fmt(g.options_title)}</div>` : ''}` +
+    g.options.map(o => `<div class="ob-row"><span class="ob-key">${esc(o.key)}</span>${fmt(o.text)}</div>`).join('') + `</div>`;
+}
+function selectHTML(num, opts, extraClass){
+  return `<select class="answer-input ${extraClass||''}" id="q${num}" data-q="${num}"><option value="">Select</option>` +
+    opts.map(o => `<option value="${esc(o.key)}">${esc(o.key)}</option>`).join('') + `</select>`;
+}
+function gapText(text, g, pi){
+  // replace {{n}} with inputs/selects
+  return fmt(text).replace(/\{\{\s*(\d+)\s*\}\}/g, (_, n) => {
+    if(g.type === 'summary_select') return `<span class="q-num gap-num">${n}</span>` + selectHTML(n, g.options);
+    return `<span class="q-num gap-num">${n}</span><input type="text" class="answer-input gap-input" id="q${n}" data-q="${n}" autocomplete="off" spellcheck="false">`;
+  });
+}
+
+function buildGroup(g, pi, gi){
+  const card = document.createElement('div');
+  card.className = 'q-card';
+  let html = `<h3>${esc(g.title || '')}</h3>` + (g.instructions || []).map(i => `<p class="instructions">${fmt(i)}</p>`).join('');
+  const t = g.type;
+
+  if(t === 'mcq' || t === 'tfng' || t === 'ynng'){
+    const fixed = t === 'tfng' ? ['TRUE','FALSE','NOT GIVEN'] : t === 'ynng' ? ['YES','NO','NOT GIVEN'] : null;
+    (g.questions || []).forEach(q => {
+      reg(q.number, pi, 'radio', g);
+      const opts = fixed ? fixed.map(v => ({key:v, text:''})) : (q.options || []);
+      html += `<div class="question-item" id="question-${q.number}" data-q="${q.number}">
+        <p class="question-text"><span class="q-num">${q.number}</span> ${fmt(q.text)}</p>
+        <div class="option-list">` + opts.map(o =>
+          `<label class="${fixed ? 'yn-option' : 'option'}"><input type="radio" name="q${q.number}" value="${esc(o.key)}"> <span>${fixed ? esc(o.key) : `<strong>${esc(o.key)}</strong> ${fmt(o.text)}`}</span></label>`
+        ).join('') + `</div>${explainBlock(q.number)}</div>`;
+    });
+  }
+  else if(t === 'multi'){
+    // choose N letters for several question numbers
+    (g.questions || []).forEach((q, qi) => {
+      const nums = q.numbers.map(Number);
+      nums.forEach(n => reg(n, pi, 'multi', {g, q, nums}));
+      const name = `m${pi}_${gi}_${qi}`;
+      html += `<div class="question-item" id="question-${nums[0]}" data-q="${nums[0]}">
+        <p class="question-text"><span class="q-num">${nums[0]}–${nums[nums.length-1]}</span> ${fmt(q.text)}</p>
+        <div class="option-list">` + q.options.map(o =>
+          `<label class="option"><input type="checkbox" name="${name}" data-nums="${nums.join(',')}" value="${esc(o.key)}"> <span><strong>${esc(o.key)}</strong> ${fmt(o.text)}</span></label>`
+        ).join('') + `</div><div class="multi-limit">Choose ${nums.length}.</div>` +
+        nums.slice(1).map(n => `<span id="question-${n}" data-q="${n}"></span>`).join('') +
+        nums.map(n => explainBlock(n, `Show explanation for ${n}`)).join('') + `</div>`;
+    });
+  }
+  else if(t === 'matching'){
+    html += optionBox(g);
+    (g.questions || []).forEach(q => {
+      reg(q.number, pi, 'select', g);
+      html += `<div class="question-item" id="question-${q.number}" data-q="${q.number}">
+        <p class="question-text"><span class="q-num">${q.number}</span> ${fmt(q.text)} ${selectHTML(q.number, g.options, 'inline-select')}</p>
+        ${explainBlock(q.number)}</div>`;
+    });
+  }
+  else if(t === 'gap' || t === 'summary_select'){
+    if(t === 'summary_select') html += optionBox(g);
+    html += `<div class="gap-content">`;
+    (g.content || []).forEach(b => {
+      if(b.type === 'heading') html += `<h4>${gapText(b.text, g, pi)}</h4>`;
+      else if(b.type === 'bullet') html += `<ul><li>${gapText(b.text, g, pi)}</li></ul>`;
+      else if(b.type === 'table'){
+        html += `<table>` + (b.headers ? `<tr>${b.headers.map(h => `<th>${gapText(h, g, pi)}</th>`).join('')}</tr>` : '') +
+          (b.rows || []).map(r => `<tr>${r.map(c => `<td>${gapText(c, g, pi)}</td>`).join('')}</tr>`).join('') + `</table>`;
+      }
+      else html += `<p>${gapText(b.text, g, pi)}</p>`;
+    });
+    html += `</div>`;
+    const nums = [];
+    JSON.stringify(g.content || []).replace(/\{\{\s*(\d+)\s*\}\}/g, (_, n) => { nums.push(Number(n)); return ''; });
+    nums.forEach(n => {
+      reg(n, pi, t === 'gap' ? 'text' : 'select', g);
+      html += `<div class="question-item" id="question-${n}" data-q="${n}">${explainBlock(n, `Show explanation for ${n}`)}</div>`;
+    });
+  }
+  card.innerHTML = html;
+  return card;
+}
+
+// ---------- answers ----------
+function multiSelection(nums){
+  const boxes = document.querySelectorAll(`input[type="checkbox"][data-nums="${nums.join(',')}"]`);
+  return Array.from(boxes).filter(b => b.checked).map(b => b.value).sort();
+}
+function getUserAnswer(n){
+  const q = Q[n];
+  if(q.kind === 'radio'){ const r = document.querySelector(`input[name="q${n}"]:checked`); return r ? r.value : ''; }
+  if(q.kind === 'multi'){ const sel = multiSelection(q.group.nums); return sel[q.group.nums.indexOf(n)] || ''; }
+  const el = $('q' + n); return el ? el.value.trim() : '';
+}
+const norm = s => String(s).toLowerCase().replace(/[’']/g, "'").replace(/[.,;:!?"]+$/g, '').replace(/\s+/g, ' ').trim();
+function isCorrect(n, user){
+  const q = Q[n];
+  if(!user) return false;
+  if(q.kind === 'multi'){
+    const all = q.group.nums.flatMap(m => Q[m].answers);
+    return all.map(norm).includes(norm(user));
+  }
+  return q.answers.some(a => norm(a) === norm(user));
+}
+function correctLabel(n){ return Q[n].answers.join(' / ') || '—'; }
+
+// ---------- nav ----------
+function buildQNav(){
+  const qnav = $('qnav'); qnav.innerHTML = '';
+  order.forEach(n => {
+    const b = document.createElement('button');
+    b.className = 'subQuestion'; b.type = 'button'; b.dataset.q = n; b.textContent = n;
+    b.addEventListener('click', () => goToQuestion(n));
+    qnav.appendChild(b);
+  });
+}
+function updateAnswered(){
+  const a = order.filter(n => !!getUserAnswer(n)).length;
+  $('answeredCounter').textContent = `${a} of ${order.length} answered`;
+}
+function updateNavStates(){
+  document.querySelectorAll('.subQuestion').forEach(b => {
+    const n = Number(b.dataset.q);
+    b.classList.toggle('answered', !!getUserAnswer(n));
+    b.classList.toggle('active', n === currentQuestion);
+  });
+}
+function showPart(pi, scrollTop){
+  currentPart = pi;
+  document.querySelectorAll('.part-view').forEach(v => v.classList.toggle('active', Number(v.dataset.part) === pi));
+  document.querySelectorAll('.part-tab').forEach(t => t.classList.toggle('active', Number(t.dataset.part) === pi));
+  $('main').classList.toggle('no-passage', !T.parts[pi].passage);
+  if(scrollTop){ $('passagePanel').scrollTop = 0; $('questionsPanel').scrollTop = 0; }
+}
+function goToQuestion(n){
+  currentQuestion = n;
+  if(Q[n].part !== currentPart) showPart(Q[n].part);
+  updateNavStates();
+  const el = $('question-' + n);
+  if(el) (el.closest('.question-item') || el).scrollIntoView({behavior:'smooth', block:'center'});
+}
+function step(d){
+  const i = order.indexOf(currentQuestion);
+  const j = Math.max(0, Math.min(order.length - 1, i + d));
+  goToQuestion(order[j]);
+}
+
+// ---------- timer ----------
+const TOTAL = Math.round((T.duration_minutes || 20 * T.parts.length) * 60);
+let timeLeft = TOTAL, timerRunning = false, timerInterval = null;
+function updateTimer(){
+  const m = String(Math.floor(timeLeft / 60)).padStart(2,'0'), s = String(timeLeft % 60).padStart(2,'0');
+  $('timer').textContent = `${m}:${s}`;
+  $('timer').classList.toggle('low', timeLeft <= 300);
+}
+function toggleTimer(){
+  const btn = $('timerToggle');
+  if(timerRunning){ clearInterval(timerInterval); timerRunning = false; btn.textContent = '▶'; return; }
+  timerRunning = true; btn.textContent = '⏸';
+  timerInterval = setInterval(() => {
+    if(timeLeft <= 0){ clearInterval(timerInterval); timerRunning = false; btn.textContent = '▶'; if(!checked) checkAnswers(); return; }
+    timeLeft--; updateTimer();
+  }, 1000);
+}
+function resetTimer(){ clearInterval(timerInterval); timerRunning = false; timeLeft = TOTAL; $('timerToggle').textContent = '▶'; updateTimer(); }
+
+// ---------- check ----------
+function populateExplanations(){
+  order.forEach(n => {
+    const q = Q[n], exp = $('exp-' + n);
+    if(!exp) return;
+    const ev = q.evidence ? `<div style="margin-top:8px"><strong>Evidence:</strong> ${esc(q.evidence)}</div>` : `<div style="margin-top:8px"><strong>Evidence:</strong> Not given in the passage.</div>`;
+    exp.innerHTML = `<strong>Correct answer:</strong> ${esc(correctLabel(n))}<br>${esc(q.expl)}${ev}`;
+  });
+  const list = $('allExplanationsList'); list.innerHTML = '';
+  order.forEach(n => {
+    const d = document.createElement('div'); d.className = 'explanation-mini';
+    d.innerHTML = `<strong>${n}. ${esc(correctLabel(n))}</strong><br>${esc(Q[n].expl)}`;
+    list.appendChild(d);
+  });
+}
+function checkAnswers(){
+  checked = true; clearInterval(timerInterval); timerRunning = false; $('timerToggle').textContent = '▶';
+  document.querySelectorAll('.questions-panel input, .questions-panel select').forEach(el => el.disabled = true);
+  let correct = 0;
+  const tbody = $('resultsTbody'); tbody.innerHTML = '';
+  order.forEach(n => {
+    const q = Q[n], user = getUserAnswer(n), ok = isCorrect(n, user);
+    if(ok) correct++;
+    const nav = document.querySelector(`.subQuestion[data-q="${n}"]`);
+    if(nav) nav.classList.add(ok ? 'correct' : 'incorrect');
+    if(q.kind === 'radio'){
+      document.querySelectorAll(`input[name="q${n}"]`).forEach(inp => {
+        const w = inp.closest('.option, .yn-option');
+        if(q.answers.map(norm).includes(norm(inp.value))) w.classList.add('correct');
+        if(inp.checked && !ok) w.classList.add('incorrect');
+      });
+    } else if(q.kind === 'multi'){
+      const all = q.group.nums.flatMap(m => Q[m].answers).map(norm);
+      document.querySelectorAll(`input[data-nums="${q.group.nums.join(',')}"]`).forEach(inp => {
+        const w = inp.closest('.option');
+        if(all.includes(norm(inp.value))) w.classList.add('correct');
+        else if(inp.checked) w.classList.add('incorrect');
+      });
+    } else {
+      const el = $('q' + n); if(el) el.classList.add(ok ? 'correct' : 'incorrect');
+    }
+    const cad = $('cad-' + n);
+    if(cad) cad.innerHTML = ok ? `✓ ${n} Correct: <strong>${esc(correctLabel(n))}</strong>` : `➜ ${n} Correct answer: <strong>${esc(correctLabel(n))}</strong>`;
+    const tr = document.createElement('tr');
+    tr.className = ok ? 'correct-row' : 'incorrect-row';
+    tr.innerHTML = `<td>${n}</td><td>${esc(user || '—')}</td><td>${esc(correctLabel(n))}</td><td>${esc(q.expl)}</td>`;
+    tbody.appendChild(tr);
+  });
+  $('scoreNum').textContent = `${correct}/${order.length}`;
+  $('correctNum').textContent = correct;
+  $('incorrectNum').textContent = order.length - correct;
+  if(T.show_band !== false && order.length === 40) $('scoreNum').textContent += ` · Band ${band(correct)}`;
+  document.body.classList.add('review-mode');
+  $('allExplanationsPanel').classList.add('show');
+  highlightEvidence();
+  $('checkBtn').classList.add('result-btn'); $('checkBtn').textContent = 'My Result';
+  $('resultsModal').classList.add('show');
+}
+function band(c){
+  const t = T.kind === 'ielts_listening'
+    ? [[39,9],[37,8.5],[35,8],[32,7.5],[30,7],[26,6.5],[23,6],[18,5.5],[16,5],[13,4.5],[10,4]]
+    : [[39,9],[37,8.5],[35,8],[33,7.5],[30,7],[27,6.5],[23,6],[19,5.5],[15,5],[13,4.5],[10,4]];
+  for(const [min, b] of t) if(c >= min) return b;
+  return c >= 6 ? 3.5 : 3;
+}
+function highlightEvidence(){
+  const containers = document.querySelectorAll('#passageParts .passage-text');
+  containers.forEach(c => c.innerHTML = c.dataset.orig);
+  order.forEach(n => {
+    const q = Q[n]; if(!q.evidence) return;
+    const c = document.querySelector(`#passageParts .part-view[data-part="${q.part}"] .passage-text`);
+    if(c) applyEvidence(c, q.evidence, n);
+  });
+}
+function applyEvidence(container, text, n){
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, null);
+  const target = text.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+  let node;
+  while((node = walker.nextNode())){
+    if(node.parentNode.closest && node.parentNode.closest('.answer-highlight')) continue;
+    const lower = node.nodeValue.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"');
+    const idx = lower.indexOf(target);
+    if(idx !== -1){
+      const range = document.createRange();
+      range.setStart(node, idx); range.setEnd(node, idx + text.length);
+      const span = document.createElement('span');
+      span.className = 'answer-highlight';
+      span.innerHTML = `${esc(node.nodeValue.slice(idx, idx + text.length))}<span class="badge">${n}</span>`;
+      range.deleteContents(); range.insertNode(span);
+      return true;
+    }
+  }
+  return false;
+}
+
+// ---------- highlighter & notes (same as template) ----------
+let savedRange = null, activeHLMark = null, notesData = [], noteId = 0;
+function handleSelection(){
+  const sel = window.getSelection();
+  if(!sel.rangeCount || !sel.toString().trim()) return $('hlToolbar').classList.remove('show');
+  const range = sel.getRangeAt(0);
+  if(!($('passagePanel').contains(range.commonAncestorContainer) || $('questionsPanel').contains(range.commonAncestorContainer))) return $('hlToolbar').classList.remove('show');
+  savedRange = range.cloneRange(); activeHLMark = null;
+  const r = range.getBoundingClientRect();
+  positionToolbar(r.left + r.width / 2, r.top);
+}
+function positionToolbar(x, y){
+  const tb = $('hlToolbar'); tb.classList.add('show');
+  const tw = 170, th = 150;
+  let lx = x - tw / 2, ly = y - th - 14;
+  if(ly < 8) ly = y + 20;
+  lx = Math.max(8, Math.min(window.innerWidth - tw - 8, lx));
+  tb.style.left = lx + 'px'; tb.style.top = ly + 'px';
+}
+function applyHL(color){
+  const tb = $('hlToolbar');
+  if(activeHLMark){ activeHLMark.className = 'hl-' + color; tb.classList.remove('show'); return; }
+  if(!savedRange) return;
+  const mark = document.createElement('mark'); mark.className = 'hl-' + color;
+  try { savedRange.surroundContents(mark); } catch(e){ const f = savedRange.extractContents(); mark.appendChild(f); savedRange.insertNode(mark); }
+  window.getSelection().removeAllRanges(); savedRange = null; tb.classList.remove('show');
+}
+function unwrap(el){ const p = el.parentNode; while(el.firstChild) p.insertBefore(el.firstChild, el); p.removeChild(el); p.normalize(); }
+function renderNotes(){
+  const list = $('notesList');
+  if(!notesData.length){ list.innerHTML = `<div style="text-align:center;padding:28px;color:#999;font-size:14px">📝 No notes yet.<br>Select text and click ✏ Note</div>`; return; }
+  list.innerHTML = '';
+  notesData.forEach(note => {
+    const card = document.createElement('div'); card.className = 'note-card';
+    card.innerHTML = `<span class="note-excerpt">${esc(note.excerpt)}</span><div style="font-size:14px;line-height:1.5;margin-bottom:8px">${esc(note.text)}</div>`;
+    const b = document.createElement('button'); b.className = 'note-delete'; b.textContent = '🗑 Delete';
+    b.addEventListener('click', () => { notesData = notesData.filter(x => x.id !== note.id); renderNotes(); });
+    card.appendChild(b); list.appendChild(card);
+  });
+}
+function initDivider(){
+  const d = $('divider'), left = $('passagePanel');
+  let sx = 0, sw = 0, drag = false;
+  d.addEventListener('mousedown', e => { drag = true; sx = e.clientX; sw = left.getBoundingClientRect().width; document.body.style.cursor = 'col-resize'; e.preventDefault(); });
+  window.addEventListener('mousemove', e => { if(!drag) return; const cw = $('main').clientWidth; left.style.width = Math.max(240, Math.min(cw - 240, sw + e.clientX - sx)) + 'px'; });
+  window.addEventListener('mouseup', () => { drag = false; document.body.style.cursor = ''; });
+}
+
+// ---------- events ----------
+function bind(){
+  $('themeToggle').addEventListener('click', () => {
+    const r = document.documentElement, dark = r.getAttribute('data-theme') === 'dark';
+    if(dark){ r.removeAttribute('data-theme'); $('themeToggle').textContent = '🌙'; } else { r.setAttribute('data-theme','dark'); $('themeToggle').textContent = '☀️'; }
+  });
+  $('timerToggle').addEventListener('click', toggleTimer);
+  $('timerReset').addEventListener('click', resetTimer);
+  $('prevBtn').addEventListener('click', () => step(-1));
+  $('nextBtn').addEventListener('click', () => step(1));
+  $('checkBtn').addEventListener('click', () => checked ? $('resultsModal').classList.add('show') : checkAnswers());
+  $('closeResultsBtn').addEventListener('click', () => $('resultsModal').classList.remove('show'));
+  $('retakeBtn').addEventListener('click', () => location.reload());
+  document.addEventListener('change', e => {
+    const t = e.target;
+    if(t.type === 'checkbox' && t.dataset.nums){
+      const nums = t.dataset.nums.split(',');
+      const boxes = document.querySelectorAll(`input[data-nums="${t.dataset.nums}"]:checked`);
+      if(boxes.length > nums.length) t.checked = false;
+    }
+    if(t.matches('.questions-panel input, .questions-panel select')){ updateAnswered(); updateNavStates(); }
+  });
+  document.addEventListener('input', e => { if(e.target.classList.contains('gap-input')){ updateAnswered(); updateNavStates(); } });
+  document.addEventListener('focusin', e => { const n = Number(e.target.dataset && e.target.dataset.q); if(n && Q[n]){ currentQuestion = n; updateNavStates(); } });
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('.explain-toggle');
+    if(btn){
+      const tgt = $(btn.dataset.target); tgt.classList.toggle('show');
+      if(!btn.dataset.label) btn.dataset.label = btn.textContent;
+      btn.textContent = tgt.classList.contains('show') ? 'Hide explanation' : btn.dataset.label;
+    }
+    const mark = e.target.closest('mark.hl-y, mark.hl-g, mark.hl-p, mark.hl-b');
+    if(mark){ activeHLMark = mark; savedRange = null; positionToolbar(e.clientX, e.clientY); }
+  });
+  ['resultsModal','noteModalOverlay','notesPanelOverlay'].forEach(id => $(id).addEventListener('click', e => { if(e.target.id === id) e.currentTarget.classList.remove('show'); }));
+  $('openNotes').addEventListener('click', () => { renderNotes(); $('notesPanelOverlay').classList.add('show'); });
+  $('closeNotesBtn').addEventListener('click', () => $('notesPanelOverlay').classList.remove('show'));
+  $('noteBtn').addEventListener('click', () => {
+    const ex = activeHLMark ? activeHLMark.textContent : (savedRange ? savedRange.toString() : '');
+    $('noteExcerptPreview').textContent = ex || 'Selected text'; $('noteTextarea').value = ''; $('noteModalOverlay').classList.add('show');
+  });
+  $('cancelNoteBtn').addEventListener('click', () => $('noteModalOverlay').classList.remove('show'));
+  $('saveNoteBtn').addEventListener('click', () => {
+    const text = $('noteTextarea').value.trim(); if(!text) return;
+    notesData.push({id: ++noteId, text, excerpt: $('noteExcerptPreview').textContent.trim()});
+    renderNotes(); $('noteModalOverlay').classList.remove('show');
+  });
+  document.addEventListener('mouseup', () => setTimeout(handleSelection, 10));
+  document.addEventListener('mousedown', e => { if(!$('hlToolbar').contains(e.target) && !e.target.closest('mark')) $('hlToolbar').classList.remove('show'); });
+  document.querySelectorAll('.hl-dot').forEach(b => b.addEventListener('click', () => applyHL(b.dataset.color)));
+  $('removeHlBtn').addEventListener('click', () => { if(activeHLMark) unwrap(activeHLMark); activeHLMark = null; savedRange = null; $('hlToolbar').classList.remove('show'); });
+  $('clearAllHlBtn').addEventListener('click', () => { document.querySelectorAll('mark.hl-y, mark.hl-g, mark.hl-p, mark.hl-b').forEach(unwrap); notesData = []; renderNotes(); $('hlToolbar').classList.remove('show'); });
+  initDivider();
+}
+
+build();
+buildQNav();
+bind();
+populateExplanations();
+showPart(0);
+updateTimer();
+updateAnswered();
+if(order.length) { currentQuestion = order[0]; updateNavStates(); }
+})();
+
+</script>
+</body>
+</html>

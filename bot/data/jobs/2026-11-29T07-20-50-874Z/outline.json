@@ -1,0 +1,176 @@
+{
+  "tests": [
+    {
+      "title": "IELTS Reading Test - Cambridge IELTS 19 Test 1",
+      "header": "IELTS Reading Test",
+      "kind": "ielts_reading",
+      "duration_minutes": 60,
+      "parts": [
+        {
+          "label": "Part 1",
+          "passage_title": "How tennis rackets have changed",
+          "first_question": 1,
+          "last_question": 13,
+          "pdf_pages": [
+            16,
+            19
+          ],
+          "where": "printed pages 16-19 (PDF page 20 is an out-of-place Introduction page 9 and should be ignored)"
+        },
+        {
+          "label": "Part 2",
+          "passage_title": "The pirates of the ancient Mediterranean",
+          "first_question": 14,
+          "last_question": 26,
+          "pdf_pages": [
+            21,
+            25
+          ],
+          "where": "printed pages 20-24"
+        },
+        {
+          "label": "Part 3",
+          "passage_title": "The persistence and peril of misinformation",
+          "first_question": 27,
+          "last_question": 40,
+          "pdf_pages": [
+            26,
+            30
+          ],
+          "where": "printed pages 25-29"
+        }
+      ]
+    },
+    {
+      "title": "IELTS Reading Test - Cambridge IELTS 19 Test 2",
+      "header": "IELTS Reading Test",
+      "kind": "ielts_reading",
+      "duration_minutes": 60,
+      "parts": [
+        {
+          "label": "Part 1",
+          "passage_title": "The Industrial Revolution in Britain",
+          "first_question": 1,
+          "last_question": 13,
+          "pdf_pages": [
+            41,
+            44
+          ],
+          "where": "printed pages 40-43"
+        },
+        {
+          "label": "Part 2",
+          "passage_title": "Athletes and stress",
+          "first_question": 14,
+          "last_question": 26,
+          "pdf_pages": [
+            45,
+            48
+          ],
+          "where": "printed pages 44-47"
+        },
+        {
+          "label": "Part 3",
+          "passage_title": "An inquiry into the existence of the gifted child",
+          "first_question": 27,
+          "last_question": 40,
+          "pdf_pages": [
+            49,
+            52
+          ],
+          "where": "printed pages 48-51"
+        }
+      ]
+    },
+    {
+      "title": "IELTS Reading Test - Cambridge IELTS 19 Test 3",
+      "header": "IELTS Reading Test",
+      "kind": "ielts_reading",
+      "duration_minutes": 60,
+      "parts": [
+        {
+          "label": "Part 1",
+          "passage_title": "Archaeologists discover evidence of prehistoric island settlers",
+          "first_question": 1,
+          "last_question": 13,
+          "pdf_pages": [
+            63,
+            66
+          ],
+          "where": "printed pages 62-65"
+        },
+        {
+          "label": "Part 2",
+          "passage_title": "The global importance of wetlands",
+          "first_question": 14,
+          "last_question": 26,
+          "pdf_pages": [
+            67,
+            70
+          ],
+          "where": "printed pages 66-69"
+        },
+        {
+          "label": "Part 3",
+          "passage_title": "Is the era of artificial speech translation upon us?",
+          "first_question": 27,
+          "last_question": 40,
+          "pdf_pages": [
+            71,
+            75
+          ],
+          "where": "printed pages 70-74"
+        }
+      ]
+    },
+    {
+      "title": "IELTS Reading Test - Cambridge IELTS 19 Test 4",
+      "header": "IELTS Reading Test",
+      "kind": "ielts_reading",
+      "duration_minutes": 60,
+      "parts": [
+        {
+          "label": "Part 1",
+          "passage_title": "The impact of climate change on butterflies in Britain",
+          "first_question": 1,
+          "last_question": 13,
+          "pdf_pages": [
+            85,
+            88
+          ],
+          "where": "printed pages 84-87"
+        },
+        {
+          "label": "Part 2",
+          "passage_title": "Deep-sea mining",
+          "first_question": 14,
+          "last_question": 26,
+          "pdf_pages": [
+            89,
+            92
+          ],
+          "where": "printed pages 88-91"
+        },
+        {
+          "label": "Part 3",
+          "passage_title": "The Unselfish Gene",
+          "first_question": 27,
+          "last_question": 40,
+          "pdf_pages": [
+            93,
+            96
+          ],
+          "where": "printed pages 92-95"
+        }
+      ]
+    }
+  ],
+  "answer_key_found": true,
+  "answer_key_where": "Reading answer keys on printed pages 121 (Test 1), 123 (Test 2), 125 (Test 3), 127 (Test 4)",
+  "answer_key_pages": [
+    122,
+    128
+  ],
+  "skipped": "Introduction, Listening sections of Tests 1-4 (no audio), Writing and Speaking sections, Audioscripts, Listening answer keys, Sample Writing answers, sample answer sheets",
+  "notes": "The user asked (in Uzbek) for the Reading sections of all 4 tests with answers included, plus a local link to the result. Page offsets: PDF pages 1-19 match the printed numbers. PDF page 20 is an out-of-place Introduction page (printed 9). From PDF page 21 on, PDF page = printed page + 1. PDF pages 21-139 are image-only scans, so read the PNGs. The Reading answer keys are on the even PDF pages 122, 124, 126 and 128. The odd pages in between hold the Listening keys. Some keys say 'IN EITHER ORDER' (for example Test 1 Q20&21 and Q22&23). Some answers have alternatives (for example 'intestines / gut', 'habitat(s)'). Some scans have a '@cambridge_library' watermark, but the text is readable. The PDF has 139 pages while the book runs to about printed page 143, so some back-matter pages (answer sheets, acknowledgements) are probably missing. None of the needed Reading or answer-key pages are missing."
+}
