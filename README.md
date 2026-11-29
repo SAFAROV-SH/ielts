@@ -136,6 +136,6 @@ Template yoki CSS o'zgarganda botni qayta ishga tushirish shart emas, chunki ren
 
 ## Xavfsizlik
 
-- `.env` (bot tokeni) gitga **qo'shilmaydi**. Faqat `.env.example` qo'shiladi.
-- Bot faqat egasining ID'siga javob beradi.
-- Tayyor testlar (`tests/`) va `bot/data` gitga qo'shilmaydi, chunki ularda mualliflik huquqi bilan himoyalangan matnlar bo'lishi mumkin.
+- Egasining qarori bilan repoda hamma narsa bor: `bot/.env` (bot tokeni), tayyor testlar, `bot/data`, `bot/logs`. Faqat `node_modules` qo'shilmagan, uni `npm install` qayta tiklaydi.
+- Repo ochiq (public) bo'lsa, bot tokenini istalgan odam ko'radi. Uni @BotFather → `/revoke` orqali yangilab, `.env` ga yozing.
+- Bot faqat egasining ID'siga javob beradi (`bot/data/owner.json`).
